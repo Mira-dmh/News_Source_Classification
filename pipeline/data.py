@@ -122,17 +122,23 @@ def load_splits(splits_dir: str = DEFAULT_SPLITS_DIR) -> Dict[str, List[Example]
     return {n: load_labeled([os.path.join(splits_dir, f"{n}.csv")]) for n in SPLIT_NAMES}
 
 
+BALANCE_MODES = ("sample", "weight", "none")
+
+
 def add_extra_training_data(splits: Dict[str, List[Example]], extra_paths: Sequence[str],
-                            balance: bool = True, seed: int = 0) -> Dict[str, object]:
+                            balance: str = "sample", seed: int = 0) -> Dict[str, object]:
     """Append extra links (e.g. scraped ones) to the train split only.
 
     Val and test stay fixed so every run is scored on the same links. Extra links
     whose reduced headline already appears in any split (or earlier in the extra
     files) are skipped, which keeps val/test leak-free and avoids duplicates.
-    With balance=True each class contributes the same number of extra links (a
-    random sample down to the smaller class), so e.g. Fox-only extra data cannot
-    skew the class prior.
+    balance="sample": each class contributes the same number of extra links (a
+    random sample down to the smaller class), so one-sided extra data cannot skew
+    the class prior. "weight" keeps every link and expects the trainer to weight
+    the classes instead (no data thrown away); "none" keeps everything unweighted.
     """
+    if balance not in BALANCE_MODES:
+        raise ValueError(f"balance must be one of {BALANCE_MODES}")
     known_reduced = {ex.reduced for exs in splits.values() for ex in exs}
     candidates: List[Example] = []
     skipped = 0
@@ -143,14 +149,20 @@ def add_extra_training_data(splits: Dict[str, List[Example]], extra_paths: Seque
         known_reduced.add(ex.reduced)
         candidates.append(ex)
     available = Counter(LABELS[ex.label] for ex in candidates)
-    if balance:
+    if balance == "sample":
         by_label = {i: [ex for ex in candidates if ex.label == i] for i in range(len(LABELS))}
         n = min(len(v) for v in by_label.values())
         rng = random.Random(seed)
         candidates = [ex for i in range(len(LABELS)) for ex in rng.sample(by_label[i], n)]
     splits["train"].extend(candidates)
     return {"added": dict(Counter(LABELS[ex.label] for ex in candidates)),
-            "available": dict(available), "skipped_overlap": skipped, "balanced": balance}
+            "available": dict(available), "skipped_overlap": skipped, "balance": balance}
+
+
+def class_weights(labels: Sequence[int]) -> List[float]:
+    """'balanced' class weights n / (k * n_c), as in scikit-learn."""
+    counts = Counter(int(y) for y in labels)
+    return [len(labels) / (len(LABELS) * max(1, counts[c])) for c in range(len(LABELS))]
 
 
 def to_model_inputs(examples: Sequence[Example], preprocess: ModuleType) -> List:

@@ -84,6 +84,10 @@ def main() -> None:
         acc = [float(m["val_acc"]) for m in metrics]
         loss = [float(m["val_loss"]) for m in metrics]
         label = f"{row['run']}  (val {float(row['val_acc']):.1%}, test {float(row['test_acc']):.1%})"
+        if len(epochs) == 1:  # closed-form fit (e.g. linear): a dashed reference line, no curve
+            ax_acc.axhline(acc[0], color=color, linewidth=2, linestyle="--", label=label + ", no epochs")
+            ax_loss.axhline(loss[0], color=color, linewidth=2, linestyle="--")
+            continue
         common = dict(color=color, linewidth=2, marker=marker, markersize=4.5,
                       markeredgecolor=SURFACE, markeredgewidth=0.8)
         ax_acc.plot(epochs, acc, label=label, **common)

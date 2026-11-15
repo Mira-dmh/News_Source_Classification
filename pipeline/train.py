@@ -7,6 +7,8 @@ Run from the repo root (create the splits first with `python -m pipeline.data`):
     # n-gram model; architecture settings go in --arch-config
     python -m pipeline.train --name ngram --arch ngram --epochs 15 --lr 5e-3
     python -m pipeline.train --name ngram_d64 --arch ngram --arch-config '{"embed_dim": 64}'
+    # TF-IDF logistic regression + slug-shape features, fitted in one shot (no epochs)
+    python -m pipeline.train --name linear --arch linear --C 30
     # add scraped links to the training split only (val/test stay fixed)
     python -m pipeline.train --name ngram_scraped --arch ngram --extra data/scraped.csv
     # final model on every labelled link, exported as the submission weights
@@ -39,12 +41,15 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from pipeline.data import (DEFAULT_SPLITS_DIR, Example, add_extra_training_data, load_splits,
-                           to_model_inputs)
+from pipeline.data import (BALANCE_MODES, DEFAULT_SPLITS_DIR, Example, add_extra_training_data,
+                           class_weights, load_splits, to_model_inputs)
+from pipeline.linear import fit_linear
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Architectures fitted in one shot instead of by SGD epochs: arch -> fit(model, texts, labels, C)
+CLOSED_FORM = {"linear": fit_linear}
 SUMMARY_FIELDS = ["run", "arch", "final", "epochs", "best_epoch", "val_acc", "test_acc",
-                  "n_train", "extra", "lr", "batch_size", "weight_decay", "seed",
+                  "n_train", "extra", "lr", "batch_size", "weight_decay", "C", "seed",
                   "arch_config", "params", "ckpt_mb", "ms_per_example", "train_s", "timestamp"]
 
 
@@ -65,8 +70,14 @@ def set_seed(seed: int) -> None:
 def run_epoch(model: torch.nn.Module, encoded: Sequence[Any], labels: torch.Tensor, *,
               batch_size: int, device: str,
               optimizer: Optional[torch.optim.Optimizer] = None,
-              rng: Optional[np.random.Generator] = None) -> Tuple[float, float]:
-    """One pass over the data; trains if an optimizer is given. Returns (loss, accuracy)."""
+              rng: Optional[np.random.Generator] = None,
+              class_weights: Optional[Sequence[float]] = None) -> Tuple[float, float]:
+    """One pass over the data; trains if an optimizer is given. Returns (loss, accuracy).
+
+    class_weights (training only) weight the cross-entropy per class.
+    """
+    weight = (torch.tensor(class_weights, dtype=torch.float32, device=device)
+              if class_weights is not None and optimizer is not None else None)
     training = optimizer is not None
     model.train(training)
     order = rng.permutation(len(encoded)) if (training and rng is not None) else np.arange(len(encoded))
@@ -77,7 +88,7 @@ def run_epoch(model: torch.nn.Module, encoded: Sequence[Any], labels: torch.Tens
         targets = labels[idx].to(device)
         with torch.set_grad_enabled(training):
             logits = model(*(t.to(device) for t in inputs))
-            loss = F.cross_entropy(logits, targets)
+            loss = F.cross_entropy(logits, targets, weight=weight)
         if training:
             optimizer.zero_grad()
             loss.backward()
@@ -151,14 +162,18 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--weight-decay", type=float, default=0.0)
+    p.add_argument("--C", type=float, default=30.0,
+                   help="inverse L2 strength for closed-form archs (linear)")
     p.add_argument("--patience", type=int, default=0,
                    help="stop after this many epochs without val improvement (0 = never)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default="cpu", choices=["cpu", "cuda", "mps"])
     p.add_argument("--splits-dir", default=str(REPO_ROOT / DEFAULT_SPLITS_DIR))
     p.add_argument("--extra", nargs="*", default=[], help="extra labelled CSVs, train split only")
-    p.add_argument("--extra-balance", action=argparse.BooleanOptionalAction, default=True,
-                   help="sample the extra links down to equal counts per class (default on)")
+    p.add_argument("--extra-balance", choices=BALANCE_MODES, default="sample",
+                   help="sample: draw equal numbers of extra links per class (default); "
+                        "weight: keep all extra links and weight the classes in the loss; "
+                        "none: keep all, unweighted")
     p.add_argument("--final", action="store_true",
                    help="train on train+val+test(+extra) for --epochs, no model selection")
     p.add_argument("--export", default=None,
@@ -188,8 +203,8 @@ def main() -> None:
     if extra_info:
         print(f"Extra training links: {extra_info}")
         if not extra_info["added"]:
-            print("  (nothing added: balancing needs extra links from both outlets; "
-                  "pass --no-extra-balance to add them anyway)")
+            print("  (nothing added: sampling needs extra links from both outlets; "
+                  "use --extra-balance weight or none to add them anyway)")
     if args.final:
         train_examples: List[Example] = splits["train"] + splits["val"] + splits["test"]
         eval_sets: Dict[str, List[Example]] = {}
@@ -200,15 +215,23 @@ def main() -> None:
     model = model_mod.ARCHITECTURES[args.arch](**arch_config).to(args.device)
     n_params = sum(p.numel() for p in model.parameters())
 
+    closed_form = args.arch in CLOSED_FORM
     t0 = time.perf_counter()
     texts = {"train": to_model_inputs(train_examples, preprocess)}
     texts.update({k: to_model_inputs(v, preprocess) for k, v in eval_sets.items()})
-    encoded = {k: [model.encode(str(t)) for t in v] for k, v in texts.items()}
     labels = {"train": torch.tensor([ex.label for ex in train_examples])}
     labels.update({k: torch.tensor([ex.label for ex in v]) for k, v in eval_sets.items()})
+    cw = (class_weights(labels["train"].tolist())
+          if args.extra and args.extra_balance == "weight" else None)
+    fit_s = 0.0
+    if closed_form:  # fit first: encode() depends on the fitted vocabulary
+        CLOSED_FORM[args.arch](model, texts["train"], labels["train"].numpy(), C=args.C,
+                               class_weight=cw)
+        fit_s = time.perf_counter() - t0
+    encoded = {k: [model.encode(str(t)) for t in v] for k, v in texts.items()}
     print(f"[{args.name}] arch={args.arch} params={n_params:,} train={len(train_examples)} "
           + " ".join(f"{k}={len(v)}" for k, v in eval_sets.items())
-          + f" | encoded in {time.perf_counter() - t0:.1f}s")
+          + f" | {'fitted and ' if closed_form else ''}encoded in {time.perf_counter() - t0:.1f}s")
 
     config = {**vars(args), "arch_config": arch_config, "params": n_params,
               "n_train": len(train_examples), "extra_info": extra_info}
@@ -217,17 +240,20 @@ def main() -> None:
             config[key] = str(Path(config[key]).resolve().relative_to(REPO_ROOT))
     (run_dir / "config.json").write_text(json.dumps(config, indent=2))
 
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    # Closed-form archs are already fitted: one "epoch" that only evaluates.
+    optimizer = None if closed_form else torch.optim.Adam(
+        model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     rng = np.random.default_rng(args.seed)
     ckpt_path = run_dir / "model.pt"
     best_val, best_epoch, stale = -1.0, 0, 0
     metrics: List[Dict[str, Any]] = []
-    t_train = time.perf_counter()
-    for epoch in range(1, args.epochs + 1):
+    t_train = time.perf_counter() - fit_s
+    for epoch in range(1, (1 if closed_form else args.epochs) + 1):
         t_epoch = time.perf_counter()
         tr_loss, tr_acc = run_epoch(model, encoded["train"], labels["train"],
-                                    batch_size=args.batch_size, device=args.device,
-                                    optimizer=optimizer, rng=rng)
+                                    batch_size=args.batch_size if optimizer else 256,
+                                    device=args.device, optimizer=optimizer, rng=rng,
+                                    class_weights=cw)
         row: Dict[str, Any] = {"epoch": epoch, "train_loss": round(tr_loss, 5),
                                "train_acc": round(tr_acc, 5)}
         msg = f"epoch {epoch:3d} | train loss {tr_loss:.4f} acc {tr_acc:.4f}"
@@ -272,7 +298,8 @@ def main() -> None:
         "best_epoch": best_epoch, "val_acc": round(best_val, 5) if best_val >= 0 else "",
         "test_acc": round(test_acc, 5) if test_acc is not None else "",
         "n_train": len(train_examples), "extra": " ".join(args.extra), "lr": args.lr,
-        "batch_size": args.batch_size, "weight_decay": args.weight_decay, "seed": args.seed,
+        "batch_size": args.batch_size, "weight_decay": args.weight_decay,
+        "C": args.C if closed_form else "", "seed": args.seed,
         "arch_config": json.dumps(arch_config), "params": n_params,
         "ckpt_mb": round(ckpt_path.stat().st_size / 2**20, 1),
         "ms_per_example": round(ms_per_example, 3), "train_s": round(train_s, 1),
