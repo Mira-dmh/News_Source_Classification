@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.DS_Store
+# raw sitemap responses cached by pipeline/scrape.py
+data/scraped/cache/
+# per-run checkpoints (tens of MB each); metrics, configs and summaries are kept
+runs/*/model.pt

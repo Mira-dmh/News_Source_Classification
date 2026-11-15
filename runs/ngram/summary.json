@@ -1,0 +1,21 @@
+{
+  "run": "ngram",
+  "arch": "ngram",
+  "final": false,
+  "epochs": 15,
+  "best_epoch": 15,
+  "val_acc": 0.79749,
+  "test_acc": 0.81155,
+  "n_train": 3357,
+  "extra": "",
+  "lr": 0.005,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "arch_config": "{}",
+  "params": 8389474,
+  "ckpt_mb": 32.0,
+  "ms_per_example": 0.108,
+  "train_s": 7.6,
+  "timestamp": "2026-11-15T15:15:55"
+}

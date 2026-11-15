@@ -1,0 +1,8 @@
+# Local training environment. The leaderboard backend has numpy, pandas,
+# torch==2.9.1, torchvision, scikit-learn and opencv-python; model.py and
+# preprocess.py must only use torch and the standard library.
+torch==2.9.1
+numpy
+pandas
+scikit-learn
+matplotlib  # pipeline/plot.py only

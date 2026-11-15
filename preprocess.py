@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import html
 import os
+import re
 from typing import List, Tuple
 from urllib.parse import unquote, urlparse
 
@@ -13,7 +14,9 @@ def _slug_to_text(path: str) -> str:
     if not segments:
         return ""
     tail = segments[-1].split("?", 1)[0].split("#", 1)[0]
-    tail = tail.rsplit(".", 1)[0]
+    # Strip only page extensions (as the leaderboard does); a bare rsplit(".")
+    # would cut "u.s.-strikes-iran" down to "u.s".
+    tail = re.sub(r"\.(html?|shtml|php)$", "", tail, flags=re.IGNORECASE)
     text = unquote(html.unescape(tail.replace("-", " ").replace("_", " ")))
     return " ".join(word for word in text.split() if not any(char.isdigit() for char in word))
 

@@ -1,0 +1,21 @@
+{
+  "run": "ngram_nolen",
+  "arch": "ngram",
+  "final": false,
+  "epochs": 15,
+  "best_epoch": 4,
+  "val_acc": 0.75,
+  "test_acc": 0.77166,
+  "n_train": 3357,
+  "extra": "",
+  "lr": 0.005,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "arch_config": "{\"use_length\": false}",
+  "params": 8388674,
+  "ckpt_mb": 32.0,
+  "ms_per_example": 0.112,
+  "train_s": 7.4,
+  "timestamp": "2026-11-15T15:16:23"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "ngram_nolen",
+  "arch": "ngram",
+  "arch_config": {
+    "use_length": false
+  },
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.005,
+  "weight_decay": 0.0,
+  "patience": 0,
+  "seed": 42,
+  "device": "cpu",
+  "splits_dir": "data/splits",
+  "extra": [],
+  "final": false,
+  "export": null,
+  "runs_dir": "runs",
+  "overwrite": false,
+  "params": 8388674,
+  "n_train": 3357,
+  "extra_info": null
+}
