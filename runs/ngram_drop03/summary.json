@@ -1,0 +1,21 @@
+{
+  "run": "ngram_drop03",
+  "arch": "ngram",
+  "final": false,
+  "epochs": 15,
+  "best_epoch": 13,
+  "val_acc": 0.80168,
+  "test_acc": 0.81568,
+  "n_train": 3357,
+  "extra": "",
+  "lr": 0.005,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "arch_config": "{\"dropout\": 0.3}",
+  "params": 8389474,
+  "ckpt_mb": 32.0,
+  "ms_per_example": 0.114,
+  "train_s": 7.5,
+  "timestamp": "2026-11-15T15:16:33"
+}

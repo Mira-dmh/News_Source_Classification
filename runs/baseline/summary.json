@@ -1,0 +1,21 @@
+{
+  "run": "baseline",
+  "arch": "baseline",
+  "final": false,
+  "epochs": 5,
+  "best_epoch": 4,
+  "val_acc": 0.73324,
+  "test_acc": 0.73177,
+  "n_train": 3357,
+  "extra": "",
+  "lr": 0.001,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "arch_config": "{}",
+  "params": 6416770,
+  "ckpt_mb": 24.5,
+  "ms_per_example": 0.01,
+  "train_s": 1.9,
+  "timestamp": "2026-11-15T15:15:40"
+}
