@@ -1,0 +1,23 @@
+{
+  "run": "linear_mem_final",
+  "arch": "linear",
+  "final": true,
+  "epochs": 1,
+  "best_epoch": 1,
+  "val_acc": "",
+  "test_acc": "",
+  "n_train": 4800,
+  "extra": "",
+  "memory": "data/scraped/fox_links.csv [bias 2.4287]",
+  "lr": 0.001,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "C": 30.0,
+  "seed": 42,
+  "arch_config": "{\"memory_size\": 262144}",
+  "params": 2097347,
+  "ckpt_mb": 21.0,
+  "ms_per_example": 0.038,
+  "train_s": 1.4,
+  "timestamp": "2026-11-15T16:46:27"
+}

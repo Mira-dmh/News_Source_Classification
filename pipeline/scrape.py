@@ -6,7 +6,9 @@ requests yield many links without loading article pages. The scraper:
 - checks robots.txt before every request and skips anything disallowed,
 - waits --delay seconds (plus jitter) between requests and backs off on 429/5xx,
 - caches sitemap responses in data/scraped/cache/ so reruns don't refetch them,
-- skips links already in url_train.csv or in the output file (safe to resume),
+- skips links already in the output file (safe to resume); links that are also
+  in url_train.csv are kept, so the file lists every link of the pages read
+  (pipeline/memory.py measures coverage from them),
 - logs, per sitemap, its date range and overlap with url_train.csv (useful for
   picking a time window and for the report's data-collection section).
 
@@ -253,10 +255,11 @@ def cmd_links(args: argparse.Namespace, fetcher: PoliteFetcher) -> None:
     source = SOURCES[args.source]
     starts = args.index or source["starts"]
     out_path = Path(args.out or SCRAPED_DIR / f"{args.source}_links.csv")
-    train_urls = _read_url_column([Path(p) for p in args.exclude])
+    train_urls = _read_url_column([Path(p) for p in args.compare])
     existing = _read_url_column([out_path])
     include = re.compile(args.include) if args.include else None
-    print(f"Excluding {len(train_urls)} links from {args.exclude}; {len(existing)} already in {out_path}")
+    print(f"Counting overlap with {len(train_urls)} links from {args.compare}; "
+          f"{len(existing)} already in {out_path}")
 
     queue: Deque[Tuple[str, int]] = deque((start, 0) for start in starts)
     visited: Set[str] = set()
@@ -295,7 +298,7 @@ def cmd_links(args: argparse.Namespace, fetcher: PoliteFetcher) -> None:
                 n_window += 1
                 if url in train_urls:
                     overlap += 1
-                elif url not in existing and added < args.max_links:
+                if url not in existing and added < args.max_links:
                     writer.writerow([url, args.source, date, sitemap])
                     existing.add(url)
                     new += 1
@@ -405,8 +408,9 @@ def main() -> None:
                                     "sitemaps whose URL names a later month")
     sp.add_argument("--max-sitemaps", type=int, default=60, help="stop after reading this many sitemaps")
     sp.add_argument("--max-links", type=int, default=50000, help="stop after this many new links")
-    sp.add_argument("--exclude", nargs="*", default=[str(REPO_ROOT / "url_train.csv")],
-                    help="CSVs whose links are skipped (default: url_train.csv)")
+    sp.add_argument("--compare", nargs="*", default=[str(REPO_ROOT / "url_train.csv")],
+                    help="CSVs to count overlap with, per sitemap (default: url_train.csv); "
+                         "those links are still written")
     sp.add_argument("--out", help="output CSV (default data/scraped/<source>_links.csv)")
 
     sp = sub.add_parser("headlines", help="fetch article headlines for collected links")

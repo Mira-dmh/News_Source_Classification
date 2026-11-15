@@ -1,0 +1,23 @@
+{
+  "name": "linear_final",
+  "arch": "linear",
+  "arch_config": {},
+  "epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "C": 30.0,
+  "patience": 0,
+  "seed": 42,
+  "device": "cpu",
+  "splits_dir": "data/splits",
+  "extra": [],
+  "extra_balance": true,
+  "final": true,
+  "export": "model.pt",
+  "runs_dir": "runs",
+  "overwrite": false,
+  "params": 2097347,
+  "n_train": 4800,
+  "extra_info": null
+}

@@ -1,0 +1,22 @@
+{
+  "run": "linear",
+  "arch": "linear",
+  "final": false,
+  "epochs": 1,
+  "best_epoch": 1,
+  "val_acc": 0.84358,
+  "test_acc": 0.83356,
+  "n_train": 3357,
+  "extra": "",
+  "lr": 0.001,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "C": 30.0,
+  "seed": 42,
+  "arch_config": "{}",
+  "params": 2097347,
+  "ckpt_mb": 17.0,
+  "ms_per_example": 0.038,
+  "train_s": 1.0,
+  "timestamp": "2026-11-15T16:08:59"
+}

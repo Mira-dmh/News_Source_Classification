@@ -1,7 +1,12 @@
-run,arch,final,epochs,best_epoch,val_acc,test_acc,n_train,extra,lr,batch_size,weight_decay,seed,arch_config,params,ckpt_mb,ms_per_example,train_s,timestamp
-baseline,baseline,False,5,4,0.73324,0.73177,3357,,0.001,64,0.0,42,{},6416770,24.5,0.01,1.9,2026-11-15T15:15:40
-ngram,ngram,False,15,15,0.79749,0.81155,3357,,0.005,64,0.0,42,{},8389474,32.0,0.108,7.6,2026-11-15T15:15:55
-ngram_nochar,ngram,False,15,9,0.82402,0.82669,3357,,0.005,64,0.0,42,"{""max_char_n"": 0}",8389474,32.0,0.017,6.8,2026-11-15T15:16:13
-ngram_nolen,ngram,False,15,4,0.75,0.77166,3357,,0.005,64,0.0,42,"{""use_length"": false}",8388674,32.0,0.112,7.4,2026-11-15T15:16:23
-ngram_drop03,ngram,False,15,13,0.80168,0.81568,3357,,0.005,64,0.0,42,"{""dropout"": 0.3}",8389474,32.0,0.114,7.5,2026-11-15T15:16:33
-ngram_nochar_final,ngram,True,9,9,,,4800,,0.005,64,0.0,42,"{""max_char_n"": 0}",8389474,32.0,0.017,5.7,2026-11-15T15:18:00
+run,arch,final,epochs,best_epoch,val_acc,test_acc,n_train,extra,memory,lr,batch_size,weight_decay,C,seed,arch_config,params,ckpt_mb,ms_per_example,train_s,timestamp
+baseline,baseline,False,5,4,0.73324,0.73177,3357,,,0.001,64,0.0,,42,{},6416770,24.5,0.01,1.9,2026-11-15T15:15:40
+ngram,ngram,False,15,15,0.79749,0.81155,3357,,,0.005,64,0.0,,42,{},8389474,32.0,0.108,7.6,2026-11-15T15:15:55
+ngram_nochar,ngram,False,15,9,0.82402,0.82669,3357,,,0.005,64,0.0,,42,"{""max_char_n"": 0}",8389474,32.0,0.017,6.8,2026-11-15T15:16:13
+ngram_nolen,ngram,False,15,4,0.75,0.77166,3357,,,0.005,64,0.0,,42,"{""use_length"": false}",8388674,32.0,0.112,7.4,2026-11-15T15:16:23
+ngram_drop03,ngram,False,15,13,0.80168,0.81568,3357,,,0.005,64,0.0,,42,"{""dropout"": 0.3}",8389474,32.0,0.114,7.5,2026-11-15T15:16:33
+ngram_nochar_final,ngram,True,9,9,,,4800,,,0.005,64,0.0,,42,"{""max_char_n"": 0}",8389474,32.0,0.017,5.7,2026-11-15T15:18:00
+linear,linear,False,1,1,0.84358,0.83356,3357,,,0.001,64,0.0,30.0,42,{},2097347,17.0,0.038,1.0,2026-11-15T16:08:59
+linear_final,linear,True,1,1,,,4800,,,0.001,64,0.0,30.0,42,{},2097347,17.0,0.038,1.6,2026-11-15T16:09:18
+linear_mem,linear,False,1,1,0.9567,0.96424,3357,,data/scraped/fox_links.csv [bias 2.4273],0.001,64,0.0,30.0,42,"{""memory_size"": 262144}",2097347,21.0,0.04,1.0,2026-11-15T16:46:18
+linear_mem_lookup_only_final,linear,True,1,1,,,4800,,data/scraped/fox_links.csv [bias 0.0],0.001,64,0.0,30.0,42,"{""memory_size"": 262144}",2097347,21.0,0.039,1.4,2026-11-15T16:46:22
+linear_mem_final,linear,True,1,1,,,4800,,data/scraped/fox_links.csv [bias 2.4287],0.001,64,0.0,30.0,42,"{""memory_size"": 262144}",2097347,21.0,0.038,1.4,2026-11-15T16:46:27
