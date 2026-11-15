@@ -9,6 +9,9 @@ mean, std and per-fold accuracy to runs/cv_summary.csv.
     python -m pipeline.cv --name ngram_nochar --arch ngram --arch-config '{"max_char_n": 0}' --epochs 9 --lr 5e-3
     # extra (scraped) links are added to every training fold, class-balanced
     python -m pipeline.cv --name linear_scraped --arch linear --extra data/scraped/fox_links.csv data/scraped/nbc_links.csv
+    # exact-match slug memory: estimates leaderboard accuracy if its links come from
+    # the same crawl as url_train (not generalisation; see pipeline/memory.py)
+    python -m pipeline.cv --name linear_mem --arch linear --memory data/scraped/fox_links.csv
 """
 from __future__ import annotations
 
@@ -24,10 +27,11 @@ import torch
 from sklearn.model_selection import StratifiedGroupKFold
 
 from pipeline.data import (BALANCE_MODES, DEFAULT_SPLITS_DIR, add_extra_training_data,
-                           class_weights, load_splits, to_model_inputs)
+                           class_weights, load_labeled, load_splits, to_model_inputs)
+from pipeline.memory import DEFAULT_MEMORY_SIZE, build_memory, parse_absent_bias
 from pipeline.train import CLOSED_FORM, REPO_ROOT, load_module, run_epoch, set_seed
 
-FIELDS = ["name", "arch", "arch_config", "C", "epochs", "lr", "batch_size", "extra", "folds",
+FIELDS = ["name", "arch", "arch_config", "C", "epochs", "lr", "batch_size", "extra", "memory", "folds",
           "mean_acc", "std_acc", "fold_accs", "seconds", "timestamp"]
 
 
@@ -46,11 +50,18 @@ def main() -> None:
     p.add_argument("--extra", nargs="*", default=[])
     p.add_argument("--extra-balance", choices=BALANCE_MODES, default="sample",
                    help="as in pipeline.train: sample | weight | none")
+    p.add_argument("--memory", nargs="*", default=[],
+                   help="CSVs of scraped links for the slug memory (linear only)")
+    p.add_argument("--absent-bias", type=parse_absent_bias, default="auto",
+                   help="as in pipeline.train: auto or a number")
     p.add_argument("--splits-dir", default=str(REPO_ROOT / DEFAULT_SPLITS_DIR))
     p.add_argument("--out", default=str(REPO_ROOT / "runs" / "cv_summary.csv"))
     args = p.parse_args()
 
     arch_config = json.loads(args.arch_config)
+    if args.memory and not arch_config.get("memory_size"):
+        arch_config["memory_size"] = DEFAULT_MEMORY_SIZE
+    pool = load_labeled(args.memory) if args.memory else []
     model_mod = load_module(REPO_ROOT / "model.py", "submission_model")
     preprocess = load_module(REPO_ROOT / "preprocess.py", "submission_preprocess")
     splits = load_splits(args.splits_dir)
@@ -83,6 +94,9 @@ def main() -> None:
             for _ in range(args.epochs):
                 run_epoch(model, enc, y_tr, batch_size=args.batch_size, device="cpu",
                           optimizer=opt, rng=rng, class_weights=cw)
+        if args.memory:
+            info = build_memory(model, [examples[i] for i in tr], pool, preprocess, args.absent_bias)
+            print(f"  memory: coverage {info['coverage']} absent_bias {info['absent_bias']}", flush=True)
         _, acc = run_epoch(model, [model.encode(str(t)) for t in texts[te]],
                            torch.tensor(labels[te]), batch_size=256, device="cpu")
         accs.append(acc)
@@ -100,6 +114,7 @@ def main() -> None:
                  "C": args.C if closed else "", "epochs": "" if closed else args.epochs,
                  "lr": "" if closed else args.lr, "batch_size": "" if closed else args.batch_size,
                  "extra": (" ".join(args.extra) + f" [{args.extra_balance}]") if args.extra else "",
+                 "memory": (" ".join(args.memory) + f" [bias {args.absent_bias}]") if args.memory else "",
                  "folds": args.folds, "mean_acc": round(mean, 5),
                  "std_acc": round(std, 5), "fold_accs": " ".join(f"{a:.4f}" for a in accs),
                  "seconds": round(time.perf_counter() - t0, 1),

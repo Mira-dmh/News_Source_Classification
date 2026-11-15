@@ -18,7 +18,7 @@ def design_matrix(model: torch.nn.Module, encoded: Sequence) -> sp.csr_matrix:
     """[L2-normalised tf-idf of hashed n-grams | binary shape features], one row per text."""
     idf = model.idf.double().numpy()
     rows, cols, vals = [], [], []
-    for r, (ids, tf, shape) in enumerate(encoded):
+    for r, (ids, tf, shape, *_) in enumerate(encoded):
         if ids:
             w = np.asarray(tf) * idf[ids]
             w /= max(np.sqrt((w * w).sum()), 1e-12)
