@@ -1,0 +1,15 @@
+{
+  "best_fixed_split_candidate": "round2_c300_original",
+  "best_augmented_candidate": "balanced_c30_shape0p125",
+  "fixed_split_best_weights": "submission/model.pt",
+  "best_augmented_weights": "best_augmented_model/model.pt",
+  "root_submission_replaced": false,
+  "root_submission_sha256": {
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "6113798a20a768436aa92c5876d8e2022b11983c7c044d8a8da2dc461c920421"
+  },
+  "reason": "All 14 augmented candidates underperformed both original-data baselines on validation accuracy; preserve existing submission files",
+  "metric_scope": "All comparison metrics belong to train-only or train-plus-extra checkpoints; existing root full-data weights were not evaluated",
+  "git_or_huggingface_sync": false
+}

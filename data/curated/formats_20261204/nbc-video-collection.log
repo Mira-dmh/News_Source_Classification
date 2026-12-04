@@ -1,0 +1,15 @@
+Counting overlap with 4800 links from ['/Users/liumuwen/Documents/CIS5190/final project/News_Source_Classification_publish/url_train.csv']; 0 already in data/scraped/nbc_video_20261204.csv
+[index] https://www.nbcnews.com/sitemap/nbcnews/sitemap-index: 12/675 child sitemaps selected
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-12-video.xml: 1116 links (2025-12-01..2025-12-31), 1116 in window, 0 already in url_train, 1116 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-02-video.xml: 820 links (2025-02-01..2025-02-28), 820 in window, 0 already in url_train, 820 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-10-video.xml: 1421 links (2025-10-01..2025-10-31), 1421 in window, 71 already in url_train, 1421 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-07-video.xml: 1472 links (2025-07-01..2025-07-31), 1472 in window, 78 already in url_train, 1472 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-11-video.xml: 1222 links (2025-11-01..2025-11-30), 1222 in window, 24 already in url_train, 1222 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-09-video.xml: 1517 links (2025-09-01..2025-09-30), 1517 in window, 59 already in url_train, 1517 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-08-video.xml: 1380 links (2025-08-01..2025-08-31), 1380 in window, 42 already in url_train, 1380 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-01-video.xml: 1218 links (2025-01-01..2025-01-31), 1218 in window, 83 already in url_train, 1218 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-03-video.xml: 995 links (2025-03-01..2025-03-31), 995 in window, 56 already in url_train, 995 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-04-video.xml: 1417 links (2025-04-01..2025-04-30), 1417 in window, 90 already in url_train, 1417 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-05-video.xml: 1441 links (2025-05-01..2025-05-31), 1441 in window, 0 already in url_train, 1441 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-06-video.xml: 1452 links (2025-06-01..2025-06-30), 1452 in window, 0 already in url_train, 1452 new
+Done: 15471 new links -> data/scraped/nbc_video_20261204.csv (13 sitemaps, 13 HTTP requests)

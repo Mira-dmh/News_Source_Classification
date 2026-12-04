@@ -1,0 +1,75 @@
+{
+  "selected": {
+    "name": "matched_1x_c100",
+    "ratio": 1,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 6714,
+    "fit_seconds": 0.7777752079982747,
+    "val_accuracy": 0.8645251396648045,
+    "val_log_loss": 0.35617152597230983,
+    "val_fox_recall": 0.8166666666666667,
+    "val_nbc_recall": 0.9129213483146067,
+    "val_confusion_matrix": [
+      [
+        294,
+        66
+      ],
+      [
+        31,
+        325
+      ]
+    ]
+  },
+  "best_new_candidate": {
+    "name": "matched_1x_c100",
+    "ratio": 1,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 6714,
+    "fit_seconds": 0.7777752079982747,
+    "val_accuracy": 0.8645251396648045,
+    "val_log_loss": 0.35617152597230983,
+    "val_fox_recall": 0.8166666666666667,
+    "val_nbc_recall": 0.9129213483146067,
+    "val_confusion_matrix": [
+      [
+        294,
+        66
+      ],
+      [
+        31,
+        325
+      ]
+    ]
+  },
+  "incumbent": {
+    "name": "incumbent_sample3_c100",
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "incumbent",
+    "n_train_rows": 13427,
+    "fit_seconds": 0.0,
+    "val_accuracy": 0.8547486033519553,
+    "val_log_loss": 0.48065153502369784,
+    "val_fox_recall": 0.7861111111111111,
+    "val_nbc_recall": 0.9241573033707865,
+    "val_confusion_matrix": [
+      [
+        283,
+        77
+      ],
+      [
+        27,
+        329
+      ]
+    ]
+  },
+  "test_used_for_selection": false,
+  "criterion": "Highest validation accuracy, then lowest validation log loss, then prefer incumbent"
+}

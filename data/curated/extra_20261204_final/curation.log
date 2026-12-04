@@ -1,0 +1,69 @@
+{
+  "raw_rows": 90746,
+  "retained": 86618,
+  "excluded": 4128,
+  "retained_by_source": {
+    "fox": 42201,
+    "nbc": 44417
+  },
+  "decisions": {
+    "retained": 86618,
+    "duplicate_model_input": 649,
+    "insufficient_headline_tokens": 169,
+    "conflicting_labels_same_input": 21,
+    "provided_data_overlap_component": 3277,
+    "nbc_article_id_missing": 8,
+    "reviewed_page_exclusion": 3,
+    "non_article_path": 1
+  },
+  "decisions_by_source": {
+    "fox": {
+      "retained": 42201,
+      "duplicate_model_input": 41,
+      "insufficient_headline_tokens": 48,
+      "conflicting_labels_same_input": 9,
+      "provided_data_overlap_component": 2160
+    },
+    "nbc": {
+      "retained": 44417,
+      "provided_data_overlap_component": 1117,
+      "insufficient_headline_tokens": 121,
+      "duplicate_model_input": 608,
+      "conflicting_labels_same_input": 12,
+      "nbc_article_id_missing": 8,
+      "reviewed_page_exclusion": 3,
+      "non_article_path": 1
+    }
+  },
+  "conflicting_label_components": 9,
+  "final_duplicate_urls": 0,
+  "final_duplicate_article_ids": 0,
+  "final_duplicate_model_inputs": 0,
+  "final_provided_data_overlap": 0,
+  "created_utc": "2026-12-04T18:49:37.100996+00:00",
+  "balanced_per_source": 42201,
+  "balanced_rows": 84402,
+  "sampling_seed": 42,
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "raw_input_hashes": {
+    "data/scraped/fox_links.csv": "8d5f7aaabbb5562ec24d841f23a505b899c5c3b4e672ee4dc1b695b3ef25e393",
+    "data/scraped/nbc_links.csv": "7e48cc18c1ed2e5777a4549f515855f1b3a91eddd7aa5c024091cd8b8fb3f827"
+  },
+  "reviewed_exclusions": {
+    "path": "data/curated/extra_20261204/reviewed_exclusions.csv",
+    "count": 3,
+    "sha256": "de6372ec34957e6c99803472b4fc98021f67fd57d42e013fc9428be29eccae83"
+  },
+  "training_status": "Prepared only; no model retraining and no split changes",
+  "publication_status": "Local only; no GitHub or Hugging Face upload",
+  "limitations": [
+    "Exact canonical URL/article ID/token-sequence deduplication, not semantic paraphrase detection",
+    "Full-corpus source labels checked against exact official hostnames; article HTTP checks are sampled",
+    "Sitemap dates are lastmod values, not verified publication dates"
+  ]
+}

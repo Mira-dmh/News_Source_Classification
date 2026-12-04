@@ -1,5 +1,7 @@
 # 第一套模型调参记录（2026-12-04）
 
+> 本页保留第一轮实验记录。第二轮扩大搜索的结果见 [EXPERIMENTS_ROUND2.md](EXPERIMENTS_ROUND2.md)；当前根目录模型的配置以 [README.md](README.md) 为准。第一轮三个提交文件完整保存在 `runs/linear_tuning_20261204/submission/`。
+
 最终选择：**C=100，shape_scale=0.25，nb_alpha=0（不启用 NB）**。
 根目录 `model.py`、`preprocess.py`、`model.pt` 已更新为这个配置在全部 4,800 条提供数据上的重训结果。原来的 memory 版本保存在 `original_submission/`。
 

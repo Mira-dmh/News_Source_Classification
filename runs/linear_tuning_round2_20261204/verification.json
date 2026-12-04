@@ -1,0 +1,31 @@
+{
+  "unit_tests": "4 passed",
+  "candidates_checked": 56,
+  "cross_validation_fits": 280,
+  "candidate_oof_metrics": "All accuracy/log-loss values, fold assignments, labels and predictions verified",
+  "training_vs_inference": "sklearn/PyTorch score parity checked during each fit",
+  "previous_winner_oof_scores": "Exact match to round 1",
+  "official_evaluator": {
+    "num_examples": "727",
+    "avg_infer_ms": "0.030",
+    "total_infer_s": "0.022",
+    "accuracy": "0.841816"
+  },
+  "full_data_checkpoint": "Strict load, finite scores and valid integer class IDs passed",
+  "source_snapshot_hashes": "Passed",
+  "original_submission_hashes": "Unchanged",
+  "original_split_hashes": "Unchanged",
+  "round1_submission_hashes": "Unchanged",
+  "round1_git_tracked_artifacts": "Unchanged",
+  "root_submission_hashes": {
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "6113798a20a768436aa92c5876d8e2022b11983c7c044d8a8da2dc461c920421"
+  },
+  "submission_archive": {
+    "filename": "linear_tuned_round2_submission.zip",
+    "sha256": "44ff5a57b99efdb9de9736c8548f8ea60f23b9bdb6e0da71968f0ae622fc3513",
+    "file_hashes": "Passed"
+  },
+  "publication_status": "Local only; user requested no GitHub sync"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "round2_c300_balanced",
+  "C": 300.0,
+  "shape_scale": 0.125,
+  "nb_alpha": 0.0,
+  "extra": true,
+  "n_train": 87759,
+  "n_val": 716,
+  "fit_seconds": 6.220501707999574,
+  "val_accuracy": 0.8156424581005587,
+  "val_log_loss": 1.1756077238616114,
+  "val_fox_recall": 0.8138888888888889,
+  "val_nbc_recall": 0.8174157303370787,
+  "val_confusion_matrix": [
+    [
+      293,
+      67
+    ],
+    [
+      65,
+      291
+    ]
+  ]
+}

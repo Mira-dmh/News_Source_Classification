@@ -1,7 +1,8 @@
 """Tune the root linear classifier with fixed grouped folds and a held-out test.
 
 Stage 1: C x shape_scale, NB disabled.
-Stage 2: NB smoothing at the stage-1 winner's C and shape_scale.
+Stage 2: NB smoothing at the stage-1 winner's C and shape_scale, or a joint
+grid with --nb-C and --nb-shape-scales.
 Selection uses out-of-fold accuracy on original train+val ONLY. Original test
 is evaluated only after the selection is written to disk. All IDF, known-word
 and NB statistics are learned separately inside each training fold.
@@ -160,7 +161,19 @@ def main():
     p.add_argument("--C", nargs="+", type=float, default=[3, 10, 30, 100])
     p.add_argument("--shape-scales", nargs="+", type=float, default=[0.25, 0.5, 1.0])
     p.add_argument("--nb-alphas", nargs="+", type=float, default=[0.25, 1.0, 4.0])
+    p.add_argument("--nb-C", nargs="+", type=float,
+                   help="NB-specific C grid; defaults to the stage-1 winner")
+    p.add_argument("--nb-shape-scales", nargs="+", type=float,
+                   help="NB-specific scale grid; defaults to the stage-1 winner")
+    p.add_argument("--reference-run", type=Path,
+                   help="Prior run whose input hashes and exact fold assignments must match")
     args = p.parse_args()
+    if 30 not in args.C or 1.0 not in args.shape_scales:
+        p.error("Include C=30 and shape_scale=1 to reproduce the original baseline")
+    for values in [args.C, args.shape_scales, args.nb_alphas,
+                   args.nb_C or [], args.nb_shape_scales or []]:
+        if any(not np.isfinite(x) or x <= 0 for x in values):
+            p.error("All grid values must be finite and positive")
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=False)
     (out / "oof").mkdir()
@@ -193,6 +206,7 @@ def main():
                 "folds": args.folds, "seed": args.seed, "memory_size": 0,
                 "extra_training_data": [], "C": args.C, "shape_scales": args.shape_scales,
                 "nb_alphas_stage2": args.nb_alphas,
+                "nb_C_stage2": args.nb_C, "nb_shape_scales_stage2": args.nb_shape_scales,
                 "split_sha256": {n: sha256(ROOT / "data/splits" / f"{n}.csv") for n in splits},
                 "fold_manifest_sha256": sha256(out / "development_folds.csv"),
                 "source_sha256": {n: sha256(ROOT / n) for n in
@@ -200,13 +214,26 @@ def main():
                 "versions": {"python": platform.python_version(), "torch": torch.__version__,
                              "numpy": np.__version__, "scipy": scipy.__version__,
                              "sklearn": sklearn.__version__}}
+    previous = None
+    if args.reference_run is not None:
+        reference = ROOT / args.reference_run
+        previous_protocol = json.loads((reference / "protocol.json").read_text())
+        for key in ["split_sha256", "fold_manifest_sha256"]:
+            if protocol[key] != previous_protocol[key]:
+                raise RuntimeError(f"Reference run mismatch: {key}")
+        previous = json.loads((reference / "selection.json").read_text())["selected"]
+        if previous["nb_alpha"] != 0 or previous["C"] not in args.C or previous["shape_scale"] not in args.shape_scales:
+            p.error("Include the prior non-NB winner in the stage-1 grid")
+        protocol["reference_run"] = str(args.reference_run)
+        protocol["reference_selection_sha256"] = sha256(reference / "selection.json")
+        protocol["test_caveat"] = "This same test set was evaluated in the prior run; it is not a fresh independent test."
     dump_json(out / "protocol.json", protocol)
     for relative_path in protocol["source_sha256"]:
         target = out / "experiment_source" / relative_path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative_path, target)
     print(f"Protocol: {len(dev)} development links, {args.folds} fixed grouped folds; "
-          f"{len(splits['test'])} test links sealed until selection.", flush=True)
+          f"{len(splits['test'])} test links excluded from candidate selection.", flush=True)
     results = []
     with threadpool_limits(limits=1):
         for C in args.C:
@@ -216,11 +243,13 @@ def main():
                 run_candidate(config, texts, labels, folds, fold_ids, out, results)
         stage1 = min(results, key=ranking)
         print(f"STAGE 1 WINNER: {stage1['name']}", flush=True)
-        for alpha in args.nb_alphas:
-            config = {"name": config_name(stage1["C"], stage1["shape_scale"], alpha),
-                      "stage": "NB", "C": stage1["C"],
-                      "shape_scale": stage1["shape_scale"], "nb_alpha": alpha}
-            run_candidate(config, texts, labels, folds, fold_ids, out, results)
+        for C in args.nb_C or [stage1["C"]]:
+            for scale in args.nb_shape_scales or [stage1["shape_scale"]]:
+                for alpha in args.nb_alphas:
+                    config = {"name": config_name(C, scale, alpha),
+                              "stage": "NB", "C": C,
+                              "shape_scale": scale, "nb_alpha": alpha}
+                    run_candidate(config, texts, labels, folds, fold_ids, out, results)
         winner = min(results, key=ranking)
         nb_best = min([r for r in results if r["stage"] == "NB"], key=ranking)
         baseline = next(r for r in results if r["C"] == 30 and
@@ -229,6 +258,19 @@ def main():
         selection = {"baseline": baseline, "stage1_winner": stage1,
                      "nb_winner": nb_best, "selected": winner,
                      "test_used_for_selection": False}
+        incumbent = None
+        if previous is not None:
+            incumbent = next(r for r in results if r["name"] == previous["name"])
+            if incumbent["cv_accuracy"] != previous["cv_accuracy"]:
+                raise RuntimeError("The previous winner's OOF accuracy did not reproduce")
+            with (reference / "oof" / f"{incumbent['name']}.csv").open() as f:
+                old_scores = np.asarray([float(row["score_nbc"]) for row in csv.DictReader(f)])
+            with (out / "oof" / f"{incumbent['name']}.csv").open() as f:
+                new_scores = np.asarray([float(row["score_nbc"]) for row in csv.DictReader(f)])
+            np.testing.assert_allclose(new_scores, old_scores, rtol=0, atol=0)
+            selection["previous_winner_reproduced"] = incumbent
+            selection["previous_oof_scores_identical"] = True
+            selection["test_caveat"] = protocol["test_caveat"]
         dump_json(out / "selection.json", selection)
         print(f"SELECTION LOCKED: {winner['name']}; evaluating test now.", flush=True)
 
@@ -236,6 +278,8 @@ def main():
         test_labels = np.asarray([ex.label for ex in splits["test"]])
         test_results = []
         finalists = {r["name"]: r for r in [baseline, stage1, nb_best, winner]}
+        if incumbent is not None:
+            finalists[incumbent["name"]] = incumbent
         for config in finalists.values():
             model = fit(config, texts.tolist(), labels)
             directory = out / "evaluation_models" / config["name"]

@@ -1,0 +1,8 @@
+{
+  "name": "sample_0p5_c300",
+  "mode": "sample",
+  "ratio": 0.5,
+  "C": 300.0,
+  "shape_scale": 0.125,
+  "nb_alpha": 0.0
+}

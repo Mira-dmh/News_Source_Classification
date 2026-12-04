@@ -1,0 +1,34 @@
+{
+  "selected": {
+    "name": "matched_1x_c100",
+    "ratio": 1,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 6714,
+    "fit_seconds": 0.7777752079982747,
+    "val_accuracy": 0.8645251396648045,
+    "val_log_loss": 0.35617152597230983,
+    "val_fox_recall": 0.8166666666666667,
+    "val_nbc_recall": 0.9129213483146067,
+    "val_confusion_matrix": [
+      [
+        294,
+        66
+      ],
+      [
+        31,
+        325
+      ]
+    ]
+  },
+  "selected_by": "Highest validation accuracy, then lowest validation log loss, then prefer incumbent",
+  "includes_original_val_or_test": false,
+  "sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "training_manifest_sha256": "bf61c15427993133aec4efeda2d9c0e7a6a0aef5d74ef9889eb66e2e91440145"
+}

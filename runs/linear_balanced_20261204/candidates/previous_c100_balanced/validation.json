@@ -1,0 +1,24 @@
+{
+  "name": "previous_c100_balanced",
+  "C": 100.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0,
+  "extra": true,
+  "n_train": 87759,
+  "n_val": 716,
+  "fit_seconds": 11.490187833000164,
+  "val_accuracy": 0.8114525139664804,
+  "val_log_loss": 0.9490741866940113,
+  "val_fox_recall": 0.8055555555555556,
+  "val_nbc_recall": 0.8174157303370787,
+  "val_confusion_matrix": [
+    [
+      290,
+      70
+    ],
+    [
+      65,
+      291
+    ]
+  ]
+}

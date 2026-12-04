@@ -1,0 +1,203 @@
+{
+  "collection_date_local": "2026-12-04",
+  "timezone": "America/New_York",
+  "source": "NBC official article and Select sitemaps",
+  "command": "python -m pipeline.scrape --delay 2 links --source nbc --include '(-article\\.xml|sitemap-select\\.xml)$' --since 2023-11-01 --until 2026-02-28 --max-sitemaps 32 --max-links 60000 --out data/scraped/nbc_links.csv",
+  "window_field": "sitemap date field (lastmod, or publication_date fallback), not verified page publication dates",
+  "since": "2023-11-01",
+  "until": "2026-02-28",
+  "delay_seconds": 2.0,
+  "robots_checked": true,
+  "data_collection_http_requests": 31,
+  "sitemaps_read": 30,
+  "raw_nbc_rows": 46287,
+  "failed_sitemaps": 0,
+  "collection_script_sha256": "b88f5149a6e94054c43f06e9dc70734ff717712f0155e864ba39af05541cb309",
+  "raw_nbc_sha256": "7e48cc18c1ed2e5777a4549f515855f1b3a91eddd7aa5c024091cd8b8fb3f827",
+  "sitemap_response_cache": [
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2023-11-article.xml",
+      "cache_path": "data/scraped/cache/b62b58e066359620183bb8d02dfd72dd65c71ede.bin",
+      "bytes": 602206,
+      "sha256": "2dcbee29b3d0c8b0ef19a923c60445eca54bfaa6b5679abf005ca151c2a3ebac"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2023-12-article.xml",
+      "cache_path": "data/scraped/cache/e5c607d0364f154c74a03c8f7a9734befb7ec031.bin",
+      "bytes": 568451,
+      "sha256": "b74b7ad70a17f3556639163bd48538e6fd5e9254007c4445458ac47e19c8b9eb"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-01-article.xml",
+      "cache_path": "data/scraped/cache/e739fd7c686c29c7c3c1750a0b78be0a15d7ccae.bin",
+      "bytes": 649904,
+      "sha256": "3ae9d310d1f2416c5308573044f3db8fedec8f3617dd2f215e35a737cc786963"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-02-article.xml",
+      "cache_path": "data/scraped/cache/4b95e5d444695a5a787c1a2aacba55d240d5b0d0.bin",
+      "bytes": 640656,
+      "sha256": "d9b161ab421e424d7dbbff471c3d94f78109b537c98b19f3d2c3f6a68108c80b"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-03-article.xml",
+      "cache_path": "data/scraped/cache/c3242fbc836bdadcbc72d789a871ead722b7dd87.bin",
+      "bytes": 676069,
+      "sha256": "c1d7d87eac9abfbd964c3c3a1919ed669d71ee5bf85ed7fa3016f460167a2de5"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-04-article.xml",
+      "cache_path": "data/scraped/cache/309b84508ee178ad8ab4125dd1d71a27ca546524.bin",
+      "bytes": 625445,
+      "sha256": "06f2e3e10af15e01d626821a150066459235cce427e250b758ee440c97da96a1"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-05-article.xml",
+      "cache_path": "data/scraped/cache/ee298effd7f9c2381c46518653d6da95911b7a21.bin",
+      "bytes": 751301,
+      "sha256": "5e1255d2572c6a91b329e93833fc5c4aecfb9c639ad35b5e6e2037e88c0e8655"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-06-article.xml",
+      "cache_path": "data/scraped/cache/bbc1ba823e029ae325ea87f230651598ed5058dd.bin",
+      "bytes": 685292,
+      "sha256": "c5542c1c47e38437e5d5205c2595365cebb9eb61b6aa30b313bc0a2e035db756"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-07-article.xml",
+      "cache_path": "data/scraped/cache/d500f57057907622918b6f18cab31b7938aab5ff.bin",
+      "bytes": 685003,
+      "sha256": "65aada731dbc0b06569267da4cc4ca0ee96aff8b3ed27ca4ba8c11c087222244"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-08-article.xml",
+      "cache_path": "data/scraped/cache/b8211b92caf184b5e67dfb2e1c6390bd150709aa.bin",
+      "bytes": 653302,
+      "sha256": "f7fbf46ca7b601f6c574926816eb95e95d8536e9c54e59d142d72b72bcc7c29f"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-09-article.xml",
+      "cache_path": "data/scraped/cache/d8fd03a6b34a29755a9fb7c98d4808bd38c75ac6.bin",
+      "bytes": 601447,
+      "sha256": "0ba93ae4bd4b6f39dfb402c26906072d14eef132b910ddba2d197636244a78d1"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-10-article.xml",
+      "cache_path": "data/scraped/cache/462e9d2ead469cd619d235bfd5ae890a1ce5d775.bin",
+      "bytes": 660119,
+      "sha256": "dbc5f09a43ea812a3b3730260132f9ce9b833bf88db85010068ec3220752ccde"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-11-article.xml",
+      "cache_path": "data/scraped/cache/64ededd4dc50bc9344f6ec08f3f2d1274c4d6825.bin",
+      "bytes": 590788,
+      "sha256": "81e95ecf0a01059058d22904b2d3cd8947b849075916a338017a73825ef60732"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-12-article.xml",
+      "cache_path": "data/scraped/cache/2ca9b97ff5b715979b63fcbb03bbc64fc6a9bc63.bin",
+      "bytes": 496505,
+      "sha256": "f8afdcec1df74b17f8bf197270284122d327c1a76facac9bde188de44443ad30"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-01-article.xml",
+      "cache_path": "data/scraped/cache/e218beb2b7c192ec55d07a15511096bcb8577ed8.bin",
+      "bytes": 575538,
+      "sha256": "b914dca644c1df86abf994994f0a85f9e136cb05b5cc68948c89d20fbe4a10cf"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-02-article.xml",
+      "cache_path": "data/scraped/cache/dd2d7e50fec7c39b1df76b9cdbab8cb32a66992a.bin",
+      "bytes": 563926,
+      "sha256": "70f03290f2ed42cc5ab1a910cbc4867c718b228b6a728caaf0633f491d06dba9"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-03-article.xml",
+      "cache_path": "data/scraped/cache/af48591aab6bf4160be0f248578e15fad5cae0b2.bin",
+      "bytes": 655067,
+      "sha256": "2dcb1f649b0f739601b02befb781117ceb1a743252c818c596a202bbdf48ef40"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-04-article.xml",
+      "cache_path": "data/scraped/cache/6e412c18ca1fe574834b9d5ce2932df05c2cebee.bin",
+      "bytes": 650388,
+      "sha256": "f5d8ccf213466c1c3288ba73a0ecc9e61069b29668f1acf5db89bf2645237763"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-05-article.xml",
+      "cache_path": "data/scraped/cache/a53c2c613bb2ef892bcc6408219efc42e5cc1d43.bin",
+      "bytes": 650197,
+      "sha256": "9dd233119b4c4929da8679d157175d60ff11677744dc893801312450955bc975"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-06-article.xml",
+      "cache_path": "data/scraped/cache/9de9dc374f422c95ee527cf0c85e76e569af2848.bin",
+      "bytes": 561435,
+      "sha256": "d5a063cadd2deff64314ef67c43f94e05afd94858b5a645bd516d4c82f17ab7c"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-07-article.xml",
+      "cache_path": "data/scraped/cache/af6d240a7a68dd3a991662cedda6471f691c8937.bin",
+      "bytes": 593338,
+      "sha256": "f87700ae7300a66625259e21fb7be4642dfc7c0a5af0409229807b650063af55"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-08-article.xml",
+      "cache_path": "data/scraped/cache/b779d8fec9bf3e5b4852302284bd3f72f9b271fd.bin",
+      "bytes": 585828,
+      "sha256": "38fe49d1ce26fbc69a1e8a2c9774f1024fe5013cebd71a49355d29d082a67c43"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-09-article.xml",
+      "cache_path": "data/scraped/cache/a2211a021461c1f261ec1d3d44d653264c945071.bin",
+      "bytes": 597636,
+      "sha256": "3e0751c3c7cf669fb2891a3850dd835d6c714a8936a29b1695066254fae9eb33"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-10-article.xml",
+      "cache_path": "data/scraped/cache/64dd70ef1a3b815169d3091c16a825a63adecaf3.bin",
+      "bytes": 517969,
+      "sha256": "2458befc2fe6b29a1f8a88d3bded5b84cee2e804bc4d18068e1842402d6812c2"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-11-article.xml",
+      "cache_path": "data/scraped/cache/6c2e77544cd350c6a9893fab132bcbb2a0e851c4.bin",
+      "bytes": 502044,
+      "sha256": "3cd5716ed55d4c3ed77d391342599165f91f43b55db9189c2d1edf3caad07e25"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-12-article.xml",
+      "cache_path": "data/scraped/cache/623243c58981d42a452e45ce55c4bdcfad1e3b0b.bin",
+      "bytes": 466632,
+      "sha256": "b70f3835f1d77db8150f4e10e9020156af4606f269b1f5496cb8c56f9cbf7cf5"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2026-01-article.xml",
+      "cache_path": "data/scraped/cache/44e70c64825980eabc6b35a2e2af50fd8c4fd002.bin",
+      "bytes": 451617,
+      "sha256": "bc0971b17681169e32a17a429a92445fb3f77de8bd5d8e7ca17047904d169989"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-2026-02-article.xml",
+      "cache_path": "data/scraped/cache/743d8ca15db7195225e91c59e1faeaf2a86ca936.bin",
+      "bytes": 488395,
+      "sha256": "b206798314eb6687229fca694bfee43468c479ac5253ea83725fd6da97d55bb0"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-index",
+      "cache_path": "data/scraped/cache/6b115d3cf6bbe9b4c57a1cfd77b0ed28a00725fa.bin",
+      "bytes": 91762,
+      "sha256": "c89e28bb995663c9e3cc5d30e5b55a883f3485275eaeb48760cc30c52ace3d6a"
+    },
+    {
+      "url": "https://www.nbcnews.com/sitemap/nbcnews/sitemap-select.xml",
+      "cache_path": "data/scraped/cache/db814bbc7f58c06a03146ea45abe88a1f5d471ab.bin",
+      "bytes": 701086,
+      "sha256": "53010680ebbbafdb1e28d0630be7cc62e98ed7102e749bda5da4b2f7ed213ce7"
+    }
+  ],
+  "fox_data": "Reused existing fox_links.csv unchanged; not recollected in this run",
+  "page_review": "27 section-stratified page checks; see article_page_checks.csv and reviewed_exclusions.csv",
+  "final_artifact_directory": "data/curated/extra_20261204_final",
+  "publication_status": "Local only"
+}

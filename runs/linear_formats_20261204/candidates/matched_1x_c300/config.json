@@ -1,0 +1,8 @@
+{
+  "name": "matched_1x_c300",
+  "ratio": 1,
+  "C": 300.0,
+  "shape_scale": 0.125,
+  "nb_alpha": 0.0,
+  "mode": "matched"
+}

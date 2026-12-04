@@ -1,0 +1,7 @@
+{
+  "name": "balanced_c10_shape0p25",
+  "C": 10.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0,
+  "extra": true
+}

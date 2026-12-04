@@ -1,0 +1,11 @@
+{
+  "seed_source": "homepage and original train only",
+  "seed_train_sha256": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+  "pages_attempted": 112,
+  "urls_discovered": 110,
+  "novel_model_inputs": 12,
+  "remaining_queue": 0,
+  "http_requests": 113,
+  "target": 300,
+  "scope": "Bounded crawl; no claim of exhaustive Fox archive coverage"
+}

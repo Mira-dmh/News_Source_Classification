@@ -1,0 +1,121 @@
+[
+  {
+    "name": "incumbent_sample3_c100",
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "incumbent",
+    "n_train_rows": 13427,
+    "fit_seconds": 0.0,
+    "val_accuracy": 0.8547486033519553,
+    "val_log_loss": 0.48065153502369784,
+    "val_fox_recall": 0.7861111111111111,
+    "val_nbc_recall": 0.9241573033707865,
+    "val_confusion_matrix": [
+      [
+        283,
+        77
+      ],
+      [
+        27,
+        329
+      ]
+    ]
+  },
+  {
+    "name": "matched_1x_c100",
+    "ratio": 1,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 6714,
+    "fit_seconds": 0.7777752079982747,
+    "val_accuracy": 0.8645251396648045,
+    "val_log_loss": 0.35617152597230983,
+    "val_fox_recall": 0.8166666666666667,
+    "val_nbc_recall": 0.9129213483146067,
+    "val_confusion_matrix": [
+      [
+        294,
+        66
+      ],
+      [
+        31,
+        325
+      ]
+    ]
+  },
+  {
+    "name": "matched_1x_c300",
+    "ratio": 1,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 6714,
+    "fit_seconds": 0.5358979159991577,
+    "val_accuracy": 0.8603351955307262,
+    "val_log_loss": 0.4018064443373728,
+    "val_fox_recall": 0.8166666666666667,
+    "val_nbc_recall": 0.9044943820224719,
+    "val_confusion_matrix": [
+      [
+        294,
+        66
+      ],
+      [
+        34,
+        322
+      ]
+    ]
+  },
+  {
+    "name": "matched_3x_c100",
+    "ratio": 3,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 13428,
+    "fit_seconds": 1.408033499999874,
+    "val_accuracy": 0.8533519553072626,
+    "val_log_loss": 0.3456899135663856,
+    "val_fox_recall": 0.8138888888888889,
+    "val_nbc_recall": 0.8932584269662921,
+    "val_confusion_matrix": [
+      [
+        293,
+        67
+      ],
+      [
+        38,
+        318
+      ]
+    ]
+  },
+  {
+    "name": "matched_3x_c300",
+    "ratio": 3,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "mode": "matched",
+    "n_train_rows": 13428,
+    "fit_seconds": 1.0051021250001213,
+    "val_accuracy": 0.8589385474860335,
+    "val_log_loss": 0.4155678510431013,
+    "val_fox_recall": 0.8194444444444444,
+    "val_nbc_recall": 0.898876404494382,
+    "val_confusion_matrix": [
+      [
+        295,
+        65
+      ],
+      [
+        36,
+        320
+      ]
+    ]
+  }
+]

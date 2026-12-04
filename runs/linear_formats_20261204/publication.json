@@ -1,0 +1,44 @@
+{
+  "package": "Best format-matched linear model and reproducible experiment records",
+  "repository": "https://github.com/Mira-dmh/News_Source_Classification",
+  "target_branch": "linear-format-matched-best-20261204",
+  "base_commit": "3a287d74640acef048ad3ab8c7b30e2139acdaef",
+  "previous_published_branch": "linear-tuned-c100-shape025-20261204",
+  "observed_main_before_publication": "d5b40e07e78cf9f00fe2d88b50968623f0e8724d",
+  "selection": "matched_1x_c100",
+  "validation_accuracy": 0.8645251396648045,
+  "test_accuracy": 0.8720770288858322,
+  "training_rows": 6714,
+  "test_used_for_selection": false,
+  "selected_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "previous_best_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "52aea535ea21e1f347d82f19d11b1b7ace334f7e4282146128c93eb90637fb7a"
+  },
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "preservation": "Publish only this new branch; no merge, force-push, deletion or existing-branch update",
+  "artifact_policy": "All selected bundles/backups, experiment records and data are included; intermediate candidate weight binaries and cached web responses remain local.",
+  "huggingface_submission": false,
+  "training_metrics_and_checkpoint_hashes_unchanged": true,
+  "prepublication_checks": {
+    "isolated_staged_files_only": true,
+    "unit_tests_passed": 17,
+    "validation_candidates_reproduced": 5,
+    "all_validation_predictions_identical": true,
+    "both_finalists_test_predictions_identical": true,
+    "selected_candidate_reproduced": "matched_1x_c100",
+    "original_split_hashes_unchanged": true,
+    "current_and_previous_checkpoint_hashes_verified": true,
+    "relative_documentation_links_verified": true
+  }
+}

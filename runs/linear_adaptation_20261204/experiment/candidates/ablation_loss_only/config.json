@@ -1,0 +1,8 @@
+{
+  "name": "ablation_loss_only",
+  "mode": "loss_only",
+  "mass_ratio": 1.0,
+  "C": 300.0,
+  "shape_scale": 0.125,
+  "nb_alpha": 0.0
+}

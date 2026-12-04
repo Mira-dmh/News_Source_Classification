@@ -1,30 +1,55 @@
-# News Source Classification — tuned linear model
+# News Source Classification — format-matched linear model
 
-This branch contains the selected linear classifier and the full C/shape-weight/NB experiment records. The original model is preserved on `main` and in `original_submission/`.
+**Current local model:** `C=100`, `shape_scale=0.25`, NB and exact-match memory disabled. Trained on the original 3,357 training links plus 3,357 unique extra links sampled to match the original training distribution, for **6,714 total**. Validation/test data are excluded from fitting. **Published on the separate `linear-format-matched-best-20261204` branch. Existing branches are preserved; no Hugging Face submission was made.**
 
-**Selected configuration:** `C=100`, `shape_scale=0.25`, `nb_alpha=0` (NB disabled), exact-match memory disabled. The root `model.pt` is refitted on all 4,800 provided examples.
+| Fixed-split comparison | Training rows | Validation (716) | Test (727) |
+|---|---:|---:|---:|
+| Previous local best: class-balanced article-heavy extras | 13,427 | 85.47% (612/716) | 85.14% (619/727) |
+| **Selected: 1× extra data matching source/content/program proportions** | **6,714** | **86.45% (619/716)** | **87.21% (634/727)** |
 
-| Configuration | Development 5-fold OOF accuracy | Held-out test accuracy |
-|---|---:|---:|
-| Original classifier: C=30, shape=1, NB off | 84.02% | 83.91% (610/727) |
-| **Selected: C=100, shape=0.25, NB off** | **84.36%** | **84.18% (612/727)** |
-| Best NB attempt: C=100, shape=0.25, alpha=0.25 | 83.65% | 83.49% (607/727) |
+The selected model gains 7 validation and 15 test predictions. Validation log loss improves from 0.4807 to 0.3562; test log loss improves from 0.4859 to 0.3583. It was selected on validation accuracy before test scoring. The course evaluator reproduced both accuracy figures. These are the same reused holdouts from earlier experiments, not fresh independent tests.
 
-All 15 candidates share the same five grouped folds over the original train+validation data (4,073 links). Selection was frozen before evaluating the reserved 727-link test set. The improvement is small (two additional correct test predictions); it is not a claim of statistically significant improvement. These memory-free results are not directly comparable with the memory-enabled leaderboard score.
+## Collection, sampling and experiments
 
-## Submission files
+New collection covers NBC video/program links and slideshows, plus Fox live-news pages discovered through public pages and the Internet Archive public CDX index. Joint cleaning retained **14,247 newly collected NBC video links, 611 NBC gallery links, and 577 Fox live links**. These counts describe the available pool, not how many were all used for training. Historical archive HTTP 200 records are discovery evidence; 16 Fox and 14 NBC page spot checks passed current title/canonical-source checks.
 
-Upload the three root files: `model.py`, `preprocess.py`, and `model.pt`. They use PyTorch and the Python standard library for inference. Training feature scaling and NB transforms are folded into the exported coefficients.
+Sampling exactly matches **10 source/content/program groups defined from the original train split only**, including NBC Select separately. Nightly News full episodes are grouped with other Nightly News videos because dates disappear under the official input reduction and strict deduplication leaves only 9 new full-episode inputs. No duplicate rows are manufactured to meet quotas. The model still sees reduced headline tokens only; URL source/section/program paths are used for sampling, never inference features.
 
-The full-data submission weights include the original test links in training. Use the separate development-only checkpoints in `runs/linear_tuning_20261204/evaluation_models/` to reproduce held-out test results.
+| New candidate | Extra rows | C | Shape weight | Validation |
+|---|---:|---:|---:|---:|
+| **Selected: matched 1×** | **3,357** | **100** | **0.25** | **86.45%** |
+| Matched 1× | 3,357 | 300 | 0.125 | 86.03% |
+| Matched 3× | 10,071 | 100 | 0.25 | 85.34% |
+| Matched 3× | 10,071 | 300 | 0.125 | 85.89% |
 
-## Reproduce
+Only the previous best and validation-selected new candidate were evaluated on test. The larger sample did not win. Improvements are not uniform: NBC program videos improved, while NBC ordinary articles lost some accuracy; Fox live-news remains weak.
+
+See the [Chinese experiment report](EXPERIMENTS_FORMATS.md), [curation and quotas](data/curated/formats_20261204/README.md), [complete comparison](runs/linear_formats_20261204/comparison.csv), and [format breakdown](runs/linear_formats_20261204/format_breakdown.csv).
+
+## Current files and preserved versions
+
+The root `model.py`, `preprocess.py`, and `model.pt` are the selected checkpoint. Inference uses PyTorch and the standard library. The identical bundle and hashes are in [submission](runs/linear_formats_20261204/submission/manifest.json). These exact weights produced the table above; no refit on validation/test was performed.
+
+Previous root files are preserved in `runs/linear_formats_20261204/previous_submission/`; the prior best also remains in `runs/linear_adaptation_20261204/experiment/submission/`. Earlier candidates and the original memory-enabled model remain in their original directories. Memory-free local scores are not directly comparable to the old memory-enabled leaderboard score.
+
+Exact training rows: [train_used.csv](runs/linear_formats_20261204/training_data/train_used.csv). Extra rows with provenance: [extra_used.csv](runs/linear_formats_20261204/training_data/extra_used.csv). All original split file hashes are unchanged.
+
+## Reproduce locally
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-tuning.txt
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m pipeline.tune_linear --out runs/linear_tuning_reproduce
+OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
+# Uses saved cleaned samples and the immutable previous best bundle.
+OMP_NUM_THREADS=1 .venv/bin/python -m pipeline.train_formats --out runs/linear_formats_reproduce
 ```
 
-See [EXPERIMENTS.md](EXPERIMENTS.md) for the detailed Chinese experiment report and commands. [Candidate metrics](runs/linear_tuning_20261204/candidates.csv), [selection](runs/linear_tuning_20261204/selection.json), [held-out results](runs/linear_tuning_20261204/heldout_test.json), and [verification](runs/linear_tuning_20261204/verification.json) are included. The original split files are unchanged.
+The driver refuses to overwrite a run and never automatically replaces root submission files or writes to a remote service. It snapshots source code, reproduces all 716 incumbent validation scores, strictly restores every new checkpoint, freezes selection, then scores two finalists on test. [Protocol](runs/linear_formats_20261204/protocol.json), [selection](runs/linear_formats_20261204/selection.json), [verification](runs/linear_formats_20261204/verification.json), [17 passing tests](runs/linear_formats_20261204/tests.txt), and [local promotion record](runs/linear_formats_20261204/promotion.json) are included.
+
+Earlier reports: [adaptation and data-volume diagnosis](EXPERIMENTS_ADAPTATION.md), [full balanced-data training](EXPERIMENTS_BALANCED_DATA.md), [round 2 tuning](EXPERIMENTS_ROUND2.md), [round 1 tuning](EXPERIMENTS.md).
+
+## Publication and checkpoint retention
+
+This branch publishes the selected model, data/audit records, training code, experiment metrics and predictions, and prior selected-model backups. Intermediate candidate weights remain local and can be regenerated with the recorded scripts. Selected submission bundles and previous-submission backups are included. Original split files are unchanged.
+
+The `publication`, `github_synced` and local-path fields inside frozen experiment records describe the state at training time. The subsequent GitHub publication is recorded separately in [publication.json](runs/linear_formats_20261204/publication.json); no training metrics or checkpoint hashes were rewritten for publication.

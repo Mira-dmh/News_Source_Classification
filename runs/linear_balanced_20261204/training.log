@@ -1,0 +1,15 @@
+Data verified: original train=3357; augmented train=87759; val=716; test=727
+FIT previous_c100_original n_train=3357
+VAL previous_c100_original: accuracy=0.842179 loss=0.390630 fit=0.3s
+FIT round2_c300_original n_train=3357
+VAL round2_c300_original: accuracy=0.843575 loss=0.411698 fit=0.3s
+FIT previous_c100_balanced n_train=87759
+VAL previous_c100_balanced: accuracy=0.811453 loss=0.949074 fit=11.5s
+FIT round2_c300_balanced n_train=87759
+VAL round2_c300_balanced: accuracy=0.815642 loss=1.175608 fit=6.2s
+SELECTION LOCKED: round2_c300_original
+TEST previous_c100_original: accuracy=0.839065 loss=0.403057
+TEST round2_c300_original: accuracy=0.844567 loss=0.408823
+TEST previous_c100_balanced: accuracy=0.825309 loss=0.771933
+TEST round2_c300_balanced: accuracy=0.822558 loss=0.988445
+DONE: selected checkpoint in /Users/liumuwen/Documents/CIS5190/final project/News_Source_Classification_publish/runs/linear_balanced_20261204/submission

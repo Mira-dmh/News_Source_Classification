@@ -14,3 +14,12 @@ original_submission/model.pt
 !original_submission/model.pt
 !runs/linear_tuning_20261204/evaluation_models/*/model.pt
 !runs/linear_tuning_20261204/submission/model.pt
+!runs/linear_tuning_round2_20261204/evaluation_models/*/model.pt
+!runs/linear_tuning_round2_20261204/submission/model.pt
+
+# Intermediate candidate weights stay local; metrics and predictions are versioned.
+runs/**/candidates/*/model.pt
+# Version the selected format-matched model and preserved prior selected bundles.
+!runs/linear_formats_20261204/submission/model.pt
+!runs/linear_balanced_20261204/submission/model.pt
+!runs/linear_balanced_regularized_20261204/submission/model.pt

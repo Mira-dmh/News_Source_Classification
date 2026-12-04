@@ -1,0 +1,40 @@
+FIT baseline_reproduced rows=3357
+VAL baseline_reproduced acc=0.843575 loss=0.411698 fit=0.3s
+FIT sample_0p5_c100 rows=5035
+VAL sample_0p5_c100 acc=0.833799 loss=0.387200 fit=0.4s
+FIT sample_0p5_c300 rows=5035
+VAL sample_0p5_c300 acc=0.849162 loss=0.413996 fit=0.4s
+FIT sample_1_c100 rows=6713
+VAL sample_1_c100 acc=0.849162 loss=0.413823 fit=0.8s
+FIT sample_1_c300 rows=6713
+VAL sample_1_c300 acc=0.849162 loss=0.466540 fit=0.5s
+FIT sample_3_c100 rows=13427
+VAL sample_3_c100 acc=0.854749 loss=0.480652 fit=1.4s
+FIT sample_3_c300 rows=13427
+VAL sample_3_c300 acc=0.846369 loss=0.562170 fit=1.0s
+FIT weighted_0p25_c100 rows=87759
+VAL weighted_0p25_c100 acc=0.817039 loss=0.396145 fit=7.4s
+FIT weighted_0p25_c300 rows=87759
+VAL weighted_0p25_c300 acc=0.840782 loss=0.404583 fit=5.9s
+FIT weighted_1_c100 rows=87759
+VAL weighted_1_c100 acc=0.829609 loss=0.423677 fit=10.8s
+FIT weighted_1_c300 rows=87759
+VAL weighted_1_c300 acc=0.832402 loss=0.476736 fit=7.7s
+FIT weighted_3_c100 rows=87759
+VAL weighted_3_c100 acc=0.818436 loss=0.460565 fit=12.9s
+FIT weighted_3_c300 rows=87759
+VAL weighted_3_c300 acc=0.819832 loss=0.539251 fit=6.4s
+FIT ablation_loss_only rows=87759
+VAL ablation_loss_only acc=0.825419 loss=0.498615 fit=7.4s
+FIT ablation_weighted_all_vocab rows=87759
+VAL ablation_weighted_all_vocab acc=0.829609 loss=0.481502 fit=7.5s
+FIT ablation_frozen_statistics rows=87759
+VAL ablation_frozen_statistics acc=0.815642 loss=0.545195 fit=4.2s
+SELECTION LOCKED: sample_3_c100
+TEST baseline_reproduced acc=0.844567
+TEST sample_3_c100 acc=0.851444
+TEST ablation_loss_only acc=0.840440
+TEST ablation_weighted_all_vocab acc=0.852820
+TEST ablation_frozen_statistics acc=0.840440
+TEST weighted_0p25_c300 acc=0.850069
+DONE /Users/liumuwen/Documents/CIS5190/final project/News_Source_Classification_publish/runs/linear_adaptation_20261204/experiment/submission

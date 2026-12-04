@@ -1,0 +1,104 @@
+[
+  {
+    "name": "baseline_reproduced",
+    "accuracy": 0.844566712517194,
+    "log_loss": 0.4088230862862101,
+    "fox_recall": 0.7905027932960894,
+    "nbc_recall": 0.8970189701897019,
+    "confusion_matrix": [
+      [
+        283,
+        75
+      ],
+      [
+        38,
+        331
+      ]
+    ]
+  },
+  {
+    "name": "sample_3_c100",
+    "accuracy": 0.8514442916093535,
+    "log_loss": 0.4858838952763828,
+    "fox_recall": 0.7793296089385475,
+    "nbc_recall": 0.9214092140921409,
+    "confusion_matrix": [
+      [
+        279,
+        79
+      ],
+      [
+        29,
+        340
+      ]
+    ]
+  },
+  {
+    "name": "ablation_loss_only",
+    "accuracy": 0.8404401650618982,
+    "log_loss": 0.44843854534451855,
+    "fox_recall": 0.8100558659217877,
+    "nbc_recall": 0.8699186991869918,
+    "confusion_matrix": [
+      [
+        290,
+        68
+      ],
+      [
+        48,
+        321
+      ]
+    ]
+  },
+  {
+    "name": "ablation_weighted_all_vocab",
+    "accuracy": 0.8528198074277854,
+    "log_loss": 0.4381133141131264,
+    "fox_recall": 0.8296089385474861,
+    "nbc_recall": 0.8753387533875339,
+    "confusion_matrix": [
+      [
+        297,
+        61
+      ],
+      [
+        46,
+        323
+      ]
+    ]
+  },
+  {
+    "name": "ablation_frozen_statistics",
+    "accuracy": 0.8404401650618982,
+    "log_loss": 0.4781946476903826,
+    "fox_recall": 0.8212290502793296,
+    "nbc_recall": 0.8590785907859079,
+    "confusion_matrix": [
+      [
+        294,
+        64
+      ],
+      [
+        52,
+        317
+      ]
+    ]
+  },
+  {
+    "name": "weighted_0p25_c300",
+    "accuracy": 0.8500687757909215,
+    "log_loss": 0.38535267924575833,
+    "fox_recall": 0.8016759776536313,
+    "nbc_recall": 0.8970189701897019,
+    "confusion_matrix": [
+      [
+        287,
+        71
+      ],
+      [
+        38,
+        331
+      ]
+    ]
+  }
+]

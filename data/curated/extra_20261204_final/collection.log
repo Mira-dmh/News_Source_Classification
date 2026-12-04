@@ -1,0 +1,32 @@
+Counting overlap with 4800 links from ['/Users/liumuwen/Documents/CIS5190/final project/News_Source_Classification_publish/url_train.csv']; 0 already in data/scraped/nbc_links.csv
+[index] https://www.nbcnews.com/sitemap/nbcnews/sitemap-index: 29/675 child sitemaps selected
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-select.xml: 4825 links (2018-12-13..2026-12-04), 1995 in window, 202 already in url_train, 1995 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2026-01-article.xml: 1204 links (2026-01-01..2026-01-31), 1204 in window, 0 already in url_train, 1204 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-09-article.xml: 1590 links (2024-09-01..2024-09-30), 1590 in window, 0 already in url_train, 1590 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-12-article.xml: 1317 links (2024-12-01..2024-12-31), 1317 in window, 0 already in url_train, 1317 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-07-article.xml: 1809 links (2024-07-01..2024-07-31), 1809 in window, 0 already in url_train, 1809 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-05-article.xml: 1980 links (2024-05-01..2024-05-31), 1980 in window, 0 already in url_train, 1980 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-01-article.xml: 1524 links (2025-01-01..2025-02-01), 1524 in window, 0 already in url_train, 1524 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2026-02-article.xml: 1296 links (2026-02-01..2026-02-28), 1296 in window, 0 already in url_train, 1296 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-06-article.xml: 1489 links (2025-06-01..2025-06-30), 1489 in window, 0 already in url_train, 1489 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-04-article.xml: 1724 links (2025-04-01..2025-04-30), 1724 in window, 0 already in url_train, 1724 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-10-article.xml: 1373 links (2025-10-01..2025-10-31), 1373 in window, 155 already in url_train, 1373 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-02-article.xml: 1492 links (2025-02-01..2025-02-28), 1492 in window, 0 already in url_train, 1492 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-05-article.xml: 1725 links (2025-05-01..2025-05-31), 1725 in window, 0 already in url_train, 1725 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-09-article.xml: 1579 links (2025-09-01..2025-09-30), 1579 in window, 204 already in url_train, 1579 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-03-article.xml: 1728 links (2025-03-01..2025-04-01), 1728 in window, 0 already in url_train, 1728 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2023-12-article.xml: 1493 links (2023-12-01..2024-01-01), 1493 in window, 0 already in url_train, 1493 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-07-article.xml: 1571 links (2025-07-01..2025-07-31), 1570 in window, 189 already in url_train, 1570 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-11-article.xml: 1339 links (2025-11-01..2025-11-30), 1339 in window, 73 already in url_train, 1339 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-02-article.xml: 1683 links (2024-02-01..2024-02-29), 1683 in window, 0 already in url_train, 1683 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-08-article.xml: 1729 links (2024-08-01..2024-08-31), 1729 in window, 0 already in url_train, 1729 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-10-article.xml: 1743 links (2024-10-01..2024-11-01), 1743 in window, 0 already in url_train, 1743 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-11-article.xml: 1571 links (2024-11-01..2024-11-30), 1571 in window, 0 already in url_train, 1571 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-06-article.xml: 1811 links (2024-06-01..2024-06-30), 1811 in window, 0 already in url_train, 1811 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-04-article.xml: 1646 links (2024-04-01..2024-04-30), 1645 in window, 0 already in url_train, 1645 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-03-article.xml: 1792 links (2024-03-01..2024-03-31), 1792 in window, 0 already in url_train, 1792 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-12-article.xml: 1243 links (2025-12-01..2025-12-31), 1243 in window, 0 already in url_train, 1243 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2024-01-article.xml: 1712 links (2024-01-01..2024-02-01), 1712 in window, 0 already in url_train, 1712 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2023-11-article.xml: 1587 links (2023-11-01..2023-11-30), 1587 in window, 0 already in url_train, 1587 new
+[urlset] https://www.nbcnews.com/sitemap/nbcnews/sitemap-2025-08-article.xml: 1545 links (2025-08-01..2025-08-31), 1544 in window, 204 already in url_train, 1544 new
+Done: 46287 new links -> data/scraped/nbc_links.csv (30 sitemaps, 31 HTTP requests)
