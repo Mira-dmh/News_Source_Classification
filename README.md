@@ -1,82 +1,78 @@
-# News Source Classification — format-matched linear model
+# News Source Classification
 
-**Final model on main:** `C=100`, `shape_scale=0.25`, NB and exact-match memory disabled. Trained on the original 3,357 training links plus 3,357 unique extra links sampled to match the original training distribution, for **6,714 total**. Validation/test data are excluded from fitting. **Merged into `main` together with the alternative classifier and collection code. The final lookup-free weights produced 86.5625% online as ABC on December 4; 96.9875% remains the historical best. Prior branches and checkpoints are preserved.**
+Classify Fox News versus NBC News from the headline words remaining after the official URL reduction. The selected model combines word n-gram TF-IDF and shape features in logistic regression. **Exact-title lookup and lookup-miss bias are disabled.**
 
-**Selected version remains the model with headline lookup disabled.** The [leaderboard-gap audit and follow-up experiments](EXPERIMENTS_LEADERBOARD_GAP.md) explain the removed lookup and absence bias. Refit on the fixed training split, the old classifier scores 83.22% on the reused local test split, versus 87.21% for the current classifier; adding the old overlapping public-crawl lookup and bias reproduces 96.42%. The four-candidate character-feature experiment did not establish a stable accuracy gain and does not replace the root model. The [course-policy review](COURSE_LOOKUP_POLICY_REVIEW.md) found no explicit approval or prohibition of exact-headline lookup.
+## Final model and results
 
-These follow-up results, analysis, reproducible scripts, prediction records, and experimental candidate bundle are included on this branch. No new Hugging Face submission accompanies this update. See the [follow-up results index](runs/leaderboard_gap_20261204/README.md) and [publication verification](runs/followup_publication_20261204/verification.json). Reports and run JSON preserve their historical analysis-time status (including "not pushed" flags); this later synchronization is recorded separately in [publication.json](runs/followup_publication_20261204/publication.json).
+The root `model.py`, `preprocess.py` and `model.pt` are the selected submission. It uses `C=100`, `shape_scale=0.25`, and no NB or character block. Training uses 3,357 original examples plus 3,357 unique extras sampled to match the original source/content/program proportions: **6,714 rows total**. Validation and test are excluded from fitting.
 
-| Fixed-split comparison | Training rows | Validation (716) | Test (727) |
-|---|---:|---:|---:|
-| Previous local best: class-balanced article-heavy extras | 13,427 | 85.47% (612/716) | 85.14% (619/727) |
-| **Selected: 1× extra data matching source/content/program proportions** | **6,714** | **86.45% (619/716)** | **87.21% (634/727)** |
+| Evaluation | Accuracy | Correct / total |
+|---|---:|---:|
+| Local validation | 86.45% | 619 / 716 |
+| Local test | 87.21% | 634 / 727 |
+| Official online, ABC, December 4, 2026 | **86.5625%** | See the submission receipt |
 
-The selected model gains 7 validation and 15 test predictions. Validation log loss improves from 0.4807 to 0.3562; test log loss improves from 0.4859 to 0.3583. It was selected on validation accuracy before test scoring. The course evaluator reproduced both accuracy figures. These are the same reused holdouts from earlier experiments, not fresh independent tests.
+The team's historical online best is **96.9875%**. It is a separate result associated with a different prediction mechanism; the exact historical upload identity remains unproven. See the [leaderboard-gap analysis](docs/experiments/leaderboard_gap.md). Local holdouts were reused during development and are not fresh independent tests.
 
-## Final report, demo and reproducible EDA
+## Project materials
 
-- [Five-page final report](report/main.pdf), [Overleaf source](report/main.tex) and [Section 1.5 coverage](report/requirements_coverage.md).
-- [12-slide interactive demo](demo/video_demo/index.html), [three-person English script](demo/video_demo/speaker_notes.txt), and [15-slide broadsheet presentation](demo/fox-or-nbc-broadsheet.html). Open the HTML in a browser; arrow keys navigate, N shows notes in the interactive deck. The same final model is embedded in the live demo.
-- [EDA results and methods](analysis/README.md): source balance, normalized headline lengths, training format shift and cleaning exclusions. `python -m analysis.build_eda` regenerates PNG/PDF figures, CSV tables and a source-hash manifest. Descriptive distributions use training only; splits and model weights are unchanged.
-- [Alternative classifier](experiments/tfidf_ngram_lr/README.md) and [NBC scraping code](scraping/). Their historical evaluation settings differ from the final fixed splits; do not pool their metrics into the final table.
-- [Main integration record](MAIN_INTEGRATION.md) explains branch provenance and the two resolved conflicts.
+| Material | Location |
+|---|---|
+| Final report | [Five-page PDF](report/main.pdf), [Overleaf source](report/main.tex), [build instructions](report/README.md) |
+| Video demo | [12-slide interactive deck](demo/video_demo/index.html), [three-person script](demo/video_demo/speaker_notes.txt) |
+| Extended presentation | [15-slide broadsheet deck](demo/fox-or-nbc-broadsheet.html) |
+| Exploratory data analysis | [Methods, findings and reproduction](analysis/README.md) |
+| Complete dataset | [Hugging Face dataset](https://huggingface.co/datasets/Muwen54/news-source-classification-abc) |
+| Experiments and historical decisions | [Documentation index](docs/README.md) |
+| Course report requirements | [Section 1.5 coverage](report/requirements_coverage.md) |
+
+Open the demo HTML in a browser. Arrow keys navigate; N toggles notes and F toggles fullscreen in the 12-slide deck. The live demo embeds the selected model.
+
+## Run locally
+
+Inference requires PyTorch and the standard library. Install `requirements.txt` for inference, or `requirements-analysis.txt` for the full training/EDA environment:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-analysis.txt
 OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python eval_project_b.py \
+  --model model.py --preprocess preprocess.py --weights model.pt \
+  --csv data/splits/test.csv
 .venv/bin/python -m analysis.build_eda
-.venv/bin/python eval_project_b.py --model model.py --preprocess preprocess.py --weights model.pt --csv data/splits/test.csv
-# Optional report regeneration with a TeX installation:
+```
+
+To reproduce the final training experiment with the saved cleaned samples and previous-model backup, choose a new output directory:
+
+```bash
+OMP_NUM_THREADS=1 .venv/bin/python -m pipeline.train_formats --out runs/linear_formats_reproduce
+```
+
+The driver refuses to overwrite an existing run and does not automatically replace root submission files. It fits features on training data, selects on validation, then scores the selected candidate and prior incumbent on test. The [format-matched experiment](docs/experiments/format_matched_data.md) documents the protocol and limitations.
+
+To rebuild the report with a TeX installation:
+
+```bash
 cd report
 latexmk -pdf main.tex
 ```
 
-The complete collected datasets are published at [Muwen54/news-source-classification-abc](https://huggingface.co/datasets/Muwen54/news-source-classification-abc). Use the root `model.py`, `preprocess.py`, and `model.pt` for the selected submission; other checkpoint directories are preserved experiments.
+## Repository guide
 
-## Collection, sampling and experiments
+- Root `model.py`, `preprocess.py`, `model.pt`: selected submission.
+- `pipeline/`, `scraping/`: collection, cleaning, sampling, training and evaluation helpers.
+- `data/`: supplied splits, collected snapshots and curated data. Only headline text is a prediction input; source/section/program fields are provenance and sampling metadata.
+- `analysis/`: reproducible training-data EDA, figures and summary tables.
+- `report/`, `demo/`: written report, presentations and speaker notes.
+- `experiments/`: alternative model implementations and preserved teammate submissions.
+- `runs/`: experiment outputs, predictions, manifests and model backups.
+- `docs/experiments/`: six chronological experiment reports.
+- `docs/archive/`: course-policy review, main-integration history and document migration records.
 
-New collection covers NBC video/program links and slideshows, plus Fox live-news pages discovered through public pages and the Internet Archive public CDX index. Joint cleaning retained **14,247 newly collected NBC video links, 611 NBC gallery links, and 577 Fox live links**. These counts describe the available pool, not how many were all used for training. Historical archive HTTP 200 records are discovery evidence; 16 Fox and 14 NBC page spot checks passed current title/canonical-source checks.
+## Reproducibility and retained versions
 
-Sampling exactly matches **10 source/content/program groups defined from the original train split only**, including NBC Select separately. Nightly News full episodes are grouped with other Nightly News videos because dates disappear under the official input reduction and strict deduplication leaves only 9 new full-episode inputs. No duplicate rows are manufactured to meet quotas. The model still sees reduced headline tokens only; URL source/section/program paths are used for sampling, never inference features.
+The [selected bundle manifest](runs/linear_formats_20261204/submission/manifest.json), [actual training rows](runs/linear_formats_20261204/training_data/train_used.csv), [selected extras](runs/linear_formats_20261204/training_data/extra_used.csv) and [integration checks](runs/main_integration_20261204/verification.json) identify the final result. Integration passed 18 tests and reproduced the local accuracy figures without changing the selected weights or original splits.
 
-| New candidate | Extra rows | C | Shape weight | Validation |
-|---|---:|---:|---:|---:|
-| **Selected: matched 1×** | **3,357** | **100** | **0.25** | **86.45%** |
-| Matched 1× | 3,357 | 300 | 0.125 | 86.03% |
-| Matched 3× | 10,071 | 100 | 0.25 | 85.34% |
-| Matched 3× | 10,071 | 300 | 0.125 | 85.89% |
+Earlier root files remain in `runs/linear_formats_20261204/previous_submission/`; the original memory-enabled model remains in `original_submission/`. The [alternative TF-IDF/NB model](experiments/tfidf_ngram_lr/README.md) and [teammate memory-enabled export](experiments/chenran_scraped_memory_20261204/README.md) use distinct protocols and do not replace the selected root bundle. Intermediate candidate weights omitted from Git can be regenerated from recorded scripts.
 
-Only the previous best and validation-selected new candidate were evaluated on test. The larger sample did not win. Improvements are not uniform: NBC program videos improved, while NBC ordinary articles lost some accuracy; Fox live-news remains weak.
-
-See the [Chinese experiment report](EXPERIMENTS_FORMATS.md), [curation and quotas](data/curated/formats_20261204/README.md), [complete comparison](runs/linear_formats_20261204/comparison.csv), and [format breakdown](runs/linear_formats_20261204/format_breakdown.csv).
-
-## Current files and preserved versions
-
-The root `model.py`, `preprocess.py`, and `model.pt` are the selected checkpoint. Inference uses PyTorch and the standard library. The identical bundle and hashes are in [submission](runs/linear_formats_20261204/submission/manifest.json). These exact weights produced the table above; no refit on validation/test was performed.
-
-Previous root files are preserved in `runs/linear_formats_20261204/previous_submission/`; the prior best also remains in `runs/linear_adaptation_20261204/experiment/submission/`. Earlier candidates and the original memory-enabled model remain in their original directories. Memory-free local scores are not directly comparable to the old memory-enabled leaderboard score.
-
-Exact training rows: [train_used.csv](runs/linear_formats_20261204/training_data/train_used.csv). Extra rows with provenance: [extra_used.csv](runs/linear_formats_20261204/training_data/extra_used.csv). All original split file hashes are unchanged.
-
-## Reproduce locally
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-tuning.txt
-OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
-# Uses saved cleaned samples and the immutable previous best bundle.
-OMP_NUM_THREADS=1 .venv/bin/python -m pipeline.train_formats --out runs/linear_formats_reproduce
-```
-
-The driver refuses to overwrite a run and never automatically replaces root submission files or writes to a remote service. It snapshots source code, reproduces all 716 incumbent validation scores, strictly restores every new checkpoint, freezes selection, then scores two finalists on test. [Protocol](runs/linear_formats_20261204/protocol.json), [selection](runs/linear_formats_20261204/selection.json), [verification](runs/linear_formats_20261204/verification.json), [17 passing tests](runs/linear_formats_20261204/tests.txt), and [local promotion record](runs/linear_formats_20261204/promotion.json) are included.
-
-Earlier reports: [adaptation and data-volume diagnosis](EXPERIMENTS_ADAPTATION.md), [full balanced-data training](EXPERIMENTS_BALANCED_DATA.md), [round 2 tuning](EXPERIMENTS_ROUND2.md), [round 1 tuning](EXPERIMENTS.md).
-
-## Publication and checkpoint retention
-
-This branch publishes the selected model, data/audit records, training code, experiment metrics and predictions, and prior selected-model backups. Intermediate candidate weights remain local and can be regenerated with the recorded scripts. Selected submission bundles and previous-submission backups are included. Original split files are unchanged.
-
-The `publication`, `github_synced` and local-path fields inside frozen experiment records describe the state at training time. The subsequent GitHub publication is recorded separately in [publication.json](runs/linear_formats_20261204/publication.json); no training metrics or checkpoint hashes were rewritten for publication.
-
-The late teammate memory-enabled submission is preserved in [`experiments/chenran_scraped_memory_20261204/`](experiments/chenran_scraped_memory_20261204/README.md), with imported experiment records. The selected root model remains the no-lookup submission.
+Original branches and the `main-before-final-eda-20261204` backup remain available. Frozen JSON records retain their experiment-time paths, hashes and publication status. The [documentation index](docs/README.md) explains how those historical records relate to the reorganized English documents.

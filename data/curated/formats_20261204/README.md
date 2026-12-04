@@ -33,4 +33,4 @@ Seed 42; without replacement; exact integer multiples of ORIGINAL TRAIN counts. 
 OMP_NUM_THREADS=1 .venv/bin/python -m pipeline.train_formats --data-dir data/curated/formats_reproduce --out runs/formats_reproduce
 ```
 
-Full analysis: [EXPERIMENTS_FORMATS.md](../../../EXPERIMENTS_FORMATS.md). This data is included on the separate `linear-format-matched-best-20261204` branch; original split files remain unchanged.
+Full analysis: [Format-matched experiment](../../../docs/experiments/format_matched_data.md). This data is included on `main` and preserved on `linear-format-matched-best-20261204`; original split files remain unchanged.

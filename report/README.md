@@ -26,7 +26,7 @@ The evidence manifest records source hashes, graph values, online receipts and p
 - `runs/linear_formats_20261204/format_breakdown.csv`: errors by format.
 - `runs/leaderboard_gap_20261204/audit_combined/`: historical artifact identity, raw-pool coverage and mechanism ablations.
 - `runs/leaderboard_gap_20261204/improvement/`: character candidate protocol, validation selection and finalist test results.
-- `COURSE_LOOKUP_POLICY_REVIEW.md`: project-document and staff-discussion review; the report does not claim title lookup was explicitly banned.
+- [Archived course-policy review](../docs/archive/course_lookup_policy.md): project-document and staff-discussion review; the report does not claim title lookup was explicitly banned.
 - `huggingface_dataset_publication.json`: complete-dataset publication and file verification receipt.
 
 The baseline and neural rows are historical saved results. The old-classifier audit is a fresh fixed-training refit with old hyperparameters, not the old all-4,800-row final checkpoint. Do not substitute the historical `linear` row for the audit's refit result or interpret local retrieval ablations as new online scores.

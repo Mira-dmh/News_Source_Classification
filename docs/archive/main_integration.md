@@ -33,3 +33,7 @@ No model retraining or new Hugging Face leaderboard submission is part of this i
 ## Late teammate update
 
 A final remote check found `b336729` after the initial integration. Its additional scraped-data and memory experiments are merged into history and saved under `runs/linear_extra*`. Its three submission files are preserved byte-for-byte in `experiments/chenran_scraped_memory_20261204/`; conflicting root `model.py` and `model.pt` retain the selected no-lookup versions. The archived export includes all supplied rows and title memory; it is not a replacement submission or a fresh local evaluation. The imported no-memory run has 85.615% validation versus the selected model's 86.4525%. See the archive README for evaluation limits.
+
+## Documentation organization
+
+The root now contains only the project README as Markdown. Six experiment narratives are in `docs/experiments/`; this integration record and the course-policy review are in `docs/archive/`. The [documentation index](../README.md) provides navigation and explains the unchanged historical JSON/source receipts. All Markdown prose is in English. This editorial update does not change the selected model, evaluation results, datasets, report PDF or demo.
