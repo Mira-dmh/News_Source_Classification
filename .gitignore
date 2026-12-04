@@ -5,3 +5,12 @@ __pycache__/
 data/scraped/cache/
 # per-run checkpoints (tens of MB each); metrics, configs and summaries are kept
 runs/*/model.pt
+# Local tuning checkpoints; metrics and prediction records remain versionable.
+runs/*/evaluation_models/*/model.pt
+runs/*/submission/model.pt
+original_submission/model.pt
+
+# Keep this reviewed experiment and the original submission reproducible.
+!original_submission/model.pt
+!runs/linear_tuning_20261204/evaluation_models/*/model.pt
+!runs/linear_tuning_20261204/submission/model.pt
