@@ -71,6 +71,8 @@ latexmk -pdf main.tex
 
 ## Reproducibility and retained versions
 
+The current checkout retains the curated datasets and selected training rows. The dated raw media inputs and page-check snapshots remain available in Git history at commit `ff7985c`. Use that revision to rebuild the media-inclusive pool from raw inputs.
+
 The [selected bundle manifest](runs/linear_formats_20261204/submission/manifest.json), [actual training rows](runs/linear_formats_20261204/training_data/train_used.csv), [selected extras](runs/linear_formats_20261204/training_data/extra_used.csv) and [integration checks](runs/main_integration_20261204/verification.json) identify the final result. Integration passed 18 tests and reproduced the local accuracy figures without changing the selected weights or original splits.
 
 Earlier root files remain in `runs/linear_formats_20261204/previous_submission/`; the original memory-enabled model remains in `original_submission/`. The [alternative TF-IDF/NB model](experiments/tfidf_ngram_lr/README.md) and [teammate memory-enabled export](experiments/chenran_scraped_memory_20261204/README.md) use distinct protocols and do not replace the selected root bundle. Intermediate candidate weights omitted from Git can be regenerated from recorded scripts.

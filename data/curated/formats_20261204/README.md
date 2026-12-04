@@ -11,8 +11,8 @@ This directory combines previously collected Fox/NBC article links with new NBC 
 - `audit.csv`: decisions for all 110,197 raw records, including reason and retained URL.
 - `summary.json`: counts, source/split/code hashes, sampling rules and CSV hashes.
 - `reviewed_exclusions.csv`: three previously reviewed bad/cross-outlet NBC pages; aliases also excluded.
-- `*_media_page_checks_20261204.csv/json`: 30/30 sampled current title/canonical checks passed, Fox 16 and NBC 14. This is not full-corpus page verification.
-- Collection logs and Fox collection summaries document the bounded collection.
+- The original snapshots recorded 30/30 passing sampled title and canonical URL checks (16 Fox and 14 NBC).
+- Collection logs remain here. The dated raw inputs, aggregate Fox collection summaries, and page-check snapshots are available in Git history at commit `ff7985c`.
 
 Rows record canonical URL, derived label, reduced model input, content ID, source file/row, sitemap/discovery URL and sampling group. The raw archive CSV also preserves capture timestamps/status. Archive rows leave `lastmod` empty: capture time is not publication/modification time.
 
@@ -25,6 +25,8 @@ Fox liveblogs sitemap was empty. A robots-aware crawl with a two-second delay st
 Cleaning uses exact official domains, label/source checks, canonical URLs, NBC article/gallery/video IDs and model-token duplicate components. All provided-data overlaps and cross-label input conflicts are removed. Final extra input duplicates and provided-data overlaps are zero. Original train/val/test also have no cross-split overlaps under these keys.
 
 ## Sampling and reproduction
+
+Run the raw-data curation command below in a checkout of commit `ff7985c`. To retrain directly from the curated data in the current checkout, follow the root README.
 
 Seed 42; without replacement; exact integer multiples of ORIGINAL TRAIN counts. Sources retain the original Fox:NBC ratio 1,654:1,703. Groups: Fox article/live; NBC other article, Select, live, slideshow, Dateline, Meet the Press, Nightly News and NOW. Nightly News includes netcast/full episodes because strict deduplication leaves only 9 new netcast inputs. Validation/test frequency statistics never determine quotas. Paths are sampling metadata, never model inputs.
 

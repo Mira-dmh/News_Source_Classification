@@ -1,9 +1,0 @@
-{
-  "query": "https://web.archive.org/cdx/search/cdx?url=www.foxnews.com%2Flive-news%2F%2A&output=json&filter=statuscode%3A200&collapse=urlkey&fl=original%2Ctimestamp%2Cstatuscode&limit=10000&from=2023&to=2025",
-  "rows": 3026,
-  "index_rows": 3026,
-  "limit_reached": false,
-  "raw_response_sha256": "907b8d6856c0a6524b434b49f6677bdf0cb92770a079eb21cc25fb5f5f88ea67",
-  "output_sha256": "8a6bbf9d846ebc4144733757cf36bcf0064cae9b1668ebd31af6a754b468e32b",
-  "scope": "Historical 200-status URL discovery only; no article text downloaded"
-}
