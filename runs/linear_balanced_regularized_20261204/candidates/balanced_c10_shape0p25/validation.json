@@ -1,0 +1,24 @@
+{
+  "name": "balanced_c10_shape0p25",
+  "C": 10.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0,
+  "extra": true,
+  "n_train": 87759,
+  "n_val": 716,
+  "fit_seconds": 12.616972124998938,
+  "val_accuracy": 0.8100558659217877,
+  "val_log_loss": 0.5982327345499072,
+  "val_fox_recall": 0.7888888888888889,
+  "val_nbc_recall": 0.8314606741573034,
+  "val_confusion_matrix": [
+    [
+      284,
+      76
+    ],
+    [
+      60,
+      296
+    ]
+  ]
+}

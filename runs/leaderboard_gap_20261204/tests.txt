@@ -1,0 +1,22 @@
+test_bad_labels_rejected_and_duplicates_removed (test_curate_extra.ExtraDataTests.test_bad_labels_rejected_and_duplicates_removed) ... ok
+test_duplicate_identity_cannot_leak_through_renamed_url (test_curate_extra.ExtraDataTests.test_duplicate_identity_cannot_leak_through_renamed_url) ... ok
+test_fox_archive_api_and_preview_urls_are_not_training_pages (test_curate_extra.ExtraDataTests.test_fox_archive_api_and_preview_urls_are_not_training_pages) ... ok
+test_media_ids_exclude_renamed_holdout_and_gallery_aliases (test_curate_extra.ExtraDataTests.test_media_ids_exclude_renamed_holdout_and_gallery_aliases) ... ok
+test_media_still_requires_a_meaningful_slug_and_label (test_curate_extra.ExtraDataTests.test_media_still_requires_a_meaningful_slug_and_label) ... ok
+test_only_exact_official_hosts (test_curate_extra.ExtraDataTests.test_only_exact_official_hosts) ... ok
+test_reviewed_bad_page_also_excludes_article_alias (test_curate_extra.ExtraDataTests.test_reviewed_bad_page_also_excludes_article_alias) ... ok
+test_same_title_across_labels_is_quarantined (test_curate_extra.ExtraDataTests.test_same_title_across_labels_is_quarantined) ... ok
+test_exact_proportions_unique_nested_and_seeded (test_format_sampling.FormatSamplingTests.test_exact_proportions_unique_nested_and_seeded) ... ok
+test_insufficient_pool_never_silently_oversamples (test_format_sampling.FormatSamplingTests.test_insufficient_pool_never_silently_oversamples) ... ok
+test_all_transform_combinations_roundtrip (test_linear_transforms.LinearTransformTests.test_all_transform_combinations_roundtrip) ... ok
+test_export_after_root_config_has_been_updated (test_linear_transforms.LinearTransformTests.test_export_after_root_config_has_been_updated) ... ok
+test_invalid_settings_rejected (test_linear_transforms.LinearTransformTests.test_invalid_settings_rejected) ... ok
+test_original_serving_class_accepts_folded_weights (test_linear_transforms.LinearTransformTests.test_original_serving_class_accepts_folded_weights) ... ok
+test_bad_weights_rejected (test_weighted_linear.WeightedLinearTests.test_bad_weights_rejected) ... ok
+test_default_is_exactly_the_existing_training_algorithm (test_weighted_linear.WeightedLinearTests.test_default_is_exactly_the_existing_training_algorithm) ... ok
+test_integer_weights_agree_with_repeated_training_rows (test_weighted_linear.WeightedLinearTests.test_integer_weights_agree_with_repeated_training_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.162s
+
+OK

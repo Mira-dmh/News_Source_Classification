@@ -1,0 +1,30 @@
+{
+  "base_commit": "4cd6a69efbee4f78a8009a88237633ea734ae4fd",
+  "staged_files_only_export": true,
+  "root_model_unchanged": true,
+  "root_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "root_memory_size": 0,
+  "root_checkpoint_contains_lookup_or_absent_bias": false,
+  "provided_data_and_splits_unchanged": true,
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "audit_rows_reproduced_exactly": 16,
+  "character_validation_rows_reproduced": 5,
+  "validation_prediction_files_identical": 4,
+  "test_prediction_files_identical": 2,
+  "experimental_checkpoint_tensors_identical": true,
+  "experimental_candidate_promoted": false,
+  "source_and_report_historical_hashes_preserved": true,
+  "existing_tests_passed": 17,
+  "relative_links_checked": 33,
+  "whitespace_check": "Passed with blank-at-eof disabled to preserve the recorded source/excerpt bytes",
+  "huggingface_resubmitted": false
+}

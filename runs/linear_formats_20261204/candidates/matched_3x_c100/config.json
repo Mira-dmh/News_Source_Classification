@@ -1,0 +1,8 @@
+{
+  "name": "matched_3x_c100",
+  "ratio": 3,
+  "C": 100.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0,
+  "mode": "matched"
+}

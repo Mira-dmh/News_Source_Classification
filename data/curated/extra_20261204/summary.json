@@ -1,0 +1,124 @@
+{
+  "raw_rows": 90746,
+  "retained": 86621,
+  "excluded": 4125,
+  "retained_by_source": {
+    "fox": 42201,
+    "nbc": 44420
+  },
+  "decisions": {
+    "retained": 86621,
+    "duplicate_model_input": 649,
+    "insufficient_headline_tokens": 169,
+    "conflicting_labels_same_input": 21,
+    "provided_data_overlap_component": 3277,
+    "nbc_article_id_missing": 8,
+    "non_article_path": 1
+  },
+  "decisions_by_source": {
+    "fox": {
+      "retained": 42201,
+      "duplicate_model_input": 41,
+      "insufficient_headline_tokens": 48,
+      "conflicting_labels_same_input": 9,
+      "provided_data_overlap_component": 2160
+    },
+    "nbc": {
+      "retained": 44420,
+      "provided_data_overlap_component": 1117,
+      "insufficient_headline_tokens": 121,
+      "duplicate_model_input": 608,
+      "conflicting_labels_same_input": 12,
+      "nbc_article_id_missing": 8,
+      "non_article_path": 1
+    }
+  },
+  "conflicting_label_components": 9,
+  "final_duplicate_urls": 0,
+  "final_duplicate_article_ids": 0,
+  "final_duplicate_model_inputs": 0,
+  "final_provided_data_overlap": 0,
+  "sections": {
+    "fox": {
+      "deals": 266,
+      "entertainment": 3392,
+      "faith-values": 18,
+      "food-drink": 377,
+      "forum": 2,
+      "health": 836,
+      "lifestyle": 1094,
+      "media": 5774,
+      "official-polls": 18,
+      "opinion": 1592,
+      "politics": 10088,
+      "science": 47,
+      "shows": 14,
+      "sports": 6579,
+      "tech": 755,
+      "transcript": 5,
+      "travel": 466,
+      "true-crime": 1,
+      "us": 7333,
+      "weather": 5,
+      "world": 3539
+    },
+    "nbc": {
+      "business": 3058,
+      "data-graphics": 81,
+      "dateline-true-crime-weekly": 20,
+      "dateline": 343,
+      "health": 1457,
+      "investigations": 126,
+      "media": 27,
+      "meet-the-press": 189,
+      "msnbc": 1,
+      "nbc-out": 1034,
+      "nbcblk3": 1,
+      "news": 18131,
+      "nightly-news": 5,
+      "politics": 9646,
+      "pop-culture": 1749,
+      "science": 711,
+      "select": 1522,
+      "sports": 2239,
+      "tech": 1275,
+      "weather": 308,
+      "world": 2497
+    }
+  },
+  "created_utc": "2026-12-04T18:46:48.992116+00:00",
+  "balanced_per_source": 42201,
+  "balanced_rows": 84402,
+  "sampling_seed": 42,
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "raw_input_hashes": {
+    "data/scraped/fox_links.csv": "8d5f7aaabbb5562ec24d841f23a505b899c5c3b4e672ee4dc1b695b3ef25e393",
+    "data/scraped/nbc_links.csv": "7e48cc18c1ed2e5777a4549f515855f1b3a91eddd7aa5c024091cd8b8fb3f827"
+  },
+  "code_hashes": {
+    "pipeline/curate_extra.py": "4e2382ffb31e7e160a435b4bc318127f40b60ede168a75dbfd79b4eb157610d4",
+    "pipeline/data.py": "121bd4a3648bf530d00eb9e7475cac52ba9db2a6e855d8935ba890f95e4d7c2c",
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d"
+  },
+  "outputs_sha256": {
+    "audit.csv": "94ad2e18ccfbf062786d382df5c1148c6a151dafb195a4290be7fe6858d8f256",
+    "extra_all.csv": "e887d23e5ce2f64098be8d6a9c8be6c727484ef00d1efa142bbc509b3b7e4232",
+    "extra_balanced.csv": "d728e40dd52fbe5a0864baab333299c8a94235bd2eefab0f0400ab126fb4b1eb",
+    "fox_extra.csv": "5ec7ec613c355cb40a88323dbe3db013e514ab0a85b57415ee8d19a2b83f939b",
+    "nbc_extra.csv": "a691aceff783da3ac94ba51da7027dfa41eef0c61660d4012778339cd4b52f86",
+    "review_sample.csv": "7a9be4c554151d171594b065032b57dac0f0b940882cf0d77242c2fc9fc2619c"
+  },
+  "training_status": "Prepared only; no model retraining and no split changes",
+  "publication_status": "Local only; no GitHub or Hugging Face upload",
+  "limitations": [
+    "Exact canonical URL/article ID/token-sequence deduplication, not semantic paraphrase detection",
+    "Full-corpus source labels checked against exact official hostnames; article HTTP checks are sampled",
+    "Sitemap dates are lastmod values, not verified publication dates"
+  ]
+}

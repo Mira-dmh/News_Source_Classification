@@ -1,0 +1,46 @@
+1/27 nbc business: error_ValueError
+2/27 nbc data-graphics: ok
+3/27 nbc dateline: ok
+4/27 nbc dateline-true-crime-weekly: ok
+5/27 nbc health: ok
+6/27 nbc investigations: ok
+7/27 nbc media: ok
+8/27 nbc meet-the-press: ok
+9/27 nbc msnbc: needs_review
+10/27 nbc nbc-out: ok
+11/27 nbc nbcblk3: ok
+12/27 nbc news: ok
+13/27 nbc nightly-news: ok
+14/27 nbc politics: ok
+15/27 nbc pop-culture: ok
+16/27 nbc science: ok
+17/27 nbc select: ok
+18/27 nbc sports: ok
+19/27 nbc tech: error_ValueError
+20/27 nbc weather: ok
+21/27 nbc world: ok
+22/27 fox politics: ok
+23/27 fox us: ok
+24/27 fox sports: ok
+25/27 fox media: ok
+26/27 fox world: ok
+27/27 fox entertainment: ok
+{
+  "selection": "one random article per NBC section plus one per six largest Fox sections",
+  "seed": 42,
+  "n_checked": 27,
+  "by_source": {
+    "nbc": 21,
+    "fox": 6
+  },
+  "status_counts": {
+    "error_ValueError": 2,
+    "ok": 24,
+    "needs_review": 1
+  },
+  "http_requests": 29,
+  "source_csv_sha256": "e887d23e5ce2f64098be8d6a9c8be6c727484ef00d1efa142bbc509b3b7e4232",
+  "checks_csv_sha256": "f3a64e443944ea8a038d448eb12d5f129a87fe7238f26c16b41e6f09c7d97675",
+  "checker_sha256": "4347772dde1a4443c109eac18e0664109c712ab626104939c54d4449a615f400",
+  "scope": "Sampled page access/headline/canonical metadata; full corpus labels checked separately"
+}

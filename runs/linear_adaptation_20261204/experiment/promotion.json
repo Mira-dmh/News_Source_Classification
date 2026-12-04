@@ -1,0 +1,22 @@
+{
+  "selected": "sample_3_c100",
+  "reason": "Preselected highest validation accuracy; validation/test figures checked with course evaluator",
+  "n_train": 13427,
+  "includes_original_val_or_test": false,
+  "local_root_updated": true,
+  "previous_files": "runs/linear_adaptation_20261204/experiment/previous_submission",
+  "previous_sha256": {
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "6113798a20a768436aa92c5876d8e2022b11983c7c044d8a8da2dc461c920421"
+  },
+  "current_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "52aea535ea21e1f347d82f19d11b1b7ace334f7e4282146128c93eb90637fb7a"
+  },
+  "archive": "/Users/liumuwen/Documents/CIS5190/output/news_source_classification/linear_adapted_best_20261204.zip",
+  "archive_sha256": "fc29efc93765963fca4a550f265f5f897c16207915ed62e5cefb2d0a96e1278f",
+  "github_synced": false,
+  "huggingface_synced": false
+}

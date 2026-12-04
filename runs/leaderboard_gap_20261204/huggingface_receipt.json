@@ -1,0 +1,41 @@
+{
+  "space": "https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier",
+  "alias": "ABC",
+  "group_id": "197403",
+  "submission_timestamp": "20261204T194028Z",
+  "observed_status": "SUCCESS",
+  "model_selection": "matched_1x_c100",
+  "model_commit": "4cd6a69efbee4f78a8009a88237633ea734ae4fd",
+  "files_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "local_validation_accuracy": 0.8645251396648045,
+  "local_test_accuracy": 0.8720770288858322,
+  "submitted_via": "Hugging Face Space official Student Submissions form",
+  "submission_confirmation": "Submission queued for Group '197403' at 20261204T194028Z. Your model will be evaluated shortly.",
+  "remote_score": 0.865625,
+  "dataset": "url_val16k",
+  "avg_infer_ms": 0.07282243913505226,
+  "total_infer_s": 0.5825795130804181,
+  "successful_submissions_observed": 4,
+  "failed_submissions_observed": 0,
+  "result_verified_in": "Official Submission Status table, row ABC / 20261204T194028Z / url_val16k",
+  "previous_best_submission": {
+    "alias": "ABC",
+    "timestamp": "20261115T215845Z",
+    "dataset": "url_val16k",
+    "accuracy": 0.969875
+  },
+  "previous_baseline_submission": {
+    "alias": "ABC",
+    "timestamp": "20261115T204518Z",
+    "dataset": "url_val16k",
+    "accuracy": 0.831
+  },
+  "delta_percentage_points_vs_previous_best": -10.425000000000006,
+  "delta_percentage_points_vs_previous_baseline": 3.4625000000000017,
+  "historical_records_retained": true,
+  "github_updated_with_this_result": false
+}

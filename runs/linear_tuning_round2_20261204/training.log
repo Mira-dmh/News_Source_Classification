@@ -1,0 +1,344 @@
+Protocol: 4073 development links, 5 fixed grouped folds; 727 test links excluded from candidate selection.
+c30_shape0p0625_nb0 fold 1/5 acc=0.86049
+c30_shape0p0625_nb0 fold 2/5 acc=0.83212
+c30_shape0p0625_nb0 fold 3/5 acc=0.82797
+c30_shape0p0625_nb0 fold 4/5 acc=0.85327
+c30_shape0p0625_nb0 fold 5/5 acc=0.84307
+COMPLETE c30_shape0p0625_nb0: OOF acc=0.84336, loss=0.35103, 1.3s
+c30_shape0p125_nb0 fold 1/5 acc=0.84938
+c30_shape0p125_nb0 fold 2/5 acc=0.82360
+c30_shape0p125_nb0 fold 3/5 acc=0.82921
+c30_shape0p125_nb0 fold 4/5 acc=0.85697
+c30_shape0p125_nb0 fold 5/5 acc=0.84550
+COMPLETE c30_shape0p125_nb0: OOF acc=0.84090, loss=0.35081, 1.4s
+c30_shape0p25_nb0 fold 1/5 acc=0.84198
+c30_shape0p25_nb0 fold 2/5 acc=0.82847
+c30_shape0p25_nb0 fold 3/5 acc=0.83292
+c30_shape0p25_nb0 fold 4/5 acc=0.85943
+c30_shape0p25_nb0 fold 5/5 acc=0.84672
+COMPLETE c30_shape0p25_nb0: OOF acc=0.84189, loss=0.35351, 1.6s
+c30_shape0p5_nb0 fold 1/5 acc=0.84444
+c30_shape0p5_nb0 fold 2/5 acc=0.82725
+c30_shape0p5_nb0 fold 3/5 acc=0.83045
+c30_shape0p5_nb0 fold 4/5 acc=0.85943
+c30_shape0p5_nb0 fold 5/5 acc=0.84428
+COMPLETE c30_shape0p5_nb0: OOF acc=0.84115, loss=0.35905, 2.2s
+c30_shape1_nb0 fold 1/5 acc=0.84444
+c30_shape1_nb0 fold 2/5 acc=0.82360
+c30_shape1_nb0 fold 3/5 acc=0.82797
+c30_shape1_nb0 fold 4/5 acc=0.86313
+c30_shape1_nb0 fold 5/5 acc=0.84185
+COMPLETE c30_shape1_nb0: OOF acc=0.84017, loss=0.36610, 3.8s
+c100_shape0p0625_nb0 fold 1/5 acc=0.85309
+c100_shape0p0625_nb0 fold 2/5 acc=0.83212
+c100_shape0p0625_nb0 fold 3/5 acc=0.82302
+c100_shape0p0625_nb0 fold 4/5 acc=0.85450
+c100_shape0p0625_nb0 fold 5/5 acc=0.84185
+COMPLETE c100_shape0p0625_nb0: OOF acc=0.84090, loss=0.38145, 1.2s
+c100_shape0p125_nb0 fold 1/5 acc=0.84815
+c100_shape0p125_nb0 fold 2/5 acc=0.82725
+c100_shape0p125_nb0 fold 3/5 acc=0.82550
+c100_shape0p125_nb0 fold 4/5 acc=0.85573
+c100_shape0p125_nb0 fold 5/5 acc=0.84672
+COMPLETE c100_shape0p125_nb0: OOF acc=0.84066, loss=0.37055, 1.4s
+c100_shape0p25_nb0 fold 1/5 acc=0.84198
+c100_shape0p25_nb0 fold 2/5 acc=0.83577
+c100_shape0p25_nb0 fold 3/5 acc=0.83292
+c100_shape0p25_nb0 fold 4/5 acc=0.86067
+c100_shape0p25_nb0 fold 5/5 acc=0.84672
+COMPLETE c100_shape0p25_nb0: OOF acc=0.84360, loss=0.38163, 1.6s
+c100_shape0p5_nb0 fold 1/5 acc=0.84444
+c100_shape0p5_nb0 fold 2/5 acc=0.82725
+c100_shape0p5_nb0 fold 3/5 acc=0.82673
+c100_shape0p5_nb0 fold 4/5 acc=0.85697
+c100_shape0p5_nb0 fold 5/5 acc=0.84793
+COMPLETE c100_shape0p5_nb0: OOF acc=0.84066, loss=0.38578, 2.2s
+c100_shape1_nb0 fold 1/5 acc=0.84568
+c100_shape1_nb0 fold 2/5 acc=0.82360
+c100_shape1_nb0 fold 3/5 acc=0.83045
+c100_shape1_nb0 fold 4/5 acc=0.86190
+c100_shape1_nb0 fold 5/5 acc=0.84550
+COMPLETE c100_shape1_nb0: OOF acc=0.84139, loss=0.39891, 3.8s
+c300_shape0p0625_nb0 fold 1/5 acc=0.85309
+c300_shape0p0625_nb0 fold 2/5 acc=0.83577
+c300_shape0p0625_nb0 fold 3/5 acc=0.82426
+c300_shape0p0625_nb0 fold 4/5 acc=0.85820
+c300_shape0p0625_nb0 fold 5/5 acc=0.83820
+COMPLETE c300_shape0p0625_nb0: OOF acc=0.84189, loss=0.43726, 1.2s
+c300_shape0p125_nb0 fold 1/5 acc=0.84938
+c300_shape0p125_nb0 fold 2/5 acc=0.83090
+c300_shape0p125_nb0 fold 3/5 acc=0.83045
+c300_shape0p125_nb0 fold 4/5 acc=0.86560
+c300_shape0p125_nb0 fold 5/5 acc=0.84428
+COMPLETE c300_shape0p125_nb0: OOF acc=0.84410, loss=0.42262, 1.3s
+c300_shape0p25_nb0 fold 1/5 acc=0.84074
+c300_shape0p25_nb0 fold 2/5 acc=0.83212
+c300_shape0p25_nb0 fold 3/5 acc=0.83292
+c300_shape0p25_nb0 fold 4/5 acc=0.85820
+c300_shape0p25_nb0 fold 5/5 acc=0.84550
+COMPLETE c300_shape0p25_nb0: OOF acc=0.84189, loss=0.44236, 1.4s
+c300_shape0p5_nb0 fold 1/5 acc=0.84198
+c300_shape0p5_nb0 fold 2/5 acc=0.82725
+c300_shape0p5_nb0 fold 3/5 acc=0.82921
+c300_shape0p5_nb0 fold 4/5 acc=0.86436
+c300_shape0p5_nb0 fold 5/5 acc=0.84185
+COMPLETE c300_shape0p5_nb0: OOF acc=0.84090, loss=0.43894, 1.9s
+c300_shape1_nb0 fold 1/5 acc=0.83951
+c300_shape1_nb0 fold 2/5 acc=0.82117
+c300_shape1_nb0 fold 3/5 acc=0.83663
+c300_shape1_nb0 fold 4/5 acc=0.86067
+c300_shape1_nb0 fold 5/5 acc=0.84185
+COMPLETE c300_shape1_nb0: OOF acc=0.83992, loss=0.46329, 3.4s
+c1000_shape0p0625_nb0 fold 1/5 acc=0.86049
+c1000_shape0p0625_nb0 fold 2/5 acc=0.83212
+c1000_shape0p0625_nb0 fold 3/5 acc=0.82550
+c1000_shape0p0625_nb0 fold 4/5 acc=0.85697
+c1000_shape0p0625_nb0 fold 5/5 acc=0.83942
+COMPLETE c1000_shape0p0625_nb0: OOF acc=0.84287, loss=0.50569, 1.2s
+c1000_shape0p125_nb0 fold 1/5 acc=0.85062
+c1000_shape0p125_nb0 fold 2/5 acc=0.82725
+c1000_shape0p125_nb0 fold 3/5 acc=0.82673
+c1000_shape0p125_nb0 fold 4/5 acc=0.85697
+c1000_shape0p125_nb0 fold 5/5 acc=0.84550
+COMPLETE c1000_shape0p125_nb0: OOF acc=0.84139, loss=0.50753, 1.3s
+c1000_shape0p25_nb0 fold 1/5 acc=0.84321
+c1000_shape0p25_nb0 fold 2/5 acc=0.82968
+c1000_shape0p25_nb0 fold 3/5 acc=0.82550
+c1000_shape0p25_nb0 fold 4/5 acc=0.85573
+c1000_shape0p25_nb0 fold 5/5 acc=0.83942
+COMPLETE c1000_shape0p25_nb0: OOF acc=0.83869, loss=0.54502, 1.3s
+c1000_shape0p5_nb0 fold 1/5 acc=0.84074
+c1000_shape0p5_nb0 fold 2/5 acc=0.82238
+c1000_shape0p5_nb0 fold 3/5 acc=0.82797
+c1000_shape0p5_nb0 fold 4/5 acc=0.86683
+c1000_shape0p5_nb0 fold 5/5 acc=0.84307
+COMPLETE c1000_shape0p5_nb0: OOF acc=0.84017, loss=0.56881, 1.5s
+c1000_shape1_nb0 fold 1/5 acc=0.84568
+c1000_shape1_nb0 fold 2/5 acc=0.82238
+c1000_shape1_nb0 fold 3/5 acc=0.83416
+c1000_shape1_nb0 fold 4/5 acc=0.86190
+c1000_shape1_nb0 fold 5/5 acc=0.83577
+COMPLETE c1000_shape1_nb0: OOF acc=0.83992, loss=0.59276, 2.6s
+STAGE 1 WINNER: c300_shape0p125_nb0
+c0p3_shape0p125_nb0p25 fold 1/5 acc=0.82222
+c0p3_shape0p125_nb0p25 fold 2/5 acc=0.80170
+c0p3_shape0p125_nb0p25 fold 3/5 acc=0.79455
+c0p3_shape0p125_nb0p25 fold 4/5 acc=0.78422
+c0p3_shape0p125_nb0p25 fold 5/5 acc=0.79684
+COMPLETE c0p3_shape0p125_nb0p25: OOF acc=0.79990, loss=0.41758, 1.5s
+c0p3_shape0p125_nb1 fold 1/5 acc=0.81605
+c0p3_shape0p125_nb1 fold 2/5 acc=0.78832
+c0p3_shape0p125_nb1 fold 3/5 acc=0.79208
+c0p3_shape0p125_nb1 fold 4/5 acc=0.78175
+c0p3_shape0p125_nb1 fold 5/5 acc=0.78589
+COMPLETE c0p3_shape0p125_nb1: OOF acc=0.79278, loss=0.42856, 1.3s
+c0p3_shape0p125_nb4 fold 1/5 acc=0.80000
+c0p3_shape0p125_nb4 fold 2/5 acc=0.77372
+c0p3_shape0p125_nb4 fold 3/5 acc=0.76609
+c0p3_shape0p125_nb4 fold 4/5 acc=0.76326
+c0p3_shape0p125_nb4 fold 5/5 acc=0.77737
+COMPLETE c0p3_shape0p125_nb4: OOF acc=0.77609, loss=0.44746, 1.4s
+c0p3_shape0p25_nb0p25 fold 1/5 acc=0.82469
+c0p3_shape0p25_nb0p25 fold 2/5 acc=0.80657
+c0p3_shape0p25_nb0p25 fold 3/5 acc=0.79208
+c0p3_shape0p25_nb0p25 fold 4/5 acc=0.81381
+c0p3_shape0p25_nb0p25 fold 5/5 acc=0.79805
+COMPLETE c0p3_shape0p25_nb0p25: OOF acc=0.80702, loss=0.40946, 1.3s
+c0p3_shape0p25_nb1 fold 1/5 acc=0.81852
+c0p3_shape0p25_nb1 fold 2/5 acc=0.79562
+c0p3_shape0p25_nb1 fold 3/5 acc=0.78960
+c0p3_shape0p25_nb1 fold 4/5 acc=0.80518
+c0p3_shape0p25_nb1 fold 5/5 acc=0.80657
+COMPLETE c0p3_shape0p25_nb1: OOF acc=0.80309, loss=0.42051, 1.9s
+c0p3_shape0p25_nb4 fold 1/5 acc=0.80617
+c0p3_shape0p25_nb4 fold 2/5 acc=0.77251
+c0p3_shape0p25_nb4 fold 3/5 acc=0.77104
+c0p3_shape0p25_nb4 fold 4/5 acc=0.79408
+c0p3_shape0p25_nb4 fold 5/5 acc=0.79440
+COMPLETE c0p3_shape0p25_nb4: OOF acc=0.78763, loss=0.43936, 1.5s
+c1_shape0p125_nb0p25 fold 1/5 acc=0.84198
+c1_shape0p125_nb0p25 fold 2/5 acc=0.83212
+c1_shape0p125_nb0p25 fold 3/5 acc=0.80817
+c1_shape0p125_nb0p25 fold 4/5 acc=0.81381
+c1_shape0p125_nb0p25 fold 5/5 acc=0.81144
+COMPLETE c1_shape0p125_nb0p25: OOF acc=0.82151, loss=0.37545, 1.5s
+c1_shape0p125_nb1 fold 1/5 acc=0.83827
+c1_shape0p125_nb1 fold 2/5 acc=0.81873
+c1_shape0p125_nb1 fold 3/5 acc=0.81064
+c1_shape0p125_nb1 fold 4/5 acc=0.81258
+c1_shape0p125_nb1 fold 5/5 acc=0.81630
+COMPLETE c1_shape0p125_nb1: OOF acc=0.81930, loss=0.37972, 1.5s
+c1_shape0p125_nb4 fold 1/5 acc=0.83580
+c1_shape0p125_nb4 fold 2/5 acc=0.80049
+c1_shape0p125_nb4 fold 3/5 acc=0.79703
+c1_shape0p125_nb4 fold 4/5 acc=0.80641
+c1_shape0p125_nb4 fold 5/5 acc=0.81265
+COMPLETE c1_shape0p125_nb4: OOF acc=0.81046, loss=0.39802, 2.1s
+c1_shape0p25_nb0p25 fold 1/5 acc=0.83827
+c1_shape0p25_nb0p25 fold 2/5 acc=0.82725
+c1_shape0p25_nb0p25 fold 3/5 acc=0.81064
+c1_shape0p25_nb0p25 fold 4/5 acc=0.81874
+c1_shape0p25_nb0p25 fold 5/5 acc=0.81995
+COMPLETE c1_shape0p25_nb0p25: OOF acc=0.82298, loss=0.36988, 1.5s
+c1_shape0p25_nb1 fold 1/5 acc=0.83210
+c1_shape0p25_nb1 fold 2/5 acc=0.82482
+c1_shape0p25_nb1 fold 3/5 acc=0.81188
+c1_shape0p25_nb1 fold 4/5 acc=0.82244
+c1_shape0p25_nb1 fold 5/5 acc=0.81387
+COMPLETE c1_shape0p25_nb1: OOF acc=0.82102, loss=0.37429, 1.5s
+c1_shape0p25_nb4 fold 1/5 acc=0.82099
+c1_shape0p25_nb4 fold 2/5 acc=0.79805
+c1_shape0p25_nb4 fold 3/5 acc=0.79827
+c1_shape0p25_nb4 fold 4/5 acc=0.81258
+c1_shape0p25_nb4 fold 5/5 acc=0.81630
+COMPLETE c1_shape0p25_nb4: OOF acc=0.80923, loss=0.39258, 1.5s
+c3_shape0p125_nb0p25 fold 1/5 acc=0.83704
+c3_shape0p125_nb0p25 fold 2/5 acc=0.82847
+c3_shape0p125_nb0p25 fold 3/5 acc=0.81559
+c3_shape0p125_nb0p25 fold 4/5 acc=0.81998
+c3_shape0p125_nb0p25 fold 5/5 acc=0.81873
+COMPLETE c3_shape0p125_nb0p25: OOF acc=0.82396, loss=0.35920, 1.4s
+c3_shape0p125_nb1 fold 1/5 acc=0.84444
+c3_shape0p125_nb1 fold 2/5 acc=0.82968
+c3_shape0p125_nb1 fold 3/5 acc=0.82426
+c3_shape0p125_nb1 fold 4/5 acc=0.83231
+c3_shape0p125_nb1 fold 5/5 acc=0.82847
+COMPLETE c3_shape0p125_nb1: OOF acc=0.83182, loss=0.35546, 1.5s
+c3_shape0p125_nb4 fold 1/5 acc=0.84074
+c3_shape0p125_nb4 fold 2/5 acc=0.81752
+c3_shape0p125_nb4 fold 3/5 acc=0.80817
+c3_shape0p125_nb4 fold 4/5 acc=0.82737
+c3_shape0p125_nb4 fold 5/5 acc=0.82238
+COMPLETE c3_shape0p125_nb4: OOF acc=0.82323, loss=0.36740, 1.5s
+c3_shape0p25_nb0p25 fold 1/5 acc=0.84074
+c3_shape0p25_nb0p25 fold 2/5 acc=0.82968
+c3_shape0p25_nb0p25 fold 3/5 acc=0.81683
+c3_shape0p25_nb0p25 fold 4/5 acc=0.82491
+c3_shape0p25_nb0p25 fold 5/5 acc=0.82968
+COMPLETE c3_shape0p25_nb0p25: OOF acc=0.82838, loss=0.35529, 1.6s
+c3_shape0p25_nb1 fold 1/5 acc=0.83951
+c3_shape0p25_nb1 fold 2/5 acc=0.82725
+c3_shape0p25_nb1 fold 3/5 acc=0.82302
+c3_shape0p25_nb1 fold 4/5 acc=0.82861
+c3_shape0p25_nb1 fold 5/5 acc=0.82725
+COMPLETE c3_shape0p25_nb1: OOF acc=0.82912, loss=0.35234, 1.8s
+c3_shape0p25_nb4 fold 1/5 acc=0.83457
+c3_shape0p25_nb4 fold 2/5 acc=0.83090
+c3_shape0p25_nb4 fold 3/5 acc=0.81312
+c3_shape0p25_nb4 fold 4/5 acc=0.82984
+c3_shape0p25_nb4 fold 5/5 acc=0.82482
+COMPLETE c3_shape0p25_nb4: OOF acc=0.82666, loss=0.36452, 1.9s
+c10_shape0p125_nb0p25 fold 1/5 acc=0.83704
+c10_shape0p125_nb0p25 fold 2/5 acc=0.83577
+c10_shape0p125_nb0p25 fold 3/5 acc=0.81188
+c10_shape0p125_nb0p25 fold 4/5 acc=0.82984
+c10_shape0p125_nb0p25 fold 5/5 acc=0.82725
+COMPLETE c10_shape0p125_nb0p25: OOF acc=0.82838, loss=0.36398, 1.6s
+c10_shape0p125_nb1 fold 1/5 acc=0.83951
+c10_shape0p125_nb1 fold 2/5 acc=0.83090
+c10_shape0p125_nb1 fold 3/5 acc=0.82550
+c10_shape0p125_nb1 fold 4/5 acc=0.84710
+c10_shape0p125_nb1 fold 5/5 acc=0.82360
+COMPLETE c10_shape0p125_nb1: OOF acc=0.83329, loss=0.35625, 1.7s
+c10_shape0p125_nb4 fold 1/5 acc=0.84938
+c10_shape0p125_nb4 fold 2/5 acc=0.82603
+c10_shape0p125_nb4 fold 3/5 acc=0.82178
+c10_shape0p125_nb4 fold 4/5 acc=0.85450
+c10_shape0p125_nb4 fold 5/5 acc=0.83212
+COMPLETE c10_shape0p125_nb4: OOF acc=0.83673, loss=0.35673, 1.7s
+c10_shape0p25_nb0p25 fold 1/5 acc=0.84198
+c10_shape0p25_nb0p25 fold 2/5 acc=0.83333
+c10_shape0p25_nb0p25 fold 3/5 acc=0.81683
+c10_shape0p25_nb0p25 fold 4/5 acc=0.82737
+c10_shape0p25_nb0p25 fold 5/5 acc=0.83455
+COMPLETE c10_shape0p25_nb0p25: OOF acc=0.83084, loss=0.36160, 1.7s
+c10_shape0p25_nb1 fold 1/5 acc=0.84568
+c10_shape0p25_nb1 fold 2/5 acc=0.82725
+c10_shape0p25_nb1 fold 3/5 acc=0.83416
+c10_shape0p25_nb1 fold 4/5 acc=0.84587
+c10_shape0p25_nb1 fold 5/5 acc=0.82847
+COMPLETE c10_shape0p25_nb1: OOF acc=0.83624, loss=0.35548, 1.9s
+c10_shape0p25_nb4 fold 1/5 acc=0.84568
+c10_shape0p25_nb4 fold 2/5 acc=0.82238
+c10_shape0p25_nb4 fold 3/5 acc=0.82426
+c10_shape0p25_nb4 fold 4/5 acc=0.85820
+c10_shape0p25_nb4 fold 5/5 acc=0.82725
+COMPLETE c10_shape0p25_nb4: OOF acc=0.83550, loss=0.35750, 2.0s
+c30_shape0p125_nb0p25 fold 1/5 acc=0.84321
+c30_shape0p125_nb0p25 fold 2/5 acc=0.83212
+c30_shape0p125_nb0p25 fold 3/5 acc=0.81436
+c30_shape0p125_nb0p25 fold 4/5 acc=0.82984
+c30_shape0p125_nb0p25 fold 5/5 acc=0.82968
+COMPLETE c30_shape0p125_nb0p25: OOF acc=0.82986, loss=0.38670, 1.5s
+c30_shape0p125_nb1 fold 1/5 acc=0.84198
+c30_shape0p125_nb1 fold 2/5 acc=0.83455
+c30_shape0p125_nb1 fold 3/5 acc=0.83416
+c30_shape0p125_nb1 fold 4/5 acc=0.84710
+c30_shape0p125_nb1 fold 5/5 acc=0.82603
+COMPLETE c30_shape0p125_nb1: OOF acc=0.83673, loss=0.38069, 1.6s
+c30_shape0p125_nb4 fold 1/5 acc=0.85185
+c30_shape0p125_nb4 fold 2/5 acc=0.81995
+c30_shape0p125_nb4 fold 3/5 acc=0.82426
+c30_shape0p125_nb4 fold 4/5 acc=0.84957
+c30_shape0p125_nb4 fold 5/5 acc=0.82603
+COMPLETE c30_shape0p125_nb4: OOF acc=0.83427, loss=0.37265, 2.1s
+c30_shape0p25_nb0p25 fold 1/5 acc=0.84321
+c30_shape0p25_nb0p25 fold 2/5 acc=0.83577
+c30_shape0p25_nb0p25 fold 3/5 acc=0.82178
+c30_shape0p25_nb0p25 fold 4/5 acc=0.83477
+c30_shape0p25_nb0p25 fold 5/5 acc=0.83455
+COMPLETE c30_shape0p25_nb0p25: OOF acc=0.83403, loss=0.38389, 1.5s
+c30_shape0p25_nb1 fold 1/5 acc=0.84198
+c30_shape0p25_nb1 fold 2/5 acc=0.83090
+c30_shape0p25_nb1 fold 3/5 acc=0.83292
+c30_shape0p25_nb1 fold 4/5 acc=0.84094
+c30_shape0p25_nb1 fold 5/5 acc=0.83090
+COMPLETE c30_shape0p25_nb1: OOF acc=0.83550, loss=0.38094, 1.9s
+c30_shape0p25_nb4 fold 1/5 acc=0.85185
+c30_shape0p25_nb4 fold 2/5 acc=0.82238
+c30_shape0p25_nb4 fold 3/5 acc=0.83663
+c30_shape0p25_nb4 fold 4/5 acc=0.84834
+c30_shape0p25_nb4 fold 5/5 acc=0.82603
+COMPLETE c30_shape0p25_nb4: OOF acc=0.83698, loss=0.37482, 2.4s
+c100_shape0p125_nb0p25 fold 1/5 acc=0.84444
+c100_shape0p125_nb0p25 fold 2/5 acc=0.84063
+c100_shape0p125_nb0p25 fold 3/5 acc=0.81807
+c100_shape0p125_nb0p25 fold 4/5 acc=0.83477
+c100_shape0p125_nb0p25 fold 5/5 acc=0.83212
+COMPLETE c100_shape0p125_nb0p25: OOF acc=0.83403, loss=0.42381, 1.4s
+c100_shape0p125_nb1 fold 1/5 acc=0.84074
+c100_shape0p125_nb1 fold 2/5 acc=0.82725
+c100_shape0p125_nb1 fold 3/5 acc=0.82921
+c100_shape0p125_nb1 fold 4/5 acc=0.84464
+c100_shape0p125_nb1 fold 5/5 acc=0.82847
+COMPLETE c100_shape0p125_nb1: OOF acc=0.83403, loss=0.43352, 1.7s
+c100_shape0p125_nb4 fold 1/5 acc=0.84074
+c100_shape0p125_nb4 fold 2/5 acc=0.82238
+c100_shape0p125_nb4 fold 3/5 acc=0.82797
+c100_shape0p125_nb4 fold 4/5 acc=0.84587
+c100_shape0p125_nb4 fold 5/5 acc=0.81873
+COMPLETE c100_shape0p125_nb4: OOF acc=0.83108, loss=0.42142, 2.3s
+c100_shape0p25_nb0p25 fold 1/5 acc=0.84198
+c100_shape0p25_nb0p25 fold 2/5 acc=0.83820
+c100_shape0p25_nb0p25 fold 3/5 acc=0.82054
+c100_shape0p25_nb0p25 fold 4/5 acc=0.84217
+c100_shape0p25_nb0p25 fold 5/5 acc=0.83942
+COMPLETE c100_shape0p25_nb0p25: OOF acc=0.83648, loss=0.43602, 1.5s
+c100_shape0p25_nb1 fold 1/5 acc=0.84074
+c100_shape0p25_nb1 fold 2/5 acc=0.82603
+c100_shape0p25_nb1 fold 3/5 acc=0.83045
+c100_shape0p25_nb1 fold 4/5 acc=0.84217
+c100_shape0p25_nb1 fold 5/5 acc=0.83577
+COMPLETE c100_shape0p25_nb1: OOF acc=0.83501, loss=0.43274, 2.0s
+c100_shape0p25_nb4 fold 1/5 acc=0.83827
+c100_shape0p25_nb4 fold 2/5 acc=0.81995
+c100_shape0p25_nb4 fold 3/5 acc=0.83168
+c100_shape0p25_nb4 fold 4/5 acc=0.84957
+c100_shape0p25_nb4 fold 5/5 acc=0.82117
+COMPLETE c100_shape0p25_nb4: OOF acc=0.83206, loss=0.42533, 3.0s
+SELECTION LOCKED: c300_shape0p125_nb0; evaluating test now.
+TEST c30_shape1_nb0: 0.83906
+TEST c300_shape0p125_nb0: 0.84182
+TEST c30_shape0p25_nb4: 0.82806
+TEST c100_shape0p25_nb0: 0.84182
+DONE: best submission in /Users/liumuwen/Documents/CIS5190/final project/News_Source_Classification_publish/runs/linear_tuning_round2_20261204/submission

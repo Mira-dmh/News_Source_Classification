@@ -1,0 +1,22 @@
+{
+  "training": "Original fixed train only (3357 rows), C=30, shape_scale=1, NB=0",
+  "variants": [
+    "refit_old_linear",
+    "refit_old_lookup_only_raw_pool",
+    "refit_old_lookup_and_bias_raw_pool",
+    "refit_old_bias_without_lookup",
+    "current_memory_free",
+    "current_with_legacy_bias_without_lookup",
+    "current_lookup_only_raw_pool",
+    "current_lookup_and_bias_raw_pool"
+  ],
+  "raw_lookup_warning": "Raw Fox sitemap includes held-out headlines. This is a public-crawl-overlap diagnostic, NOT unseen-headline evaluation.",
+  "selection": "No model selection from this audit; all variants predefined.",
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "raw_pool_sha256": "8d5f7aaabbb5562ec24d841f23a505b899c5c3b4e672ee4dc1b695b3ef25e393"
+}

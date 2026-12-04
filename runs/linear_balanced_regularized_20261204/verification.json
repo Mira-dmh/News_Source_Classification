@@ -1,0 +1,43 @@
+{
+  "distinct_candidates": 16,
+  "augmented_candidates": 14,
+  "new_fits_across_both_runs": 16,
+  "validation_and_test_predictions": "Recomputed all metrics, class labels, row order and counts for every candidate",
+  "split_and_extra_file_hashes": "Unchanged",
+  "source_snapshot_hashes": "Passed",
+  "training_vs_inference": "sklearn/PyTorch score parity checked for every fit; strict export/load passed",
+  "official_evaluator": {
+    "round2_c300_original/val": {
+      "num_examples": "716",
+      "avg_infer_ms": "0.031",
+      "total_infer_s": "0.022",
+      "accuracy": "0.843575"
+    },
+    "round2_c300_original/test": {
+      "num_examples": "727",
+      "avg_infer_ms": "0.031",
+      "total_infer_s": "0.023",
+      "accuracy": "0.844567"
+    },
+    "balanced_c30_shape0p125/val": {
+      "num_examples": "716",
+      "avg_infer_ms": "0.032",
+      "total_infer_s": "0.023",
+      "accuracy": "0.817039"
+    },
+    "balanced_c30_shape0p125/test": {
+      "num_examples": "727",
+      "avg_infer_ms": "0.031",
+      "total_infer_s": "0.023",
+      "accuracy": "0.830812"
+    }
+  },
+  "existing_root_submission_hashes": "Unchanged",
+  "selected_bundle_hashes": {
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "2df7fa0293858fc9ce05e553d26349ea9d371137aa157b7d09ddc4c37ed88557"
+  },
+  "selection": "Validation only; locked before this round test scoring",
+  "holdout_caveat": "Validation and test were inspected in earlier experiments; they are reused fixed holdouts, not fresh independent data"
+}

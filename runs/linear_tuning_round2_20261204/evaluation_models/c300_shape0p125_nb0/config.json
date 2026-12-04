@@ -1,0 +1,14 @@
+{
+  "name": "c300_shape0p125_nb0",
+  "stage": "C_shape",
+  "C": 300.0,
+  "shape_scale": 0.125,
+  "nb_alpha": 0.0,
+  "cv_accuracy": 0.844095261478026,
+  "cv_log_loss": 0.4226153831680731,
+  "fold_mean_accuracy": 0.8441217538965333,
+  "fold_std_accuracy": 0.013044392159987076,
+  "fox_recall": 0.8068520357497517,
+  "nbc_recall": 0.8805245264691598,
+  "seconds": 1.302
+}

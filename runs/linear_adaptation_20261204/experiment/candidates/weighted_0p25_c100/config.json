@@ -1,0 +1,8 @@
+{
+  "name": "weighted_0p25_c100",
+  "mode": "weighted_anchor",
+  "mass_ratio": 0.25,
+  "C": 100.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "variant": "refit_old_linear",
+    "split": "val",
+    "n": 716,
+    "correct": 605,
+    "accuracy": 0.8449720670391061,
+    "log_loss": 0.3737619801178879,
+    "fox_recall": 0.8055555555555556,
+    "nbc_recall": 0.8848314606741573,
+    "confusion_matrix": [
+      [
+        290,
+        70
+      ],
+      [
+        41,
+        315
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_lookup_only_raw_pool",
+    "split": "val",
+    "n": 716,
+    "correct": 664,
+    "accuracy": 0.9273743016759777,
+    "log_loss": 0.2303159713341827,
+    "fox_recall": 0.9722222222222222,
+    "nbc_recall": 0.8820224719101124,
+    "confusion_matrix": [
+      [
+        350,
+        10
+      ],
+      [
+        42,
+        314
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_lookup_and_bias_raw_pool",
+    "split": "val",
+    "n": 716,
+    "correct": 685,
+    "accuracy": 0.9567039106145251,
+    "log_loss": 0.18351845201144093,
+    "fox_recall": 0.9277777777777778,
+    "nbc_recall": 0.9859550561797753,
+    "confusion_matrix": [
+      [
+        334,
+        26
+      ],
+      [
+        5,
+        351
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_bias_without_lookup",
+    "split": "val",
+    "n": 716,
+    "correct": 535,
+    "accuracy": 0.7472067039106145,
+    "log_loss": 0.7125557397287242,
+    "fox_recall": 0.5083333333333333,
+    "nbc_recall": 0.9887640449438202,
+    "confusion_matrix": [
+      [
+        183,
+        177
+      ],
+      [
+        4,
+        352
+      ]
+    ]
+  },
+  {
+    "variant": "current_memory_free",
+    "split": "val",
+    "n": 716,
+    "correct": 619,
+    "accuracy": 0.8645251396648045,
+    "log_loss": 0.35617152597230983,
+    "fox_recall": 0.8166666666666667,
+    "nbc_recall": 0.9129213483146067,
+    "confusion_matrix": [
+      [
+        294,
+        66
+      ],
+      [
+        31,
+        325
+      ]
+    ]
+  },
+  {
+    "variant": "current_with_legacy_bias_without_lookup",
+    "split": "val",
+    "n": 716,
+    "correct": 558,
+    "accuracy": 0.7793296089385475,
+    "log_loss": 0.6520655551545661,
+    "fox_recall": 0.575,
+    "nbc_recall": 0.9859550561797753,
+    "confusion_matrix": [
+      [
+        207,
+        153
+      ],
+      [
+        5,
+        351
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_linear",
+    "split": "test",
+    "n": 727,
+    "correct": 605,
+    "accuracy": 0.8321870701513068,
+    "log_loss": 0.3814863161119094,
+    "fox_recall": 0.770949720670391,
+    "nbc_recall": 0.8915989159891599,
+    "confusion_matrix": [
+      [
+        276,
+        82
+      ],
+      [
+        40,
+        329
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_lookup_only_raw_pool",
+    "split": "test",
+    "n": 727,
+    "correct": 670,
+    "accuracy": 0.921595598349381,
+    "log_loss": 0.20079427958548443,
+    "fox_recall": 0.952513966480447,
+    "nbc_recall": 0.8915989159891599,
+    "confusion_matrix": [
+      [
+        341,
+        17
+      ],
+      [
+        40,
+        329
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_lookup_and_bias_raw_pool",
+    "split": "test",
+    "n": 727,
+    "correct": 701,
+    "accuracy": 0.9642365887207703,
+    "log_loss": 0.1598058504279485,
+    "fox_recall": 0.9385474860335196,
+    "nbc_recall": 0.989159891598916,
+    "confusion_matrix": [
+      [
+        336,
+        22
+      ],
+      [
+        4,
+        365
+      ]
+    ]
+  },
+  {
+    "variant": "refit_old_bias_without_lookup",
+    "split": "test",
+    "n": 727,
+    "correct": 558,
+    "accuracy": 0.7675378266850069,
+    "log_loss": 0.7022110636505571,
+    "fox_recall": 0.5391061452513967,
+    "nbc_recall": 0.989159891598916,
+    "confusion_matrix": [
+      [
+        193,
+        165
+      ],
+      [
+        4,
+        365
+      ]
+    ]
+  },
+  {
+    "variant": "current_memory_free",
+    "split": "test",
+    "n": 727,
+    "correct": 634,
+    "accuracy": 0.8720770288858322,
+    "log_loss": 0.3583161652205088,
+    "fox_recall": 0.8184357541899442,
+    "nbc_recall": 0.924119241192412,
+    "confusion_matrix": [
+      [
+        293,
+        65
+      ],
+      [
+        28,
+        341
+      ]
+    ]
+  },
+  {
+    "variant": "current_with_legacy_bias_without_lookup",
+    "split": "test",
+    "n": 727,
+    "correct": 588,
+    "accuracy": 0.8088033012379643,
+    "log_loss": 0.6426409796137734,
+    "fox_recall": 0.6229050279329609,
+    "nbc_recall": 0.989159891598916,
+    "confusion_matrix": [
+      [
+        223,
+        135
+      ],
+      [
+        4,
+        365
+      ]
+    ]
+  }
+]

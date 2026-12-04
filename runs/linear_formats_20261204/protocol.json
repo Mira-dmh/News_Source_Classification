@@ -1,0 +1,96 @@
+{
+  "configs": [
+    {
+      "name": "matched_1x_c100",
+      "ratio": 1,
+      "C": 100.0,
+      "shape_scale": 0.25,
+      "nb_alpha": 0.0,
+      "mode": "matched"
+    },
+    {
+      "name": "matched_1x_c300",
+      "ratio": 1,
+      "C": 300.0,
+      "shape_scale": 0.125,
+      "nb_alpha": 0.0,
+      "mode": "matched"
+    },
+    {
+      "name": "matched_3x_c100",
+      "ratio": 3,
+      "C": 100.0,
+      "shape_scale": 0.25,
+      "nb_alpha": 0.0,
+      "mode": "matched"
+    },
+    {
+      "name": "matched_3x_c300",
+      "ratio": 3,
+      "C": 300.0,
+      "shape_scale": 0.125,
+      "nb_alpha": 0.0,
+      "mode": "matched"
+    }
+  ],
+  "incumbent": {
+    "name": "incumbent_sample3_c100",
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "mode": "incumbent"
+  },
+  "seed": 42,
+  "cpu_threads": 1,
+  "sampling": "Exact source/content-type/major-program/Select quotas from ORIGINAL TRAIN ONLY",
+  "stratum_definition": "URL paths for sampling only; model receives reduced slug only. Nightly News includes netcast/full episodes (only 9 unique non-overlapping extra inputs available); galleries outside /slideshow/ remain article:other consistently with original train.",
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "data_dir": "data/curated/formats_20261204",
+  "data_summary_sha256": "157deef69d58f723029ea2983724b148cc7594de5f529dd56065d8a1718005b4",
+  "selection": "Highest validation accuracy, then lowest validation log loss, then prefer incumbent",
+  "test_finalists": "Exact incumbent and highest-validation new candidate only, after selection.json is saved",
+  "test_used_for_selection": false,
+  "fit_original_val_or_test": false,
+  "memory_enabled": false,
+  "nb_enabled": false,
+  "holdout_caveat": "These fixed validation/test sets have been inspected in earlier rounds; they are not fresh independent holdouts.",
+  "previous_submission_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "52aea535ea21e1f347d82f19d11b1b7ace334f7e4282146128c93eb90637fb7a"
+  },
+  "incumbent_bundle": "runs/linear_adaptation_20261204/experiment/submission",
+  "incumbent_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "52aea535ea21e1f347d82f19d11b1b7ace334f7e4282146128c93eb90637fb7a"
+  },
+  "source_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "pipeline/linear.py": "33e8749f5163abc8b255f880e097d9593b60cb07c6883995dea1bf7ca91e2e5e",
+    "pipeline/tune_linear.py": "8679b13d1f3c42be9f3cb920ba84ae4c79e966ce65050280baa4e90e825c6d89",
+    "pipeline/curate_extra.py": "319ee00edec14733e72200f5f419a2c9132d9ccfee1dec7ec2eabba00b40fc34",
+    "pipeline/curate_formats.py": "e5559b1f0a197fadffd27e0f9a1430fb9d8516f50d5cc76c4bb9040fe2716aac",
+    "pipeline/train_formats.py": "dd5bc2cf187e5623361d041ff73325f1ed608b5e7a04d4708b151c1b23cc3aca",
+    "pipeline/data.py": "121bd4a3648bf530d00eb9e7475cac52ba9db2a6e855d8935ba890f95e4d7c2c",
+    "pipeline/retrain_balanced.py": "5ea5b97827e768ddeaf00ac56b98289cd50343d8de3a58f855922e95f3f1cfea",
+    "pipeline/adapt_linear.py": "6c965ebd8fa6e21d7fa8c94c60d84ea627efb1e9894a4d908c65d8f85d42ffa6",
+    "pipeline/weighted_linear.py": "fbbc484e26aad8b7f8e871d4ee1edcaf66d7af6f97dbbebb1b0a359a5a48e6d4",
+    "pipeline/scrape.py": "b88f5149a6e94054c43f06e9dc70734ff717712f0155e864ba39af05541cb309",
+    "pipeline/scrape_fox_live.py": "60a7e11690c2de86abec2b5f87dc8ab2e27b0eda49c711b491b7fa4532cba826",
+    "pipeline/collect_fox_archive.py": "1fe6162fd3d2f9b7081e8087452bed9f2cf14dce94b8b9178d2184c70c750f52",
+    "pipeline/audit_format_pages.py": "830d5b4e6e3d94bfbb879f0ff4da24eda31a924e09e698cc246c300af60347a7"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "torch": "2.9.1",
+    "sklearn": "1.6.1"
+  },
+  "publication": "Local only; no GitHub/Hugging Face synchronization"
+}

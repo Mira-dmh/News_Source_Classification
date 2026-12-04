@@ -1,0 +1,7 @@
+{
+  "name": "baseline_reproduced",
+  "mode": "baseline",
+  "C": 300.0,
+  "shape_scale": 0.125,
+  "nb_alpha": 0.0
+}

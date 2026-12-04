@@ -1,0 +1,38 @@
+[
+  {
+    "name": "incumbent",
+    "accuracy": 0.8720770288858322,
+    "log_loss": 0.3583161652205088,
+    "fox_recall": 0.8184357541899442,
+    "nbc_recall": 0.924119241192412,
+    "confusion_matrix": [
+      [
+        293,
+        65
+      ],
+      [
+        28,
+        341
+      ]
+    ],
+    "inference_seconds": 0.02135016699867265
+  },
+  {
+    "name": "char_c30_scale0p25",
+    "accuracy": 0.8651994497936726,
+    "log_loss": 0.3267627642610675,
+    "fox_recall": 0.8044692737430168,
+    "nbc_recall": 0.924119241192412,
+    "confusion_matrix": [
+      [
+        288,
+        70
+      ],
+      [
+        28,
+        341
+      ]
+    ],
+    "inference_seconds": 0.09554187499998079
+  }
+]
