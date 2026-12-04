@@ -1,0 +1,14 @@
+{
+  "unit_tests": "4 passed",
+  "training_vs_inference": "sklearn/PyTorch score parity checked for every fit",
+  "official_evaluator": {
+    "n_examples": 727,
+    "accuracy": 0.8418156808803301,
+    "avg_infer_ms": 0.045,
+    "total_infer_s": 0.033
+  },
+  "full_data_checkpoint": "strict load passed",
+  "original_submission_hashes": "unchanged",
+  "original_split_hashes": "unchanged",
+  "archive_file_hashes": "passed"
+}

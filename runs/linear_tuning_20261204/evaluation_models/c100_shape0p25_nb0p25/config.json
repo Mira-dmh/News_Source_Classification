@@ -1,0 +1,14 @@
+{
+  "name": "c100_shape0p25_nb0p25",
+  "stage": "NB",
+  "C": 100,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.25,
+  "cv_accuracy": 0.8364841640068745,
+  "cv_log_loss": 0.4360233419135296,
+  "fold_mean_accuracy": 0.8364611190339015,
+  "fold_std_accuracy": 0.008100495647524252,
+  "fox_recall": 0.8291956305858987,
+  "nbc_recall": 0.843613404565323,
+  "seconds": 1.53
+}
