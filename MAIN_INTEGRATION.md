@@ -6,7 +6,7 @@
 
 - Existing main at `6a5cd24`, including its previous merges.
 - Final model and follow-up experiments from `linear-format-matched-best-20261204` (`45ee274`).
-- Alternative TF-IDF/NB classifier, NBC collection and extra-data diagnosis from `chenran-dev` (`7bdc042`). Its historical holdout/CV settings are separate from the final fixed-split results.
+- Alternative TF-IDF/NB classifier, NBC collection and extra-data diagnosis from `chenran-dev` (`b336729`, including the earlier `7bdc042`). Its historical holdout/CV settings are separate from the final fixed-split results.
 - Final report source/PDF, training-only EDA, both broadsheet-styled HTML decks and the three-person script.
 
 The old main is preserved as `main-before-final-eda-20261204`; experimental branches remain available.
@@ -29,3 +29,7 @@ The old main is preserved as `main-before-final-eda-20261204`; experimental bran
 - Presentation: `demo/video_demo/index.html`, `demo/video_demo/speaker_notes.txt`, `demo/fox-or-nbc-broadsheet.html`.
 
 No model retraining or new Hugging Face leaderboard submission is part of this integration. The reported online accuracy remains 86.5625%; 96.9875% is the historical team best, and lookup-assisted local diagnostics remain separately identified.
+
+## Late teammate update
+
+A final remote check found `b336729` after the initial integration. Its additional scraped-data and memory experiments are merged into history and saved under `runs/linear_extra*`. Its three submission files are preserved byte-for-byte in `experiments/chenran_scraped_memory_20261204/`; conflicting root `model.py` and `model.pt` retain the selected no-lookup versions. The archived export includes all supplied rows and title memory; it is not a replacement submission or a fresh local evaluation. The imported no-memory run has 85.615% validation versus the selected model's 86.4525%. See the archive README for evaluation limits.

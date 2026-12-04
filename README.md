@@ -78,3 +78,5 @@ Earlier reports: [adaptation and data-volume diagnosis](EXPERIMENTS_ADAPTATION.m
 This branch publishes the selected model, data/audit records, training code, experiment metrics and predictions, and prior selected-model backups. Intermediate candidate weights remain local and can be regenerated with the recorded scripts. Selected submission bundles and previous-submission backups are included. Original split files are unchanged.
 
 The `publication`, `github_synced` and local-path fields inside frozen experiment records describe the state at training time. The subsequent GitHub publication is recorded separately in [publication.json](runs/linear_formats_20261204/publication.json); no training metrics or checkpoint hashes were rewritten for publication.
+
+The late teammate memory-enabled submission is preserved in [`experiments/chenran_scraped_memory_20261204/`](experiments/chenran_scraped_memory_20261204/README.md), with imported experiment records. The selected root model remains the no-lookup submission.

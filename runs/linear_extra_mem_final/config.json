@@ -1,0 +1,54 @@
+{
+  "name": "linear_extra_mem_final",
+  "arch": "linear",
+  "arch_config": {
+    "memory_size": 262144
+  },
+  "epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "C": 30.0,
+  "patience": 0,
+  "seed": 42,
+  "device": "cpu",
+  "splits_dir": "data/splits",
+  "extra": [
+    "data/scraped/fox_links.csv",
+    "data/scraped/nbc_links.csv"
+  ],
+  "extra_balance": "sample",
+  "memory": [
+    "data/scraped/fox_links.csv",
+    "data/scraped/nbc_links.csv"
+  ],
+  "absent_bias": "auto",
+  "final": true,
+  "export": "model.pt",
+  "runs_dir": "runs",
+  "overwrite": false,
+  "params": 2097347,
+  "n_train": 89308,
+  "extra_info": {
+    "added": {
+      "FoxNews": 42254,
+      "NBC": 42254
+    },
+    "available": {
+      "FoxNews": 42254,
+      "NBC": 97323
+    },
+    "skipped_overlap": 7754,
+    "balance": "sample"
+  },
+  "memory_info": {
+    "pool_links": 147331,
+    "entries": 144247,
+    "both_outlets": 13,
+    "coverage": {
+      "FoxNews": 0.9123,
+      "NBC": 0.7619
+    },
+    "absent_bias": 0.9987
+  }
+}

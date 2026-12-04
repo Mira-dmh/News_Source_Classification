@@ -1,0 +1,23 @@
+{
+  "run": "linear_extra_mem",
+  "arch": "linear",
+  "final": false,
+  "epochs": 1,
+  "best_epoch": 1,
+  "val_acc": 0.9581,
+  "test_acc": 0.96424,
+  "n_train": 87865,
+  "extra": "data/scraped/fox_links.csv data/scraped/nbc_links.csv",
+  "memory": "data/scraped/fox_links.csv data/scraped/nbc_links.csv [bias 1.0029]",
+  "lr": 0.001,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "C": 30.0,
+  "seed": 42,
+  "arch_config": "{\"memory_size\": 262144}",
+  "params": 2097347,
+  "ckpt_mb": 21.0,
+  "ms_per_example": 0.034,
+  "train_s": 44.6,
+  "timestamp": "2026-12-04T15:52:59"
+}

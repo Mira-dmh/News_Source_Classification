@@ -2,7 +2,7 @@
   "date": "2026-12-04",
   "merged_branches": [
     "linear-format-matched-best-20261204@45ee274",
-    "chenran-dev@7bdc042"
+    "chenran-dev@b336729"
   ],
   "original_main": "6a5cd24632ddf2755477bd30d07a818c5fa89b9b",
   "backup_branch": "main-before-final-eda-20261204",
@@ -48,5 +48,6 @@
     "artifacts_section": "Public artifact links and reproduction instructions; no checkpoint identifier or hash"
   },
   "eda_summary_sha256": "4f1bd9b3cf8fe63287d7c8939bca6be382abca963c89469eb1ecff067857da2b",
-  "no_retraining_or_new_leaderboard_submission": true
+  "no_retraining_or_new_leaderboard_submission": true,
+  "late_update": "Additional teammate files archived separately; root model/preprocessing and active tested pipeline remain unchanged."
 }

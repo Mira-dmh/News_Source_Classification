@@ -1,0 +1,10 @@
+{
+  "source_branch": "chenran-dev",
+  "source_commit": "b336729cfd7574584979e62929918d3609a310eb",
+  "sha256": {
+    "model.py": "22ed77f896b1a4902fe593c11a79452f7b312c94095b6a6be8e814c71b0f5473",
+    "model.pt": "fb452f470db3892e01cfaaad6bcd66feaf9a1ab0c7f5fb8a84ace3d9a6f2e695",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d"
+  },
+  "purpose": "Preserve the teammate lookup-enabled alternative without replacing the selected no-lookup root submission."
+}
