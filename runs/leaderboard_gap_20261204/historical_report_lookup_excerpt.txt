@@ -1,0 +1,32 @@
+\caption{Length of the reduced slug the model sees, over all 4,800 provided links (slugs over 110 characters shown at 110). NBC's lengths pile up at its 70-character cap; Fox's run past it.}
+\label{fig:lengths}
+\end{figure}
+
+\subsection{Two crawl windows}
+
+Fox's article sitemap lists about 5,000 links per page, newest first, so each page spans a few weeks. Every provided Fox link we found sits on pages 9--11 (2025-08-13 to 2025-12-27; 1,097 links) or 27--29 (2023-11-22 to 2024-02-18; 1,066 links). The neighbouring pages 8, 12 and 26 hold none. These six pages contain 2,163 of the 2,372 provided Fox links (91.2\%). Of the remaining 209, 122 are \path{/live-news} posts that these pages do not list. The provided data, and very likely the hidden test set, were therefore drawn from two crawl windows.
+
+\subsection{Slug lookup and test-set overlap}\label{sec:lookup}
+
+We tested what this overlap is worth. The model stores a 64-bit hash of every scraped and training slug with its outlet, 46,924 entries in all. A slug found in this memory gets its stored outlet. A slug not found is evidence too: the scraped pool covers $c_{\text{Fox}}=91.1\%$ of training Fox links but only $c_{\text{NBC}}=0.05\%$ of NBC links. By Bayes' rule, the NBC log-odds of an unfound slug therefore shift by
+\begin{equation}
+\beta = \log\frac{1-c_{\text{NBC}}}{1-c_{\text{Fox}}} \approx 2.43.
+\end{equation}
+
+\begin{table}[t]
+\centering\small
+\caption{Effect of the slug lookup (\%). ``Same crawl'': five-fold CV, where test links come from the scraped windows. ``No overlap'': the same models if no test link is in the scraped pool.}
+\label{tab:lookup}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Variant & Same crawl & No overlap \\
+\midrule
+Linear model & 84.1 & 84.1 \\
++ exact lookup & 92.3 & 84.1 \\
++ lookup and shift $\beta$ & 96.2 & 75.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lookup} shows the result. No test-fold label is used: a test fold's Fox links are found because they are on Fox's public sitemap. That is what would happen on the leaderboard if its links come from the same crawl. Yet the model gets those links right because the exact headline is stored, not because it learned how the outlets write. The shift $\beta$ goes further and encodes how the test set was sampled. On links from another period the lookup finds nothing, and $\beta$ drops accuracy to 75.8\%, barely above the baseline. This is duplication between training and test data in the sense of \citet{kapoor2023leakage}. We therefore report 84.1\% as our generalization accuracy, and the lookup numbers only as a leaderboard estimate under the same-crawl assumption. \todo{Final submission: the linear model, unless course staff confirm that exact-match lookup is allowed.}
+

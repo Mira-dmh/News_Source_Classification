@@ -1,0 +1,102 @@
+{
+  "old_sha256": {
+    "model.py": "a1827343bc08ecb5ee4eebc25f3b2a23a8643bceb47367eabdb81188a3f258bb",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "88e1e2f03ebed7469a265c136686373f6121521a25d83acf5e21dfc62607c20c"
+  },
+  "new_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "old_matches_git_commit_c56e1f6": true,
+  "old_commit_time": "2026-11-15T16:48:19-05:00",
+  "old_hf_upload_files_available": false,
+  "historical_artifact_caveat": "Saved files exactly match the Nov 15 repository commit; no receipt/hash of the Nov 15 HF upload is available, so identity with that upload is not independently proven.",
+  "old_memory_capacity": 262144,
+  "old_memory_entries": 46924,
+  "old_memory_label_counts": {
+    "0": 44609,
+    "1": 2314,
+    "-1": 1
+  },
+  "old_absent_bias": 2.4287426471710205,
+  "new_memory_size": 0,
+  "old_final_training_rows": 4800,
+  "new_training_rows": 6714,
+  "old_final_checkpoint_coverage": {
+    "train": {
+      "rows": 3357,
+      "hits": 3357,
+      "unambiguous_hits": 3357,
+      "correct_lookup": 3357,
+      "wrong_lookup": 0,
+      "by_class": {
+        "FoxNews": {
+          "rows": 1654,
+          "hits": 1654
+        },
+        "NBC": {
+          "rows": 1703,
+          "hits": 1703
+        }
+      }
+    },
+    "val": {
+      "rows": 716,
+      "hits": 716,
+      "unambiguous_hits": 715,
+      "correct_lookup": 715,
+      "wrong_lookup": 0,
+      "by_class": {
+        "FoxNews": {
+          "rows": 360,
+          "hits": 360
+        },
+        "NBC": {
+          "rows": 356,
+          "hits": 356
+        }
+      }
+    },
+    "test": {
+      "rows": 727,
+      "hits": 727,
+      "unambiguous_hits": 727,
+      "correct_lookup": 727,
+      "wrong_lookup": 0,
+      "by_class": {
+        "FoxNews": {
+          "rows": 358,
+          "hits": 358
+        },
+        "NBC": {
+          "rows": 369,
+          "hits": 369
+        }
+      }
+    }
+  },
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  }
+}
+val refit_old_linear: 605/716 = 0.844972
+val refit_old_lookup_only_raw_pool: 664/716 = 0.927374
+val refit_old_lookup_and_bias_raw_pool: 685/716 = 0.956704
+val refit_old_bias_without_lookup: 535/716 = 0.747207
+val current_memory_free: 619/716 = 0.864525
+val current_with_legacy_bias_without_lookup: 558/716 = 0.779330
+val current_lookup_only_raw_pool: 668/716 = 0.932961
+val current_lookup_and_bias_raw_pool: 685/716 = 0.956704
+test refit_old_linear: 605/727 = 0.832187
+test refit_old_lookup_only_raw_pool: 670/727 = 0.921596
+test refit_old_lookup_and_bias_raw_pool: 701/727 = 0.964237
+test refit_old_bias_without_lookup: 558/727 = 0.767538
+test current_memory_free: 634/727 = 0.872077
+test current_with_legacy_bias_without_lookup: 588/727 = 0.808803
+test current_lookup_only_raw_pool: 683/727 = 0.939477
+test current_lookup_and_bias_raw_pool: 702/727 = 0.965612

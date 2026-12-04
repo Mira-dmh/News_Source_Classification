@@ -1,6 +1,10 @@
 # News Source Classification — format-matched linear model
 
-**Current local model:** `C=100`, `shape_scale=0.25`, NB and exact-match memory disabled. Trained on the original 3,357 training links plus 3,357 unique extra links sampled to match the original training distribution, for **6,714 total**. Validation/test data are excluded from fitting. **Published on the separate `linear-format-matched-best-20261204` branch. Existing branches are preserved; no Hugging Face submission was made.**
+**Current local model:** `C=100`, `shape_scale=0.25`, NB and exact-match memory disabled. Trained on the original 3,357 training links plus 3,357 unique extra links sampled to match the original training distribution, for **6,714 total**. Validation/test data are excluded from fitting. **Published on the separate `linear-format-matched-best-20261204` branch. Subsequently submitted to Hugging Face as ABC on December 4: 86.5625%, below the historical best 96.9875%. Existing versions are preserved.**
+
+**Selected version remains the model with headline lookup disabled.** The [leaderboard-gap audit and follow-up experiments](EXPERIMENTS_LEADERBOARD_GAP.md) explain the removed lookup and absence bias. Refit on the fixed training split, the old classifier scores 83.22% on unseen test headlines, versus 87.21% for the current classifier; adding the old overlapping public-crawl lookup and bias reproduces 96.42%. The four-candidate character-feature experiment did not establish a stable accuracy gain and does not replace the root model. The [course-policy review](COURSE_LOOKUP_POLICY_REVIEW.md) found no explicit approval or prohibition of exact-headline lookup.
+
+These follow-up results, analysis, reproducible scripts, prediction records, and experimental candidate bundle are included on this branch. No new Hugging Face submission accompanies this update. See the [follow-up results index](runs/leaderboard_gap_20261204/README.md) and [publication verification](runs/followup_publication_20261204/verification.json). Reports and run JSON preserve their historical analysis-time status (including "not pushed" flags); this later synchronization is recorded separately in [publication.json](runs/followup_publication_20261204/publication.json).
 
 | Fixed-split comparison | Training rows | Validation (716) | Test (727) |
 |---|---:|---:|---:|

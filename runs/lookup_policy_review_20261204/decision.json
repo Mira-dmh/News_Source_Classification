@@ -1,0 +1,22 @@
+{
+  "reviewed_date": "2026-12-04",
+  "decision": "undetermined_not_explicitly_allowed_or_prohibited",
+  "extra_scraping_required": true,
+  "professor_permits_natural_overlap_between_independently_scraped_team_datasets": true,
+  "exact_headline_lookup_permission_confirmed": false,
+  "absence_bias_permission_confirmed": false,
+  "latest_ed_pdf_matches_local_pdf": true,
+  "pdf_sha256": "d2dfe9829bb935a4ac93d29d451f970f34f7d5107279b1ea97e9dfe24f04a26c",
+  "user_condition": "Integrate and locally test only if allowed",
+  "new_combined_model_created": false,
+  "new_model_experiments_run": false,
+  "root_model_unchanged": true,
+  "fixed_splits_unchanged": true,
+  "ed_question_posted": false,
+  "github_pushed": false,
+  "huggingface_submitted": false,
+  "report": "COURSE_LOOKUP_POLICY_REVIEW.md",
+  "report_sha256": "7a2a70933b72388de039f1484c0fb437b97190db33a6a009117c3cce40f25786",
+  "professor_clarification_url": "https://edstem.org/us/courses/102727/discussion/8552182?comment=19838825",
+  "scope_caveat": "This clarification concerns independently collected team datasets, not exact-match prediction or hidden evaluation overlap."
+}

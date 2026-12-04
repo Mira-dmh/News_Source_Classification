@@ -1,0 +1,54 @@
+{
+  "selected": {
+    "name": "char_c30_scale0p25",
+    "C": 30.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "char_scale": 0.25,
+    "accuracy": 0.8659217877094972,
+    "log_loss": 0.33467319925125727,
+    "fox_recall": 0.8194444444444444,
+    "nbc_recall": 0.9129213483146067,
+    "confusion_matrix": [
+      [
+        295,
+        65
+      ],
+      [
+        31,
+        325
+      ]
+    ],
+    "word_columns": 104033,
+    "char_columns": 50330,
+    "iterations": 75,
+    "fit_seconds": 3.3625228330001846
+  },
+  "best_new": {
+    "name": "char_c30_scale0p25",
+    "C": 30.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "char_scale": 0.25,
+    "accuracy": 0.8659217877094972,
+    "log_loss": 0.33467319925125727,
+    "fox_recall": 0.8194444444444444,
+    "nbc_recall": 0.9129213483146067,
+    "confusion_matrix": [
+      [
+        295,
+        65
+      ],
+      [
+        31,
+        325
+      ]
+    ],
+    "word_columns": 104033,
+    "char_columns": 50330,
+    "iterations": 75,
+    "fit_seconds": 3.3625228330001846
+  },
+  "test_used_for_selection": false,
+  "criterion": "Validation accuracy, then log loss; prefer incumbent on exact ties"
+}

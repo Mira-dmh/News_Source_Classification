@@ -1,0 +1,35 @@
+{
+  "selected": {
+    "name": "char_c30_scale0p25",
+    "C": 30.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "char_scale": 0.25,
+    "accuracy": 0.8659217877094972,
+    "log_loss": 0.33467319925125727,
+    "fox_recall": 0.8194444444444444,
+    "nbc_recall": 0.9129213483146067,
+    "confusion_matrix": [
+      [
+        295,
+        65
+      ],
+      [
+        31,
+        325
+      ]
+    ],
+    "word_columns": 104033,
+    "char_columns": 50330,
+    "iterations": 75,
+    "fit_seconds": 3.3625228330001846
+  },
+  "sha256": {
+    "model.py": "a14359de7dceb51a209da8dcb6044a68e374806efd2ca41c86eb308d7742ca28",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "ec94a6832aa6babbe85c64d71884ea4a7cf901c404786784591f73e25e82e6c2"
+  },
+  "includes_original_val_or_test": false,
+  "test_used_for_selection": false,
+  "online_score": null
+}
