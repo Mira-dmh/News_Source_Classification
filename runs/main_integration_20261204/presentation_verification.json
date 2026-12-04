@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "style_reference": "fox-or-nbc-broadsheet.html",
+  "files": [
+    {
+      "path": "video_demo/index.html",
+      "slides": 12,
+      "sha256": "8b91f7d79cdd1b36f710153b671ba41f50460592a22dc4f48029267bf8be061b",
+      "local_links_resolve": true
+    },
+    {
+      "path": "fox-or-nbc-broadsheet.html",
+      "slides": 15,
+      "sha256": "c71a9a1cb7e555137ef0e00c9c882b83ac7f0a501bf31aa63f5c0471610a131c",
+      "local_links_resolve": true
+    }
+  ],
+  "model_sha256": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a",
+  "model_verification": {
+    "rows": 1445,
+    "rawTextMismatches": [],
+    "predictionMismatches": [],
+    "maxLogitDifference": 3.702630230861814e-06,
+    "maxProbabilityDifference": 4.0167126014178933e-07,
+    "splits": {
+      "val": {
+        "count": 716,
+        "correct": 619
+      },
+      "test": {
+        "count": 727,
+        "correct": 634
+      }
+    }
+  },
+  "browser_checks": [
+    "All 12 demo slides and 15 broadsheet slide bounds checked; no content outside slide bounds.",
+    "Compared masthead, experiment tables, leaderboard gap, live demo and notes visually.",
+    "Keyboard navigation, speaker notes, example chips and typed URL reduction verified.",
+    "No browser script errors observed.",
+    "EDA in demo slides 4/8 and broadsheet slides 4/6 visually checked and within slide bounds.",
+    "Updated final contribution slides visually checked after adding shared training/tuning and equal responsibility.",
+    "EDA in demo slides 4/8 and broadsheet slides 4/6 visually checked and within slide bounds.",
+    "Updated final contribution slides visually checked after adding shared training/tuning and equal responsibility."
+  ],
+  "report_sha256": "ebe99be36f956b9b15e4477d6044093e2e0b435d4887091104a879bdbaedbc99",
+  "speaker_notes": {
+    "file": "video_demo/speaker_notes.txt",
+    "word_count": 1112,
+    "planned_duration": "9:35; rehearsal estimate",
+    "allocation": {
+      "Muhan Ding": "1–4",
+      "Chenran Xv": "5–8",
+      "Muwen Liu": "9–12"
+    },
+    "script_and_weights_unchanged": false,
+    "browser_check": "N panel displays multiline notes; speaker and content update with slide navigation.",
+    "update": "EDA slides 4/8 and equal shared training contribution statement updated; model weights unchanged."
+  },
+  "model_verification_provenance": "Earlier exact JavaScript/PyTorch comparison retained: inference code and weights are unchanged. Later changes affect slide prose, figures, notes and broadsheet editor cache version only."
+}

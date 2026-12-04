@@ -1,0 +1,303 @@
+{
+  "updated": "2026-12-04",
+  "graph": [
+    {
+      "tag": "B",
+      "name": "baseline",
+      "val": 0.73324,
+      "test": 0.73177,
+      "source": "runs/summary.csv",
+      "precision": "historical 5-decimal accuracy"
+    },
+    {
+      "tag": "N",
+      "name": "ngram_nochar",
+      "val": 0.82402,
+      "test": 0.82669,
+      "source": "runs/summary.csv",
+      "precision": "historical 5-decimal accuracy"
+    },
+    {
+      "tag": "L",
+      "name": "round2_c300_original",
+      "val": 0.8435754189944135,
+      "test": 0.844566712517194,
+      "source": "runs/linear_balanced_regularized_20261204/comparison.csv"
+    },
+    {
+      "tag": "A",
+      "name": "balanced_c30_shape0p125",
+      "val": 0.8170391061452514,
+      "test": 0.8308115543328748,
+      "source": "runs/linear_balanced_regularized_20261204/comparison.csv"
+    },
+    {
+      "tag": "S",
+      "name": "sample_3_c100",
+      "val": 0.8547486033519553,
+      "test": 0.8514442916093535,
+      "source": "runs/linear_adaptation_20261204/experiment/comparison.csv"
+    },
+    {
+      "tag": "F",
+      "name": "matched_1x_c100",
+      "val": 0.8645251396648045,
+      "test": 0.8720770288858322,
+      "source": "runs/linear_formats_20261204/comparison.csv"
+    },
+    {
+      "tag": "C",
+      "name": "char_c30_scale0p25",
+      "val": 0.8659217877094972,
+      "test": 0.8651994497936726,
+      "source": [
+        "runs/leaderboard_gap_20261204/improvement/validation_results.json",
+        "runs/leaderboard_gap_20261204/improvement/test_results.json"
+      ]
+    }
+  ],
+  "source_files": {
+    "runs/summary.csv": "128f791cc4d6d3dcfb4d013f2570c2c78c7215c6b80416934b62acc358950e63",
+    "runs/linear_balanced_regularized_20261204/comparison.csv": "09d279dd3e8b90912b0204b42da1b830a2e97745f138d432f2ab7d641c637c9b",
+    "runs/linear_adaptation_20261204/experiment/comparison.csv": "6ec5fd14800bf2aa9712272f8ae6e7daf41b89921ae923624621adc1b413ca08",
+    "runs/linear_formats_20261204/comparison.csv": "44d631f2d24d4a4785cedcfd680eca9fd98f83f2d7952269fd4111159a73eef3",
+    "runs/leaderboard_gap_20261204/audit_combined/ablation_results.csv": "2164f5f2daf0029bee96e5e4ca8dca8cd348920c49dddbc3a5d8acddb7e45e5d",
+    "runs/leaderboard_gap_20261204/improvement/validation_results.json": "532dfcc9d3739e391a2d5481353a5ae1463e47347f0555c94a0fe9381d510ec4",
+    "runs/leaderboard_gap_20261204/improvement/test_results.json": "122e72282534ab8b3955d2d38625ee8d8c72f343d572fb34dc577ee439d47756",
+    "runs/leaderboard_gap_20261204/huggingface_receipt.json": "007383440286e471adebe1da8a9b87a0fbe5f0176e58198cbc94436bb38c7542",
+    "data/curated/formats_20261204/summary.json": "157deef69d58f723029ea2983724b148cc7594de5f529dd56065d8a1718005b4"
+  },
+  "protected_files": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a",
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "online_results": {
+    "space": "https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier",
+    "alias": "ABC",
+    "group_id": "197403",
+    "submission_timestamp": "20261204T194028Z",
+    "observed_status": "SUCCESS",
+    "model_selection": "matched_1x_c100",
+    "model_commit": "4cd6a69efbee4f78a8009a88237633ea734ae4fd",
+    "files_sha256": {
+      "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+      "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+      "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+    },
+    "local_validation_accuracy": 0.8645251396648045,
+    "local_test_accuracy": 0.8720770288858322,
+    "submitted_via": "Hugging Face Space official Student Submissions form",
+    "submission_confirmation": "Submission queued for Group '197403' at 20261204T194028Z. Your model will be evaluated shortly.",
+    "remote_score": 0.865625,
+    "dataset": "url_val16k",
+    "avg_infer_ms": 0.07282243913505226,
+    "total_infer_s": 0.5825795130804181,
+    "successful_submissions_observed": 4,
+    "failed_submissions_observed": 0,
+    "result_verified_in": "Official Submission Status table, row ABC / 20261204T194028Z / url_val16k",
+    "previous_best_submission": {
+      "alias": "ABC",
+      "timestamp": "20261115T215845Z",
+      "dataset": "url_val16k",
+      "accuracy": 0.969875
+    },
+    "previous_baseline_submission": {
+      "alias": "ABC",
+      "timestamp": "20261115T204518Z",
+      "dataset": "url_val16k",
+      "accuracy": 0.831
+    },
+    "delta_percentage_points_vs_previous_best": -10.425000000000006,
+    "delta_percentage_points_vs_previous_baseline": 3.4625000000000017,
+    "historical_records_retained": true,
+    "github_updated_with_this_result": false
+  },
+  "limitations": [
+    "Reused validation and test, not fresh independent holdouts",
+    "Old HF upload hashes unavailable; historical identity is an inference",
+    "Local lookup ablations include public-crawl overlap",
+    "Character candidate has one more validation correct but is not promoted"
+  ],
+  "complete_dataset": {
+    "repo": "Muwen54/news-source-classification-abc",
+    "url": "https://huggingface.co/datasets/Muwen54/news-source-classification-abc",
+    "commit": "4e8df5a6d4466b61abbf4586d2c11c2181da764d",
+    "private": false,
+    "gated": false,
+    "configs": [
+      {
+        "config_name": "final_model",
+        "default": true,
+        "data_files": [
+          {
+            "split": "train",
+            "path": "final_train.csv"
+          },
+          {
+            "split": "validation",
+            "path": "final_validation.csv"
+          },
+          {
+            "split": "test",
+            "path": "final_test.csv"
+          }
+        ]
+      },
+      {
+        "config_name": "fox_sitemap",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "fox_links.csv"
+          }
+        ]
+      }
+    ],
+    "files": {
+      "DATA_MANIFEST.json": {
+        "verified": true,
+        "bytes": 14657,
+        "hash_type": "git-blob-sha1",
+        "hash": "5ece5bf5c6ecbc569011359ec8253ba6d72104ba"
+      },
+      "README.md": {
+        "verified": true,
+        "bytes": 5910,
+        "hash_type": "git-blob-sha1",
+        "hash": "7c977525f22d9d5b77e81900644c0e666dc8c69f"
+      },
+      "experiment_data_20261204.zip": {
+        "verified": true,
+        "bytes": 69164332,
+        "hash_type": "sha256-lfs",
+        "hash": "2568888931cd0e188f6f1321abf934b8d9bc7eb4b019b9f413cf12efaaf45585"
+      },
+      "final_test.csv": {
+        "verified": true,
+        "bytes": 182785,
+        "hash_type": "git-blob-sha1",
+        "hash": "88d3961f119e3829ea38f1d6e35edb6f9ca04320"
+      },
+      "final_train.csv": {
+        "verified": true,
+        "bytes": 1743448,
+        "hash_type": "git-blob-sha1",
+        "hash": "144066928c190b83dd9ccf4c9f8f07f13eb402e5"
+      },
+      "final_validation.csv": {
+        "verified": true,
+        "bytes": 184238,
+        "hash_type": "git-blob-sha1",
+        "hash": "cd970021dac485f0201d9797dba119b1b662bb93"
+      },
+      "fox_links.csv": {
+        "verified": true,
+        "bytes": 8738967,
+        "hash_type": "git-blob-sha1",
+        "hash": "e2ebdaa6a582c640ecaa642d2384975cb14c79e6"
+      }
+    },
+    "viewer_splits": {
+      "splits": [
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "split": "train"
+        },
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "split": "validation"
+        },
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "split": "test"
+        }
+      ],
+      "pending": [
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "fox_sitemap"
+        }
+      ],
+      "failed": []
+    },
+    "viewer_size": {
+      "size": {
+        "dataset": {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "num_bytes_original_files": null,
+          "num_bytes_parquet_files": 1228225,
+          "num_bytes_memory": 2273446,
+          "num_rows": 8157,
+          "estimated_num_rows": null
+        },
+        "configs": [
+          {
+            "dataset": "Muwen54/news-source-classification-abc",
+            "config": "final_model",
+            "num_bytes_original_files": null,
+            "num_bytes_parquet_files": 1228225,
+            "num_bytes_memory": 2273446,
+            "num_rows": 8157,
+            "num_columns": 6,
+            "estimated_num_rows": null
+          }
+        ],
+        "splits": [
+          {
+            "dataset": "Muwen54/news-source-classification-abc",
+            "config": "final_model",
+            "split": "train",
+            "num_bytes_parquet_files": 1006262,
+            "num_bytes_memory": 1877673,
+            "num_rows": 6714,
+            "num_columns": 6,
+            "estimated_num_rows": null
+          },
+          {
+            "dataset": "Muwen54/news-source-classification-abc",
+            "config": "final_model",
+            "split": "validation",
+            "num_bytes_parquet_files": 110856,
+            "num_bytes_memory": 198503,
+            "num_rows": 716,
+            "num_columns": 6,
+            "estimated_num_rows": null
+          },
+          {
+            "dataset": "Muwen54/news-source-classification-abc",
+            "config": "final_model",
+            "split": "test",
+            "num_bytes_parquet_files": 111107,
+            "num_bytes_memory": 197270,
+            "num_rows": 727,
+            "num_columns": 6,
+            "estimated_num_rows": null
+          }
+        ]
+      },
+      "pending": [
+        {
+          "kind": "config-size",
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "fox_sitemap",
+          "split": null
+        }
+      ],
+      "failed": [],
+      "partial": false
+    }
+  },
+  "eda": {
+    "summary": "analysis/eda_20261204/summary.json",
+    "sha256": "4f1bd9b3cf8fe63287d7c8939bca6be382abca963c89469eb1ecff067857da2b",
+    "training_only_distributions": true
+  }
+}

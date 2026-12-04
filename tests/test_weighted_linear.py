@@ -40,6 +40,14 @@ class WeightedLinearTests(unittest.TestCase):
         np.testing.assert_allclose(self.scores(a),self.scores(b),rtol=1e-3,atol=1e-3)
         torch.testing.assert_close(a.idf,b.idf,rtol=0,atol=0)
 
+    def test_merged_sample_weight_api_matches_weighted_trainer(self):
+        """Chenran's diagnosis can weight extras without losing shape transforms."""
+        weights=np.array([1., .3, 1., 1., .3, .3])
+        a,b=self.make(),self.make()
+        fit_linear(a,self.texts,self.labels,C=3,sample_weight=weights)
+        fit_weighted(b,self.texts,self.labels,C=3,sample_weight=weights)
+        np.testing.assert_allclose(self.scores(a),self.scores(b),rtol=1e-6,atol=1e-6)
+
     def test_bad_weights_rejected(self):
         for weights in [[1],[-1]*6,[float('nan')]*6,[0]*6]:
             with self.subTest(weights=weights),self.assertRaises(ValueError):

@@ -1,8 +1,8 @@
 # News Source Classification — format-matched linear model
 
-**Current local model:** `C=100`, `shape_scale=0.25`, NB and exact-match memory disabled. Trained on the original 3,357 training links plus 3,357 unique extra links sampled to match the original training distribution, for **6,714 total**. Validation/test data are excluded from fitting. **Published on the separate `linear-format-matched-best-20261204` branch. Subsequently submitted to Hugging Face as ABC on December 4: 86.5625%, below the historical best 96.9875%. Existing versions are preserved.**
+**Final model on main:** `C=100`, `shape_scale=0.25`, NB and exact-match memory disabled. Trained on the original 3,357 training links plus 3,357 unique extra links sampled to match the original training distribution, for **6,714 total**. Validation/test data are excluded from fitting. **Merged into `main` together with the alternative classifier and collection code. The final lookup-free weights produced 86.5625% online as ABC on December 4; 96.9875% remains the historical best. Prior branches and checkpoints are preserved.**
 
-**Selected version remains the model with headline lookup disabled.** The [leaderboard-gap audit and follow-up experiments](EXPERIMENTS_LEADERBOARD_GAP.md) explain the removed lookup and absence bias. Refit on the fixed training split, the old classifier scores 83.22% on unseen test headlines, versus 87.21% for the current classifier; adding the old overlapping public-crawl lookup and bias reproduces 96.42%. The four-candidate character-feature experiment did not establish a stable accuracy gain and does not replace the root model. The [course-policy review](COURSE_LOOKUP_POLICY_REVIEW.md) found no explicit approval or prohibition of exact-headline lookup.
+**Selected version remains the model with headline lookup disabled.** The [leaderboard-gap audit and follow-up experiments](EXPERIMENTS_LEADERBOARD_GAP.md) explain the removed lookup and absence bias. Refit on the fixed training split, the old classifier scores 83.22% on the reused local test split, versus 87.21% for the current classifier; adding the old overlapping public-crawl lookup and bias reproduces 96.42%. The four-candidate character-feature experiment did not establish a stable accuracy gain and does not replace the root model. The [course-policy review](COURSE_LOOKUP_POLICY_REVIEW.md) found no explicit approval or prohibition of exact-headline lookup.
 
 These follow-up results, analysis, reproducible scripts, prediction records, and experimental candidate bundle are included on this branch. No new Hugging Face submission accompanies this update. See the [follow-up results index](runs/leaderboard_gap_20261204/README.md) and [publication verification](runs/followup_publication_20261204/verification.json). Reports and run JSON preserve their historical analysis-time status (including "not pushed" flags); this later synchronization is recorded separately in [publication.json](runs/followup_publication_20261204/publication.json).
 
@@ -12,6 +12,27 @@ These follow-up results, analysis, reproducible scripts, prediction records, and
 | **Selected: 1× extra data matching source/content/program proportions** | **6,714** | **86.45% (619/716)** | **87.21% (634/727)** |
 
 The selected model gains 7 validation and 15 test predictions. Validation log loss improves from 0.4807 to 0.3562; test log loss improves from 0.4859 to 0.3583. It was selected on validation accuracy before test scoring. The course evaluator reproduced both accuracy figures. These are the same reused holdouts from earlier experiments, not fresh independent tests.
+
+## Final report, demo and reproducible EDA
+
+- [Five-page final report](report/main.pdf), [Overleaf source](report/main.tex) and [Section 1.5 coverage](report/requirements_coverage.md).
+- [12-slide interactive demo](demo/video_demo/index.html), [three-person English script](demo/video_demo/speaker_notes.txt), and [15-slide broadsheet presentation](demo/fox-or-nbc-broadsheet.html). Open the HTML in a browser; arrow keys navigate, N shows notes in the interactive deck. The same final model is embedded in the live demo.
+- [EDA results and methods](analysis/README.md): source balance, normalized headline lengths, training format shift and cleaning exclusions. `python -m analysis.build_eda` regenerates PNG/PDF figures, CSV tables and a source-hash manifest. Descriptive distributions use training only; splits and model weights are unchanged.
+- [Alternative classifier](experiments/tfidf_ngram_lr/README.md) and [NBC scraping code](scraping/). Their historical evaluation settings differ from the final fixed splits; do not pool their metrics into the final table.
+- [Main integration record](MAIN_INTEGRATION.md) explains branch provenance and the two resolved conflicts.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-analysis.txt
+OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m analysis.build_eda
+.venv/bin/python eval_project_b.py --model model.py --preprocess preprocess.py --weights model.pt --csv data/splits/test.csv
+# Optional report regeneration with a TeX installation:
+cd report
+latexmk -pdf main.tex
+```
+
+The complete collected datasets are published at [Muwen54/news-source-classification-abc](https://huggingface.co/datasets/Muwen54/news-source-classification-abc). Use the root `model.py`, `preprocess.py`, and `model.pt` for the selected submission; other checkpoint directories are preserved experiments.
 
 ## Collection, sampling and experiments
 

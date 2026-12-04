@@ -1,0 +1,180 @@
+FOX OR NBC? — 最终 Demo 三人英文演讲稿
+对应：video_demo/index.html，12 页；根据含 EDA 的 2026-12-04 final report 更新。
+
+分工与建议时间
+项目贡献：三人均参与模型训练、调参、结果分析、报告撰写和演讲，整体工作量和责任各占三分之一。Muhan 侧重采集清洗、划分检查、EDA 和格式匹配训练实验；Chenran 侧重特征实现、正则调参及 NB/字符消融训练；Muwen 侧重评估、错误/查表消融、复现检查和 demo 整合。三人共同审阅代码并选择最终模型。下面的页数分配仅代表演讲顺序，不代表训练由一人独立完成。
+
+Muhan Ding：第 1–4 页，任务、采集、清洗、EDA 和数据划分；约 3 分钟。
+Chenran Xv：第 5–8 页，模型、实验、最终成绩和数据扩充分析；约 3 分钟 10 秒。
+Muwen Liu：第 9–12 页，历史成绩解释、案例、交互演示和总结；约 3 分钟 20 秒。
+目标总时长约 9 分 35 秒；时间是排练参考，不是实际计时结果。
+按正常语速朗读英文；中文操作提示和标题不朗读。数字不必逐行读。
+HTML 中：左右方向键翻页，N 显示/隐藏本页备注，F 全屏。
+录屏时隐藏 N 备注面板；演讲者可在另一窗口或另一设备查看本文件。
+交互演示点击示例按钮即可；输入框获得焦点时，先点击输入框外，再按翻页或 N 快捷键。
+三人均为项目贡献的三分之一；以下分工只用于演讲，不表示各项工作由某个人独立完成。
+
+关键成绩口径
+86.45%：716 条验证集；87.21%：727 条本地测试集；86.56%：最终模型的实际线上成绩。
+96.99%：历史线上最佳；96.56%：当前模型加查表与偏置的本地诊断，不是新的线上成绩。
+旧上传文件身份未完全证实；不要声称课程已明确禁止标题查表。
+验证/测试文件保持不变，但在开发过程中反复使用；不要称为从未查看的独立测试集。
+
+
+========================================================================
+Slide 1 | Muhan Ding | 0:00–0:35
+Fox or NBC?
+
+【操作，不朗读】封面停留；只朗读英文正文。
+
+Hi everyone. We are team ABC: Muhan Ding, Chenran Xv, and Muwen Liu. Our project asks a simple question: can we identify whether a headline comes from Fox News or NBC News using only the words in its URL?
+
+Our final model scores 86.56 percent on the official leaderboard. Today, we will explain our data, our model experiments, and why we chose a model with title lookup disabled. All three members contributed equally.
+
+========================================================================
+Slide 2 | Muhan Ding | 0:35–1:20
+Headline words in, source label out
+
+【操作，不朗读】指向 URL 中被去除的域名和保留下来的标题部分。
+
+The original dataset contains 4,800 labelled links. During data preparation, we can use the domain to determine the correct outlet. However, the model does not receive that domain at prediction time.
+
+The official reduction keeps the final headline segment and removes words containing digits. Our preprocessing then turns the remaining slug into text. This prevents the model from simply reading “foxnews” or “nbcnews” from the address.
+
+The task is binary classification, evaluated by accuracy. The submitted model must also run efficiently on a CPU.
+
+========================================================================
+Slide 3 | Muhan Ding | 1:20–2:10
+Both outlets. More than articles.
+
+【操作，不朗读】指向原始采集量和清洗后候选池；强调候选池不等于最终训练集。
+
+We expanded the data beyond ordinary articles. Our collection includes both outlets, NBC videos and slideshows, and Fox live coverage. We used public sitemaps and link discovery, including public archive metadata for some live links.
+
+Across all sources, we collected over 110,000 raw records and retained about 102,000 after cleaning. The exact counts are shown here.
+
+We removed duplicate inputs, conflicting labels, invalid records, and overlap with the supplied dataset. This is our candidate pool. The final model trains on a much smaller, carefully sampled subset.
+
+========================================================================
+Slide 4 | Muhan Ding | 2:10–3:05
+EDA: source length and fixed splits
+
+【操作，不朗读】指向左侧标题长度分布和右侧固定划分。说明图只使用原训练集；讲完后翻到第 5 页，交给 Chenran。
+
+This is our training-data EDA. Fox headlines have a median length of 75 characters, compared with 51 for NBC. The distributions overlap, so length is useful as one learned feature, not as a fixed rule.
+
+We keep 3,357 original training examples and add the same number of format-matched extras. Validation and test remain at 716 and 727 examples. The final training set has 6,714 rows, including repeated inputs inherited from the original data. The additions are unique and do not overlap either holdout.
+
+We inspected these holdouts repeatedly, so they are not fresh evaluation sets. Chenran will now explain the models and experiments.
+
+========================================================================
+Slide 5 | Chenran Xv | 3:05–3:45
+From baseline to the final model
+
+【操作，不朗读】沿表格从 baseline 讲到 final；无需逐行读出所有数字。
+
+Thanks, Muhan. This slide summarizes our main model iterations.
+
+Our hashed-word neural baseline reached about 73 percent test accuracy. Adding word n-grams improved the neural model to about 83 percent. A tuned linear classifier then reached 84.46 percent using the original training data.
+
+Simply adding a large pool of articles made performance worse. Sampling those articles helped, and collecting the missing formats led to our final result of 87.21 percent on the local test set.
+
+========================================================================
+Slide 6 | Chenran Xv | 3:45–4:40
+Word n-grams, shape and a linear decision
+
+【操作，不朗读】先解释左边特征，再指向右边最终参数。NB 的 OOF 结果属于较早的调参阶段。
+
+Our final model is logistic regression with two types of features.
+
+First, it uses TF-IDF representations of individual words and short phrases of up to three words. Second, it uses slug-shape features: word count, length, and whether the final word is known in the training vocabulary.
+
+The selected configuration uses C equal to 100 and a shape-feature scale of 0.25. It has no exact-title lookup, no lookup-miss bias, and no character block.
+
+We also tested Naive Bayes reweighting. Its best development-fold result was below the strongest no-NB candidate, so we did not retain it.
+
+========================================================================
+Slide 7 | Chenran Xv | 4:40–5:25
+86.56% online. 87.21% local test.
+
+【操作，不朗读】区分 validation、local test 和 official online；不要把三者混称为测试准确率。
+
+The final model gets 619 of 716 validation examples correct, or 86.45 percent. It gets 634 of 727 local test examples correct, or 87.21 percent. Its actual online score is 86.56 percent.
+
+The confusion matrix shows that Fox examples are harder for this model than NBC examples. Fox live coverage is one remaining weakness.
+
+We also tried adding character features. That candidate gained only one correct validation prediction but lost five correct test predictions. This did not justify replacing our selected submission. These small differences should not be overinterpreted.
+
+========================================================================
+Slide 8 | Chenran Xv | 5:25–6:15
+Match formats, not only class labels
+
+【操作，不朗读】指向灰色文章、蓝色视频和红色直播比例。强调每个条形在各自媒体内归一化；交给 Muwen 前翻到第 9 页。
+
+Our research question was why adding more data initially hurt. The bars compare formats within each outlet, not just Fox against NBC.
+
+The article-heavy training set is almost perfectly class-balanced. But its NBC video share falls from about 34 percent to just 1.3 percent. Fox live coverage also becomes rare.
+
+We collected the missing formats and matched ten quotas from the original training data. The final bars return to the original mix, and local test accuracy improves. Three times as many matched extras did not improve validation.
+
+This supports a distribution-shift explanation, but size and vocabulary also changed. Muwen will explain the leaderboard comparison and demonstrate the model.
+
+========================================================================
+Slide 9 | Muwen Liu | 6:15–7:20
+Two scores, different mechanisms
+
+【操作，不朗读】左表是两次实际线上记录，右表是本地机制对照；不要把 96.56% 说成线上成绩。
+
+Thanks, Chenran. Our team previously recorded 96.99 percent online, compared with 86.56 percent for the current submission.
+
+A saved backup from around the earlier upload contains an exact-title lookup table. A matching title can override the classifier, and a lookup miss adds a strong bias toward NBC.
+
+In a controlled local comparison, adding lookup and that bias raised the old classifier from 83.22 to 96.42 percent. This supports the mechanism-based explanation. However, we lack the earlier upload's file hashes, so we cannot prove its exact identity or explain every point of the online gap.
+
+Our public crawl also matches 331 local test titles. We therefore treat lookup-assisted scores as overlap diagnostics. We keep 96.99 percent as the historical best, but choose the no-lookup model for our final submission.
+
+========================================================================
+Slide 10 | Muwen Liu | 7:20–7:55
+Predictions from the final checkpoint
+
+【操作，不朗读】指出表中一个正确例子和 Highland Park 错误例子，不逐行朗读。
+
+These are actual predictions from the final checkpoint. The first seven rows are selected examples from the unchanged local test split. The last two are synthetic headlines, so they have no ground-truth outlet.
+
+The Highland Park headline comes from Fox, but the model predicts NBC with a high probability. This illustrates why a strong model probability is not a guarantee of correctness. These selected examples are not a separate evaluation set.
+
+========================================================================
+Slide 11 | Muwen Liu | 7:55–8:55
+Try a headline. See the prediction.
+
+【操作，不朗读】1. 点击 best headphones…；2. 读第一段；3. 点击 border crisis…，读第二段；4. 点击 highland park…，读第三段。最后读验证说明。每次切换停约 2 秒。
+
+This browser demo runs an export of the final classifier, with title lookup disabled. For the synthetic headphones headline, it predicts NBC.
+
+Now I will switch to the synthetic border-crisis headline. The prediction changes to Fox, based on the headline's learned word and shape features.
+
+Finally, this real Highland Park example is a mistake: the model predicts NBC even though the correct source is Fox. The probability displayed here is a model output, not a guarantee.
+
+We checked this JavaScript implementation against PyTorch on all 1,443 validation and test inputs. Every predicted label matched.
+
+========================================================================
+Slide 12 | Muwen Liu | 8:55–9:35
+What we keep. What comes next.
+
+【操作，不朗读】指向页面底部的代码、数据集和报告链接；结束后停留本页。
+
+Our main takeaway is that matching the training data to the relevant content formats helped more than simply adding a large number of articles.
+
+We selected the feature-based model with title lookup disabled and report its actual online accuracy of 86.56 percent, while preserving 96.99 percent as the historical team best.
+
+Next, we would evaluate newly collected data from a different time period, especially difficult formats such as Fox live coverage. Our code, dataset, report, and leaderboard are linked here.
+
+All three of us trained and tuned the models, with equal overall contributions. Thank you. We are happy to take questions.
+
+========================================================================
+
+英文正文词数（近似）
+Muhan Ding: 351 words
+Chenran Xv: 366 words
+Muwen Liu: 395 words
+Total: 1112 words
