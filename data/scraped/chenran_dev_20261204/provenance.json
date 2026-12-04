@@ -1,0 +1,6 @@
+{
+  "source_branch": "chenran-dev",
+  "source_commit": "7bdc0425010712a9ea426d022439d862ea2f6a61",
+  "sha256": "a0ade012a43921863310ebf489a3ed442de623d4fe50415e1be0a9b1cb8ad4bb",
+  "reason": "Preserve the independently collected NBC file while retaining the exact 46,287-row collection used by the final trained model at data/scraped/nbc_links.csv."
+}

@@ -35,10 +35,12 @@ def design_matrix(model: torch.nn.Module, encoded: Sequence,
 
 def fit_linear(model: torch.nn.Module, texts: Sequence[str], labels: Sequence[int],
                C: float = 30.0, vocab_texts: Iterable[str] = (),
-               class_weight: Optional[Sequence[float]] = None) -> List:
+               class_weight: Optional[Sequence[float]] = None,
+               sample_weight: Optional[Sequence[float]] = None) -> List:
     """Fit known-word vocabulary, idf and logistic-regression weights; returns the encodings.
 
     class_weight: optional per-class loss weights (index = class id).
+    sample_weight: optional per-example loss weights; None preserves the final-model training path.
     """
     texts = [str(t) for t in texts]
     # Known complete words: anything seen before the last position of a slug.
@@ -78,7 +80,9 @@ def fit_linear(model: torch.nn.Module, texts: Sequence[str], labels: Sequence[in
     # which is ~10x faster than handing lbfgs two million empty columns.
     used = np.unique(X.indices)
     weights = dict(enumerate(class_weight)) if class_weight is not None else None
-    clf = LogisticRegression(C=C, max_iter=10000, class_weight=weights).fit(X[:, used], np.asarray(labels))
+    clf = LogisticRegression(C=C, max_iter=10000, class_weight=weights).fit(
+        X[:, used], np.asarray(labels),
+        sample_weight=None if sample_weight is None else np.asarray(sample_weight, dtype=float))
     full = np.zeros(X.shape[1])
     full[used] = clf.coef_[0]
     # Fold both diagonal feature transforms into the exported coefficients.
