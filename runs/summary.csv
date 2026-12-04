@@ -13,3 +13,4 @@ linear_mem_final,linear,True,1,1,,,4800,,data/scraped/fox_links.csv [bias 2.4287
 linear_extra,linear,False,1,1,0.85615,0.88308,87865,data/scraped/fox_links.csv data/scraped/nbc_links.csv,,0.001,64,0.0,30.0,42,{},2097347,17.0,0.038,43.2,2026-12-04T15:51:48
 linear_extra_mem,linear,False,1,1,0.9581,0.96424,87865,data/scraped/fox_links.csv data/scraped/nbc_links.csv,data/scraped/fox_links.csv data/scraped/nbc_links.csv [bias 1.0029],0.001,64,0.0,30.0,42,"{""memory_size"": 262144}",2097347,21.0,0.034,44.6,2026-12-04T15:52:59
 linear_extra_mem_final,linear,True,1,1,,,89308,data/scraped/fox_links.csv data/scraped/nbc_links.csv,data/scraped/fox_links.csv data/scraped/nbc_links.csv [bias 0.9987],0.001,64,0.0,30.0,42,"{""memory_size"": 262144}",2097347,21.0,0.034,39.8,2026-12-04T15:54:50
+linear_extra_final,linear,True,1,1,,,89308,data/scraped/fox_links.csv data/scraped/nbc_links.csv,,0.001,64,0.0,30.0,42,{},2097347,17.0,0.035,41.9,2026-12-04T16:18:16
