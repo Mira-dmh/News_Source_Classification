@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Mira-dmh/News_Source_Classification",
+  "source_branch": "chenran-dev",
+  "source_commit": "e9f0bf02e6b9e21dcc395ffbc39036b4f669d71e",
+  "scope": "Tune the root linear classifier; preserve original memory-enabled submission.",
+  "original_files": {
+    "model.py": "a1827343bc08ecb5ee4eebc25f3b2a23a8643bceb47367eabdb81188a3f258bb",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "88e1e2f03ebed7469a265c136686373f6121521a25d83acf5e21dfc62607c20c"
+  }
+}

@@ -182,10 +182,19 @@ class HashedLinearClassifier(HashedTextClassifier):
 
     def __init__(self, num_buckets: int = 1 << 21, max_ngram: int = 3,
                  vocab_buckets: int = 1 << 20, max_words: int = 25, max_chars: int = 130,
-                 num_classes: int = 2, memory_size: int = 0) -> None:
+                 num_classes: int = 2, memory_size: int = 0,
+                 shape_scale: float = 1.0, nb_alpha: float = 0.0) -> None:
         super().__init__()
         if num_classes != 2:
             raise ValueError("HashedLinearClassifier is binary")
+        if not math.isfinite(shape_scale) or shape_scale <= 0:
+            raise ValueError("shape_scale must be finite and positive")
+        if not math.isfinite(nb_alpha) or nb_alpha < 0:
+            raise ValueError("nb_alpha must be finite and nonnegative")
+        # Training feature transforms are folded into the fitted coefficients.
+        # Inference and the state_dict schema remain compatible with old weights.
+        self.shape_scale = float(shape_scale)
+        self.nb_alpha = float(nb_alpha)
         self.num_buckets = num_buckets
         self.max_ngram = max_ngram
         self.vocab_buckets = vocab_buckets
@@ -298,7 +307,7 @@ ARCHITECTURES = {"baseline": HashedBagClassifier, "ngram": NgramClassifier,
 # model.pt. `python -m pipeline.train --export model.pt` checks that and prints
 # the values to paste here if they differ.
 SUBMISSION_ARCH = "linear"
-SUBMISSION_CONFIG: Dict[str, Any] = {"memory_size": 262144}
+SUBMISSION_CONFIG: Dict[str, Any] = {'shape_scale': 0.25, 'nb_alpha': 0.0}
 
 
 class Model(ARCHITECTURES[SUBMISSION_ARCH]):
