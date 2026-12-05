@@ -333,7 +333,7 @@ ARCHITECTURES = {"baseline": HashedBagClassifier, "ngram": NgramClassifier,
 # model.pt. `python -m pipeline.train --export model.pt` checks that and prints
 # the values to paste here if they differ.
 SUBMISSION_ARCH = "linear"
-SUBMISSION_CONFIG: Dict[str, Any] = {"memory_size": 262144}
+SUBMISSION_CONFIG: Dict[str, Any] = {}
 
 
 class Model(ARCHITECTURES[SUBMISSION_ARCH]):

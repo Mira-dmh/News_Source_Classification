@@ -1,0 +1,40 @@
+{
+  "name": "clean_C30",
+  "arch": "linear",
+  "arch_config": {},
+  "epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "C": 30.0,
+  "patience": 0,
+  "seed": 42,
+  "device": "cpu",
+  "splits_dir": "data/splits",
+  "extra": [
+    "data/scraped/fox_links.csv",
+    "data/scraped/nbc_links.csv"
+  ],
+  "extra_balance": "sample",
+  "memory": [],
+  "absent_bias": "auto",
+  "final": false,
+  "export": null,
+  "runs_dir": "runs",
+  "overwrite": false,
+  "params": 2097347,
+  "n_train": 87865,
+  "extra_info": {
+    "added": {
+      "FoxNews": 42254,
+      "NBC": 42254
+    },
+    "available": {
+      "FoxNews": 42254,
+      "NBC": 97323
+    },
+    "skipped_overlap": 7754,
+    "balance": "sample"
+  },
+  "memory_info": null
+}

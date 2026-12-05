@@ -1,0 +1,23 @@
+{
+  "run": "clean_C10",
+  "arch": "linear",
+  "final": false,
+  "epochs": 1,
+  "best_epoch": 1,
+  "val_acc": 0.85754,
+  "test_acc": 0.88858,
+  "n_train": 87865,
+  "extra": "data/scraped/fox_links.csv data/scraped/nbc_links.csv",
+  "memory": "",
+  "lr": 0.001,
+  "batch_size": 64,
+  "weight_decay": 0.0,
+  "C": 10.0,
+  "seed": 42,
+  "arch_config": "{}",
+  "params": 2097347,
+  "ckpt_mb": 17.0,
+  "ms_per_example": 0.038,
+  "train_s": 37.2,
+  "timestamp": "2026-12-05T00:35:49"
+}
