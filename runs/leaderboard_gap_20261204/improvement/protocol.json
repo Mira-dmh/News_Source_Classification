@@ -1,0 +1,55 @@
+{
+  "grid": [
+    {
+      "name": "char_c30_scale0p25",
+      "C": 30.0,
+      "shape_scale": 0.25,
+      "nb_alpha": 0.0,
+      "char_scale": 0.25
+    },
+    {
+      "name": "char_c30_scale0p5",
+      "C": 30.0,
+      "shape_scale": 0.25,
+      "nb_alpha": 0.0,
+      "char_scale": 0.5
+    },
+    {
+      "name": "char_c100_scale0p25",
+      "C": 100.0,
+      "shape_scale": 0.25,
+      "nb_alpha": 0.0,
+      "char_scale": 0.25
+    },
+    {
+      "name": "char_c100_scale0p5",
+      "C": 100.0,
+      "shape_scale": 0.25,
+      "nb_alpha": 0.0,
+      "char_scale": 0.5
+    }
+  ],
+  "selection": "Validation accuracy, then log loss; prefer incumbent on exact ties",
+  "test_used_for_selection": false,
+  "training_rows": 6714,
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "extra_sha256": "048e29bd2cc37cdad6b6c50de33f7370d7c44f474251c24105bbfc1f85c67583",
+  "incumbent_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "source_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "pipeline/char_linear.py": "648310510b128c2728a21e20bb2227eaedf0f85600eab5d5e00a8eac9678da02",
+    "pipeline/improve_after_leaderboard.py": "cee9ea263241d53c1a27a94e131a62ade7f70c74841d970facbc73f97660a3a6",
+    "pipeline/linear.py": "33e8749f5163abc8b255f880e097d9593b60cb07c6883995dea1bf7ca91e2e5e"
+  },
+  "note": "All candidates are memory-free. Test is only evaluated after writing selection.json."
+}

@@ -1,0 +1,179 @@
+{
+  "raw_rows": 110197,
+  "retained": 102049,
+  "excluded": 8148,
+  "retained_by_source": {
+    "fox": 42778,
+    "nbc": 59271
+  },
+  "decisions": {
+    "retained": 102049,
+    "duplicate_model_input": 1241,
+    "insufficient_headline_tokens": 219,
+    "conflicting_labels_same_input": 27,
+    "provided_data_overlap_component": 4912,
+    "nbc_article_id_missing": 8,
+    "reviewed_page_exclusion": 3,
+    "non_content_live_path": 1223,
+    "duplicate_canonical_url": 515
+  },
+  "decisions_by_source": {
+    "fox": {
+      "retained": 42778,
+      "duplicate_model_input": 195,
+      "insufficient_headline_tokens": 86,
+      "conflicting_labels_same_input": 13,
+      "provided_data_overlap_component": 2785,
+      "non_content_live_path": 1223,
+      "duplicate_canonical_url": 515
+    },
+    "nbc": {
+      "retained": 59271,
+      "provided_data_overlap_component": 2127,
+      "insufficient_headline_tokens": 133,
+      "duplicate_model_input": 1046,
+      "conflicting_labels_same_input": 14,
+      "nbc_article_id_missing": 8,
+      "reviewed_page_exclusion": 3
+    }
+  },
+  "conflicting_label_components": 11,
+  "final_duplicate_urls": 0,
+  "final_duplicate_article_ids": 0,
+  "final_duplicate_model_inputs": 0,
+  "final_provided_data_overlap": 0,
+  "sections": {
+    "fox": {
+      "deals": 266,
+      "entertainment": 3392,
+      "faith-values": 18,
+      "food-drink": 377,
+      "forum": 2,
+      "health": 836,
+      "lifestyle": 1094,
+      "live-news": 577,
+      "media": 5774,
+      "official-polls": 18,
+      "opinion": 1592,
+      "politics": 10088,
+      "science": 47,
+      "shows": 14,
+      "sports": 6579,
+      "tech": 755,
+      "transcript": 5,
+      "travel": 466,
+      "true-crime": 1,
+      "us": 7333,
+      "weather": 5,
+      "world": 3539
+    },
+    "nbc": {
+      "better": 1,
+      "business": 3057,
+      "data-graphics": 81,
+      "dateline-true-crime-weekly": 20,
+      "dateline": 574,
+      "health": 1457,
+      "investigations": 126,
+      "mach": 31,
+      "media": 27,
+      "meet-the-press": 1149,
+      "msnbc": 7,
+      "nbc-out": 1034,
+      "nbcblk3": 1,
+      "news": 18132,
+      "nightly-news-netcast": 9,
+      "nightly-news": 2052,
+      "now": 2674,
+      "politics": 9643,
+      "pop-culture": 1749,
+      "science": 711,
+      "select": 1522,
+      "slideshow": 572,
+      "sports": 2238,
+      "tech": 1273,
+      "video": 8326,
+      "weather": 308,
+      "world": 2497
+    }
+  },
+  "sampling": "Exact source/content-type/major-program/Select quotas from ORIGINAL TRAIN ONLY",
+  "stratum_definition": "URL paths for sampling only; model receives reduced slug only. Nightly News includes netcast/full episodes (only 9 unique non-overlapping extra inputs available); galleries outside /slideshow/ remain article:other consistently with original train.",
+  "seed": 42,
+  "ratios": [
+    1,
+    3
+  ],
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "input_sha256": {
+    "data/scraped/fox_links.csv": "8d5f7aaabbb5562ec24d841f23a505b899c5c3b4e672ee4dc1b695b3ef25e393",
+    "data/scraped/nbc_links.csv": "7e48cc18c1ed2e5777a4549f515855f1b3a91eddd7aa5c024091cd8b8fb3f827",
+    "data/scraped/fox_live_20261204.csv": "102c088302875dca2fe149834d50656d9c975b84643d6a490a79bac0984b7630",
+    "data/scraped/fox_live_archive_20261204.csv": "8a6bbf9d846ebc4144733757cf36bcf0064cae9b1668ebd31af6a754b468e32b",
+    "data/scraped/nbc_video_20261204.csv": "43edf07198b51e42fd8479997f8e6a5d9456993232935b36dbfafba8f0fbf8d9",
+    "data/scraped/nbc_slideshow_20261204.csv": "5f738d6d8cf11af6992231a4304178e2883e191f9346da64f0d93ffdf2e7efd2"
+  },
+  "original_train_strata": {
+    "nbc:video:now": 245,
+    "fox:article": 1573,
+    "nbc:article:other": 663,
+    "nbc:video:meet-the-press": 114,
+    "nbc:video:nightly-news": 207,
+    "nbc:article:select": 297,
+    "fox:live": 81,
+    "nbc:slideshow": 149,
+    "nbc:live": 13,
+    "nbc:video:dateline": 15
+  },
+  "pool_strata": {
+    "fox:article": 42201,
+    "fox:live": 577,
+    "nbc:article:other": 42040,
+    "nbc:live": 889,
+    "nbc:video:dateline": 231,
+    "nbc:video:meet-the-press": 960,
+    "nbc:video:news": 1,
+    "nbc:video:nightly-news": 2056,
+    "nbc:video:now": 2674,
+    "nbc:article:select": 1522,
+    "nbc:slideshow": 572,
+    "nbc:video:other": 8326
+  },
+  "raw_rows_by_file": {
+    "data/scraped/fox_links.csv": 44459,
+    "data/scraped/nbc_links.csv": 46287,
+    "data/scraped/fox_live_20261204.csv": 110,
+    "data/scraped/fox_live_archive_20261204.csv": 3026,
+    "data/scraped/nbc_video_20261204.csv": 15471,
+    "data/scraped/nbc_slideshow_20261204.csv": 844
+  },
+  "retained_by_file": {
+    "data/scraped/fox_links.csv": 42201,
+    "data/scraped/fox_live_archive_20261204.csv": 565,
+    "data/scraped/fox_live_20261204.csv": 12,
+    "data/scraped/nbc_slideshow_20261204.csv": 611,
+    "data/scraped/nbc_links.csv": 44413,
+    "data/scraped/nbc_video_20261204.csv": 14247
+  },
+  "sample_sizes": {
+    "1": 3357,
+    "3": 10071
+  },
+  "outputs_sha256": {
+    "extra_matched_1x.csv": "048e29bd2cc37cdad6b6c50de33f7370d7c44f474251c24105bbfc1f85c67583",
+    "extra_all.csv": "0e42423b8471269686c95ad7240eafbf21b8155169a78ede4f29cf4aba7609f0",
+    "audit.csv": "7b3c8739b9e1decf7819b340ce4793a76a6c5b48d2b600fbcf8b4256544c7be8",
+    "extra_matched_3x.csv": "05b6ff032f96a4ee4c58db5b5f065e894eea47ef54257a96a10f2dd0461851a1",
+    "sampling_quotas.csv": "4751d1c8cb0139bc70d6bad38ee4afec2b2a0202faedeaa5795dcd5414154136",
+    "reviewed_exclusions.csv": "abb30f693f45f48266a625037bbee297b539be8a54301309b5f07c8b44238a63"
+  },
+  "code_sha256": {
+    "pipeline/curate_extra.py": "319ee00edec14733e72200f5f419a2c9132d9ccfee1dec7ec2eabba00b40fc34",
+    "pipeline/curate_formats.py": "e5559b1f0a197fadffd27e0f9a1430fb9d8516f50d5cc76c4bb9040fe2716aac"
+  }
+}

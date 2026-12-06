@@ -1,0 +1,172 @@
+{
+  "repo": "Muwen54/news-source-classification-abc",
+  "url": "https://huggingface.co/datasets/Muwen54/news-source-classification-abc",
+  "commit": "4e8df5a6d4466b61abbf4586d2c11c2181da764d",
+  "private": false,
+  "gated": false,
+  "configs": [
+    {
+      "config_name": "final_model",
+      "default": true,
+      "data_files": [
+        {
+          "split": "train",
+          "path": "final_train.csv"
+        },
+        {
+          "split": "validation",
+          "path": "final_validation.csv"
+        },
+        {
+          "split": "test",
+          "path": "final_test.csv"
+        }
+      ]
+    },
+    {
+      "config_name": "fox_sitemap",
+      "data_files": [
+        {
+          "split": "train",
+          "path": "fox_links.csv"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "DATA_MANIFEST.json": {
+      "verified": true,
+      "bytes": 14657,
+      "hash_type": "git-blob-sha1",
+      "hash": "5ece5bf5c6ecbc569011359ec8253ba6d72104ba"
+    },
+    "README.md": {
+      "verified": true,
+      "bytes": 5910,
+      "hash_type": "git-blob-sha1",
+      "hash": "7c977525f22d9d5b77e81900644c0e666dc8c69f"
+    },
+    "experiment_data_20261204.zip": {
+      "verified": true,
+      "bytes": 69164332,
+      "hash_type": "sha256-lfs",
+      "hash": "2568888931cd0e188f6f1321abf934b8d9bc7eb4b019b9f413cf12efaaf45585"
+    },
+    "final_test.csv": {
+      "verified": true,
+      "bytes": 182785,
+      "hash_type": "git-blob-sha1",
+      "hash": "88d3961f119e3829ea38f1d6e35edb6f9ca04320"
+    },
+    "final_train.csv": {
+      "verified": true,
+      "bytes": 1743448,
+      "hash_type": "git-blob-sha1",
+      "hash": "144066928c190b83dd9ccf4c9f8f07f13eb402e5"
+    },
+    "final_validation.csv": {
+      "verified": true,
+      "bytes": 184238,
+      "hash_type": "git-blob-sha1",
+      "hash": "cd970021dac485f0201d9797dba119b1b662bb93"
+    },
+    "fox_links.csv": {
+      "verified": true,
+      "bytes": 8738967,
+      "hash_type": "git-blob-sha1",
+      "hash": "e2ebdaa6a582c640ecaa642d2384975cb14c79e6"
+    }
+  },
+  "viewer_splits": {
+    "splits": [
+      {
+        "dataset": "Muwen54/news-source-classification-abc",
+        "config": "final_model",
+        "split": "train"
+      },
+      {
+        "dataset": "Muwen54/news-source-classification-abc",
+        "config": "final_model",
+        "split": "validation"
+      },
+      {
+        "dataset": "Muwen54/news-source-classification-abc",
+        "config": "final_model",
+        "split": "test"
+      }
+    ],
+    "pending": [
+      {
+        "dataset": "Muwen54/news-source-classification-abc",
+        "config": "fox_sitemap"
+      }
+    ],
+    "failed": []
+  },
+  "viewer_size": {
+    "size": {
+      "dataset": {
+        "dataset": "Muwen54/news-source-classification-abc",
+        "num_bytes_original_files": null,
+        "num_bytes_parquet_files": 1228225,
+        "num_bytes_memory": 2273446,
+        "num_rows": 8157,
+        "estimated_num_rows": null
+      },
+      "configs": [
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "num_bytes_original_files": null,
+          "num_bytes_parquet_files": 1228225,
+          "num_bytes_memory": 2273446,
+          "num_rows": 8157,
+          "num_columns": 6,
+          "estimated_num_rows": null
+        }
+      ],
+      "splits": [
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "split": "train",
+          "num_bytes_parquet_files": 1006262,
+          "num_bytes_memory": 1877673,
+          "num_rows": 6714,
+          "num_columns": 6,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "split": "validation",
+          "num_bytes_parquet_files": 110856,
+          "num_bytes_memory": 198503,
+          "num_rows": 716,
+          "num_columns": 6,
+          "estimated_num_rows": null
+        },
+        {
+          "dataset": "Muwen54/news-source-classification-abc",
+          "config": "final_model",
+          "split": "test",
+          "num_bytes_parquet_files": 111107,
+          "num_bytes_memory": 197270,
+          "num_rows": 727,
+          "num_columns": 6,
+          "estimated_num_rows": null
+        }
+      ]
+    },
+    "pending": [
+      {
+        "kind": "config-size",
+        "dataset": "Muwen54/news-source-classification-abc",
+        "config": "fox_sitemap",
+        "split": null
+      }
+    ],
+    "failed": [],
+    "partial": false
+  }
+}

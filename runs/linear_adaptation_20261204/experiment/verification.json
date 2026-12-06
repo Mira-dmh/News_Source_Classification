@@ -1,0 +1,41 @@
+{
+  "weighted_training_tests": "3 passed, including exact legacy parity and integer-weight replication",
+  "real_baseline_reproduction": "All 716 validation scores identical to previous baseline",
+  "validation_predictions": "All 16 candidate metrics, labels and row order recomputed",
+  "test_predictions": "All 6 preselected finalists verified; other candidates not scored on test",
+  "training_data": {
+    "original": 3357,
+    "extra": 10070,
+    "extra_FoxNews": 5035,
+    "extra_NBC": 5035,
+    "total": 13427
+  },
+  "selected_train_overlap_with_val_or_test": "0 by canonical URL, NBC article ID and model token sequence",
+  "data_file_hashes": "Unchanged",
+  "source_snapshot_hashes": "Passed",
+  "checkpoint_export_and_strict_load": "Passed for every candidate",
+  "official_evaluator": {
+    "val": {
+      "num_examples": "716",
+      "avg_infer_ms": "0.030",
+      "total_infer_s": "0.021",
+      "accuracy": "0.854749"
+    },
+    "test": {
+      "num_examples": "727",
+      "avg_infer_ms": "0.031",
+      "total_infer_s": "0.022",
+      "accuracy": "0.851444"
+    }
+  },
+  "previous_submission_backup": "Hashes verified before local replacement",
+  "selected_training_manifest_sha256": "aee2eeca6a0764b68770859b0837178b6441f58505540a0ed365767b5ab7f971",
+  "selected_extra_sha256": "e8c45e8bd70b59fdc42099c7a5b16c4ae92ad348c2322ea86ebc2faf010c4d42",
+  "selected_submission_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "52aea535ea21e1f347d82f19d11b1b7ace334f7e4282146128c93eb90637fb7a"
+  },
+  "test_used_for_selection": false,
+  "git_or_huggingface_sync": false
+}

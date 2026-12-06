@@ -1,0 +1,22 @@
+{
+  "selected": "matched_1x_c100",
+  "reason": "Highest validation accuracy, frozen before test scoring; official evaluator verified",
+  "n_train": 6714,
+  "includes_original_val_or_test": false,
+  "local_root_updated": true,
+  "previous_files": "runs/linear_formats_20261204/previous_submission",
+  "previous_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "52aea535ea21e1f347d82f19d11b1b7ace334f7e4282146128c93eb90637fb7a"
+  },
+  "current_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "archive": "/Users/liumuwen/Documents/CIS5190/output/news_source_classification/linear_format_matched_best_20261204.zip",
+  "archive_sha256": "6942f80e134eb8138c83f1c9870f2ba35dc8061ee06ea4e12ec7b6d5b7b2b9ba",
+  "github_synced": false,
+  "huggingface_synced": false
+}

@@ -1,0 +1,50 @@
+{
+  "provided_files_unchanged": true,
+  "all_source_snapshots_verified": true,
+  "previous_submission_backup_verified": true,
+  "selected_checkpoint_verified": true,
+  "all_saved_prediction_labels_rows_and_metrics_verified": true,
+  "selected_train_rows": 6714,
+  "selected_extra_rows": 3357,
+  "extra_source_counts": {
+    "fox": 1654,
+    "nbc": 1703
+  },
+  "extra_strata_match_original_train_exactly": true,
+  "selected_train_overlap_with_val_test": 0,
+  "extra_duplicate_model_inputs": 0,
+  "paired_changes": {
+    "val": {
+      "fixed": 38,
+      "regressed": 31,
+      "net": 7
+    },
+    "test": {
+      "fixed": 43,
+      "regressed": 28,
+      "net": 15
+    }
+  },
+  "official_evaluator": {
+    "val": {
+      "num_examples": "716",
+      "avg_infer_ms": "0.058",
+      "total_infer_s": "0.042",
+      "accuracy": "0.864525"
+    },
+    "test": {
+      "num_examples": "727",
+      "avg_infer_ms": "0.030",
+      "total_infer_s": "0.022",
+      "accuracy": "0.872077"
+    }
+  },
+  "test_used_for_selection": false,
+  "selected_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "github_synced": false,
+  "huggingface_synced": false
+}

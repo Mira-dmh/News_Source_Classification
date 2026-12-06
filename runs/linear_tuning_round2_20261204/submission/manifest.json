@@ -1,0 +1,28 @@
+{
+  "selected_by": "development OOF accuracy, before test evaluation",
+  "config": {
+    "name": "c300_shape0p125_nb0",
+    "stage": "C_shape",
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "cv_accuracy": 0.844095261478026,
+    "cv_log_loss": 0.4226153831680731,
+    "fold_mean_accuracy": 0.8441217538965333,
+    "fold_std_accuracy": 0.013044392159987076,
+    "fox_recall": 0.8068520357497517,
+    "nbc_recall": 0.8805245264691598,
+    "seconds": 1.302
+  },
+  "n_training_examples": 4800,
+  "warning": "Full-data weights include original test links; use evaluation_models for held-out metrics.",
+  "memory_enabled": false,
+  "checkpoint_mib": 17.00317668914795,
+  "timing_examples": 256,
+  "cpu_ms_per_example": 0.030244304689119872,
+  "sha256": {
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "6113798a20a768436aa92c5876d8e2022b11983c7c044d8a8da2dc461c920421"
+  }
+}

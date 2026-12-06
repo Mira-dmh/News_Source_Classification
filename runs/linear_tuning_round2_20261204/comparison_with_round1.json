@@ -1,0 +1,62 @@
+{
+  "previous": "c100_shape0p25_nb0",
+  "selected": "c300_shape0p125_nb0",
+  "development_oof": {
+    "n": 4073,
+    "previous_correct": 3436,
+    "new_correct": 3438,
+    "fixed_errors": 51,
+    "introduced_errors": 49,
+    "net_correct_change": 2
+  },
+  "by_fold": {
+    "0": {
+      "n": 810,
+      "previous_correct": 682,
+      "new_correct": 688,
+      "fixed_errors": 15,
+      "introduced_errors": 9,
+      "net_correct_change": 6
+    },
+    "1": {
+      "n": 822,
+      "previous_correct": 687,
+      "new_correct": 683,
+      "fixed_errors": 6,
+      "introduced_errors": 10,
+      "net_correct_change": -4
+    },
+    "2": {
+      "n": 808,
+      "previous_correct": 673,
+      "new_correct": 671,
+      "fixed_errors": 6,
+      "introduced_errors": 8,
+      "net_correct_change": -2
+    },
+    "3": {
+      "n": 811,
+      "previous_correct": 698,
+      "new_correct": 702,
+      "fixed_errors": 15,
+      "introduced_errors": 11,
+      "net_correct_change": 4
+    },
+    "4": {
+      "n": 822,
+      "previous_correct": 696,
+      "new_correct": 694,
+      "fixed_errors": 9,
+      "introduced_errors": 11,
+      "net_correct_change": -2
+    }
+  },
+  "test": {
+    "n": 727,
+    "previous_correct": 612,
+    "new_correct": 612,
+    "fixed_errors": 7,
+    "introduced_errors": 7,
+    "net_correct_change": 0
+  }
+}

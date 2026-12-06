@@ -1,0 +1,34 @@
+{
+  "root_model_unchanged": true,
+  "root_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "original_submission_unchanged": true,
+  "provided_data_and_splits_unchanged": true,
+  "provided_hashes": {
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "old_saved_files_match_commit_c56e1f6": true,
+  "historical_hf_upload_identity_independently_verified": false,
+  "existing_tests_passed": 17,
+  "character_training_serving_score_parity": "All 6714 training scores for all four candidates, rtol=3e-5, atol=3e-5",
+  "character_strict_restore_and_validation_score_parity": "All 716 scores for all four candidates exactly equal",
+  "character_empty_oov_repeated_tokens_and_batching_checks": true,
+  "official_evaluator_character_val_accuracy": 0.8659217877094972,
+  "official_evaluator_character_test_accuracy": 0.8651994497936726,
+  "character_candidate_selected_by_validation_before_test": true,
+  "character_candidate_promoted_to_root": false,
+  "lookup_variants_are_overlap_diagnostics_not_generalization_or_selection": true,
+  "lookup_variants_exported_as_submission": false,
+  "hidden_leaderboard_rows_or_labels_accessed": false,
+  "historical_report_source": "/Users/liumuwen/Documents/CIS5190/tmp/news-project-review/News_Source_Classification-linear-model/report/main.tex",
+  "historical_report_sha256": "321a24e1d4b1321c37243095ccd36fd3d99ba71468219bd5f0cf03bd9f2fd093",
+  "github_pushed": false,
+  "new_huggingface_submission": false,
+  "report_sha256": "d02cd55a49a9efbddb3d2620118f368129353a6934a3a87c66a1a7cbdaa0f6a5"
+}

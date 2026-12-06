@@ -178,26 +178,25 @@ class HashedLinearClassifier(HashedTextClassifier):
     found there gets the stored label outright; a slug not found gets
     `absent_bias` added to its score, because the memory covers one outlet's
     links better than the other's (pipeline/memory.py sets it with Bayes' rule).
-
-    With max_char_n >= min_char_n > 0 it also adds TF-IDF character n-grams of
-    each word padded as " word " (like scikit-learn's char_wb). They share the
-    hashed weight table with the word n-grams but are L2-normalised as their own
-    block (then scaled by char_scale), like a FeatureUnion of two TF-IDF vectorisers. They help on rare and
-    truncated words. Off by default (max_char_n=0), so older checkpoints load.
     """
 
     def __init__(self, num_buckets: int = 1 << 21, max_ngram: int = 3,
                  vocab_buckets: int = 1 << 20, max_words: int = 25, max_chars: int = 130,
                  num_classes: int = 2, memory_size: int = 0,
-                 min_char_n: int = 1, max_char_n: int = 0, char_scale: float = 1.0) -> None:
+                 shape_scale: float = 1.0, nb_alpha: float = 0.0) -> None:
         super().__init__()
         if num_classes != 2:
             raise ValueError("HashedLinearClassifier is binary")
+        if not math.isfinite(shape_scale) or shape_scale <= 0:
+            raise ValueError("shape_scale must be finite and positive")
+        if not math.isfinite(nb_alpha) or nb_alpha < 0:
+            raise ValueError("nb_alpha must be finite and nonnegative")
+        # Training feature transforms are folded into the fitted coefficients.
+        # Inference and the state_dict schema remain compatible with old weights.
+        self.shape_scale = float(shape_scale)
+        self.nb_alpha = float(nb_alpha)
         self.num_buckets = num_buckets
         self.max_ngram = max_ngram
-        self.min_char_n = min_char_n
-        self.max_char_n = max_char_n
-        self.char_scale = char_scale  # weight of the char block relative to the word block
         self.vocab_buckets = vocab_buckets
         self.max_words = max_words
         self.max_chars = max_chars
@@ -257,40 +256,22 @@ class HashedLinearClassifier(HashedTextClassifier):
             idx.append(o[4] + n_chars // 3)
         return idx
 
-    def _sublinear_tf(self, grams: Iterable[str]) -> Tuple[List[int], List[float]]:
-        counts = Counter(_bucket(g, self.num_buckets) for g in grams)
-        ids = sorted(counts)
-        return ids, [1.0 + math.log(counts[i]) for i in ids]  # sublinear tf, as in the sklearn fit
-
-    def char_grams(self, words: List[str]) -> List[str]:
-        grams: List[str] = []
-        if self.max_char_n >= self.min_char_n > 0:
-            for w in words:
-                padded = f" {w} "
-                for n in range(self.min_char_n, self.max_char_n + 1):
-                    grams += ["c:" + padded[i:i + n] for i in range(len(padded) - n + 1)]
-        return grams
-
-    def encode(self, text: str) -> Tuple[List[int], List[float], List[int], int, List[int], List[float]]:
-        """(word ids, word tf, shape ids, memory key, char ids, char tf); char lists are empty when off."""
+    def encode(self, text: str) -> Tuple[List[int], List[float], List[int], int]:
         words = _tokenize(text)
         grams = [f"{n}:" + " ".join(words[i:i + n])
                  for n in range(1, self.max_ngram + 1) for i in range(len(words) - n + 1)]
-        ids, tf = self._sublinear_tf(grams)
-        cids, ctf = self._sublinear_tf(self.char_grams(words))
-        return ids, tf, self.shape_indices(words), _memory_key(words), cids, ctf
+        counts = Counter(_bucket(g, self.num_buckets) for g in grams)
+        ids = sorted(counts)
+        tf = [1.0 + math.log(counts[i]) for i in ids]  # sublinear tf, as in the sklearn fit
+        return ids, tf, self.shape_indices(words), _memory_key(words)
 
-    def collate(self, encoded: Sequence[Tuple]) -> Tuple[torch.Tensor, ...]:
+    def collate(self, encoded: Sequence[Tuple[List[int], List[float], List[int], int]]
+                ) -> Tuple[torch.Tensor, ...]:
         ids, offsets = _bag([e[0] for e in encoded])
         tf = torch.tensor([v for e in encoded for v in e[1]], dtype=torch.float32)
         shape_ids, shape_offsets = _bag([e[2] for e in encoded])
         keys = torch.tensor([e[3] for e in encoded], dtype=torch.long)
-        out = (ids, offsets, tf, shape_ids, shape_offsets, keys)
-        if self.max_char_n >= self.min_char_n > 0:
-            cids, coffsets = _bag([e[4] for e in encoded])
-            ctf = torch.tensor([v for e in encoded for v in e[5]], dtype=torch.float32)
-            out += (cids, coffsets, ctf)
-        return out
+        return ids, offsets, tf, shape_ids, shape_offsets, keys
 
     def _apply_memory(self, score: torch.Tensor, keys: torch.Tensor) -> torch.Tensor:
         pos = torch.searchsorted(self.memory_keys, keys).clamp_max(self.memory_size - 1)
@@ -301,24 +282,17 @@ class HashedLinearClassifier(HashedTextClassifier):
         score = torch.where(label == 0, torch.full_like(score, -MEMORY_SCORE), score)
         return torch.where(label == 1, torch.full_like(score, MEMORY_SCORE), score)
 
-    def _tfidf_score(self, ids: torch.Tensor, offsets: torch.Tensor, tf: torch.Tensor) -> torch.Tensor:
-        """L2-normalised tf-idf weights per headline, then a sparse dot product."""
+    def forward(self, ids: torch.Tensor, offsets: torch.Tensor, tf: torch.Tensor,
+                shape_ids: torch.Tensor, shape_offsets: torch.Tensor,
+                keys: Optional[torch.Tensor] = None) -> torch.Tensor:
+        # L2-normalised tf-idf weights per headline, then a sparse dot product.
         weights = tf * self.idf[ids]
         lengths = torch.diff(offsets, append=torch.tensor([ids.numel()], device=offsets.device))
         bag = torch.repeat_interleave(torch.arange(offsets.numel(), device=offsets.device), lengths)
         norms = torch.zeros(offsets.numel(), device=weights.device).index_add_(0, bag, weights * weights)
         weights = weights / norms.sqrt().clamp_min(1e-12)[bag]
-        return self.ngram_weight(ids, offsets, per_sample_weights=weights).squeeze(-1)
-
-    def forward(self, ids: torch.Tensor, offsets: torch.Tensor, tf: torch.Tensor,
-                shape_ids: torch.Tensor, shape_offsets: torch.Tensor,
-                keys: Optional[torch.Tensor] = None, char_ids: Optional[torch.Tensor] = None,
-                char_offsets: Optional[torch.Tensor] = None,
-                char_tf: Optional[torch.Tensor] = None) -> torch.Tensor:
-        score = (self._tfidf_score(ids, offsets, tf)
+        score = (self.ngram_weight(ids, offsets, per_sample_weights=weights).squeeze(-1)
                  + self.shape_weight(shape_ids, shape_offsets).squeeze(-1) + self.bias)
-        if char_ids is not None:
-            score = score + self.char_scale * self._tfidf_score(char_ids, char_offsets, char_tf)
         if self.memory_size and keys is not None:
             score = self._apply_memory(score, keys)
         return torch.stack([-score / 2, score / 2], dim=-1)  # softmax == sigmoid(score)
@@ -333,7 +307,7 @@ ARCHITECTURES = {"baseline": HashedBagClassifier, "ngram": NgramClassifier,
 # model.pt. `python -m pipeline.train --export model.pt` checks that and prints
 # the values to paste here if they differ.
 SUBMISSION_ARCH = "linear"
-SUBMISSION_CONFIG: Dict[str, Any] = {}
+SUBMISSION_CONFIG: Dict[str, Any] = {'shape_scale': 0.25, 'nb_alpha': 0.0}
 
 
 class Model(ARCHITECTURES[SUBMISSION_ARCH]):

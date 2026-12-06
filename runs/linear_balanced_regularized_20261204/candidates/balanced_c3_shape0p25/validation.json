@@ -1,0 +1,24 @@
+{
+  "name": "balanced_c3_shape0p25",
+  "C": 3.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0,
+  "extra": true,
+  "n_train": 87759,
+  "n_val": 716,
+  "fit_seconds": 11.091358124998806,
+  "val_accuracy": 0.7988826815642458,
+  "val_log_loss": 0.5605997685224307,
+  "val_fox_recall": 0.7694444444444445,
+  "val_nbc_recall": 0.8286516853932584,
+  "val_confusion_matrix": [
+    [
+      277,
+      83
+    ],
+    [
+      61,
+      295
+    ]
+  ]
+}

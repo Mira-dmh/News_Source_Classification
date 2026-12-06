@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04",
+  "merged_branches": [
+    "linear-format-matched-best-20261204@45ee274",
+    "chenran-dev@b336729"
+  ],
+  "original_main": "6a5cd24632ddf2755477bd30d07a818c5fa89b9b",
+  "backup_branch": "main-before-final-eda-20261204",
+  "unit_tests_passed": 18,
+  "official_local_evaluation": {
+    "validation": {
+      "correct": 619,
+      "total": 716,
+      "accuracy": 0.8645251396648045
+    },
+    "test": {
+      "correct": 634,
+      "total": 727,
+      "accuracy": 0.8720770288858322
+    }
+  },
+  "protected_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a",
+    "url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "data/splits/train.csv": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "data/splits/val.csv": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "data/splits/test.csv": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "report": {
+    "date": "2026-12-04",
+    "pages": 5,
+    "layout": "All five final pages rendered and visually inspected; no overfull boxes or unresolved references",
+    "protected_model_and_data_unchanged": true,
+    "original_report_preserved": true,
+    "dataset": "https://huggingface.co/datasets/Muwen54/news-source-classification-abc",
+    "final_split_rows": [
+      6714,
+      716,
+      727
+    ],
+    "pdf_sha256": "ebe99be36f956b9b15e4477d6044093e2e0b435d4887091104a879bdbaedbc99",
+    "tex_sha256": "95c136ededed55552e1c82af70e96120786eb637a92f6bda5c86bf2309df97d6",
+    "eda_summary_sha256": "4f1bd9b3cf8fe63287d7c8939bca6be382abca963c89469eb1ecff067857da2b",
+    "overleaf_zip_sha256": "33b44d828178270e39944ce5c75331cf73f3106cbdc7777bd48bc8f44945e961",
+    "contributions": "All three trained and tuned models; comparable overall workload and responsibility, one-third each",
+    "artifacts_section": "Public artifact links and reproduction instructions; no checkpoint identifier or hash"
+  },
+  "eda_summary_sha256": "4f1bd9b3cf8fe63287d7c8939bca6be382abca963c89469eb1ecff067857da2b",
+  "no_retraining_or_new_leaderboard_submission": true,
+  "late_update": "Additional teammate files archived separately; root model/preprocessing and active tested pipeline remain unchanged."
+}

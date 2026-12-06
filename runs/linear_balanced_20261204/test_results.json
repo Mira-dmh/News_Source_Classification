@@ -1,0 +1,78 @@
+[
+  {
+    "name": "previous_c100_original",
+    "n_train": 3357,
+    "n_test": 727,
+    "accuracy": 0.8390646492434664,
+    "log_loss": 0.40305739101698557,
+    "fox_recall": 0.7849162011173184,
+    "nbc_recall": 0.8915989159891599,
+    "confusion_matrix": [
+      [
+        281,
+        77
+      ],
+      [
+        40,
+        329
+      ]
+    ]
+  },
+  {
+    "name": "round2_c300_original",
+    "n_train": 3357,
+    "n_test": 727,
+    "accuracy": 0.844566712517194,
+    "log_loss": 0.4088230862862101,
+    "fox_recall": 0.7905027932960894,
+    "nbc_recall": 0.8970189701897019,
+    "confusion_matrix": [
+      [
+        283,
+        75
+      ],
+      [
+        38,
+        331
+      ]
+    ]
+  },
+  {
+    "name": "previous_c100_balanced",
+    "n_train": 87759,
+    "n_test": 727,
+    "accuracy": 0.8253094910591472,
+    "log_loss": 0.7719332229595033,
+    "fox_recall": 0.8240223463687151,
+    "nbc_recall": 0.8265582655826558,
+    "confusion_matrix": [
+      [
+        295,
+        63
+      ],
+      [
+        64,
+        305
+      ]
+    ]
+  },
+  {
+    "name": "round2_c300_balanced",
+    "n_train": 87759,
+    "n_test": 727,
+    "accuracy": 0.8225584594222833,
+    "log_loss": 0.98844453772363,
+    "fox_recall": 0.8324022346368715,
+    "nbc_recall": 0.8130081300813008,
+    "confusion_matrix": [
+      [
+        298,
+        60
+      ],
+      [
+        69,
+        300
+      ]
+    ]
+  }
+]

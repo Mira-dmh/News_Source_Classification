@@ -1,0 +1,24 @@
+{
+  "name": "previous_c100_original",
+  "C": 100.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0,
+  "extra": false,
+  "n_train": 3357,
+  "n_val": 716,
+  "fit_seconds": 0.3233484160009539,
+  "val_accuracy": 0.8421787709497207,
+  "val_log_loss": 0.3906304498368265,
+  "val_fox_recall": 0.7944444444444444,
+  "val_nbc_recall": 0.8904494382022472,
+  "val_confusion_matrix": [
+    [
+      286,
+      74
+    ],
+    [
+      39,
+      317
+    ]
+  ]
+}

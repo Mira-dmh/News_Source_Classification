@@ -1,0 +1,36 @@
+{
+  "config": {
+    "name": "round2_c300_original",
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "extra": false,
+    "n_train": 3357,
+    "n_val": 716,
+    "fit_seconds": 0.2931368330009718,
+    "val_accuracy": 0.8435754189944135,
+    "val_log_loss": 0.4116976105117756,
+    "val_fox_recall": 0.8055555555555556,
+    "val_nbc_recall": 0.8820224719101124,
+    "val_confusion_matrix": [
+      [
+        290,
+        70
+      ],
+      [
+        42,
+        314
+      ]
+    ]
+  },
+  "selected_by": "Validation accuracy, then validation log loss, then C=100, then fewer training examples",
+  "n_training_examples": 3357,
+  "includes_original_val_or_test": false,
+  "checkpoint_mib": 17.00317668914795,
+  "sha256": {
+    "model.py": "06dbe3b68aa26fa174e6e261c52f8482f47105357fd5caa52b089401f155b72c",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "2df7fa0293858fc9ce05e553d26349ea9d371137aa157b7d09ddc4c37ed88557"
+  },
+  "warning": "No full-data refit; these exact weights generated the reported validation and test results"
+}

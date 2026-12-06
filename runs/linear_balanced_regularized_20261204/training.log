@@ -1,0 +1,47 @@
+Data verified: original train=3357; augmented train=87759; val=716; test=727
+REUSE previous_c100_original: val_accuracy=0.842179
+REUSE round2_c300_original: val_accuracy=0.843575
+REUSE previous_c100_balanced: val_accuracy=0.811453
+REUSE round2_c300_balanced: val_accuracy=0.815642
+FIT balanced_c0p1_shape0p125 n_train=87759
+VAL balanced_c0p1_shape0p125: accuracy=0.743017 loss=0.574402 fit=4.6s
+FIT balanced_c0p1_shape0p25 n_train=87759
+VAL balanced_c0p1_shape0p25: accuracy=0.738827 loss=0.609917 fit=5.6s
+FIT balanced_c0p3_shape0p125 n_train=87759
+VAL balanced_c0p3_shape0p125: accuracy=0.765363 loss=0.574615 fit=5.4s
+FIT balanced_c0p3_shape0p25 n_train=87759
+VAL balanced_c0p3_shape0p25: accuracy=0.766760 loss=0.604013 fit=7.1s
+FIT balanced_c1_shape0p125 n_train=87759
+VAL balanced_c1_shape0p125: accuracy=0.780726 loss=0.558647 fit=5.7s
+FIT balanced_c1_shape0p25 n_train=87759
+VAL balanced_c1_shape0p25: accuracy=0.783520 loss=0.576431 fit=9.4s
+FIT balanced_c3_shape0p125 n_train=87759
+VAL balanced_c3_shape0p125: accuracy=0.798883 loss=0.553824 fit=7.5s
+FIT balanced_c3_shape0p25 n_train=87759
+VAL balanced_c3_shape0p25: accuracy=0.798883 loss=0.560600 fit=11.1s
+FIT balanced_c10_shape0p125 n_train=87759
+VAL balanced_c10_shape0p125: accuracy=0.808659 loss=0.587071 fit=8.0s
+FIT balanced_c10_shape0p25 n_train=87759
+VAL balanced_c10_shape0p25: accuracy=0.810056 loss=0.598233 fit=12.6s
+FIT balanced_c30_shape0p125 n_train=87759
+VAL balanced_c30_shape0p125: accuracy=0.817039 loss=0.678292 fit=7.3s
+FIT balanced_c30_shape0p25 n_train=87759
+VAL balanced_c30_shape0p25: accuracy=0.811453 loss=0.691640 fit=13.1s
+SELECTION LOCKED: round2_c300_original
+TEST previous_c100_original: accuracy=0.839065 loss=0.403057
+TEST round2_c300_original: accuracy=0.844567 loss=0.408823
+TEST previous_c100_balanced: accuracy=0.825309 loss=0.771933
+TEST round2_c300_balanced: accuracy=0.822558 loss=0.988445
+TEST balanced_c0p1_shape0p125: accuracy=0.768913 loss=0.517694
+TEST balanced_c0p1_shape0p25: accuracy=0.771664 loss=0.548091
+TEST balanced_c0p3_shape0p125: accuracy=0.799175 loss=0.510572
+TEST balanced_c0p3_shape0p25: accuracy=0.796424 loss=0.534215
+TEST balanced_c1_shape0p125: accuracy=0.815681 loss=0.492000
+TEST balanced_c1_shape0p25: accuracy=0.819807 loss=0.503006
+TEST balanced_c3_shape0p125: accuracy=0.823934 loss=0.484723
+TEST balanced_c3_shape0p25: accuracy=0.826685 loss=0.491529
+TEST balanced_c10_shape0p125: accuracy=0.826685 loss=0.515274
+TEST balanced_c10_shape0p25: accuracy=0.832187 loss=0.528089
+TEST balanced_c30_shape0p125: accuracy=0.830812 loss=0.589789
+TEST balanced_c30_shape0p25: accuracy=0.825309 loss=0.589539
+DONE: selected checkpoint in /Users/liumuwen/Documents/CIS5190/final project/News_Source_Classification_publish/runs/linear_balanced_regularized_20261204/submission

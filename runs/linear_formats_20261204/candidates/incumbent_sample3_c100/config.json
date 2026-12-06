@@ -1,0 +1,8 @@
+{
+  "name": "sample_3_c100",
+  "mode": "sample",
+  "ratio": 3.0,
+  "C": 100.0,
+  "shape_scale": 0.25,
+  "nb_alpha": 0.0
+}

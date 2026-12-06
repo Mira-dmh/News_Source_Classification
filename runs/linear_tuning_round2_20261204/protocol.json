@@ -1,0 +1,62 @@
+{
+  "selection": "Highest pooled OOF accuracy; ties: OOF log loss, no NB, lower C, scale nearer 1",
+  "development": "Original train+val; test excluded from all candidate selection",
+  "n_development": 4073,
+  "n_test": 727,
+  "folds": 5,
+  "seed": 0,
+  "memory_size": 0,
+  "extra_training_data": [],
+  "C": [
+    30.0,
+    100.0,
+    300.0,
+    1000.0
+  ],
+  "shape_scales": [
+    0.0625,
+    0.125,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "nb_alphas_stage2": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "nb_C_stage2": [
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0
+  ],
+  "nb_shape_scales_stage2": [
+    0.125,
+    0.25
+  ],
+  "split_sha256": {
+    "train": "c42dc818e7431822b3f0f857025a92fbfd35ddc979090102dc74b1831f0e4800",
+    "val": "142f7ac4ed7aa06a8bc0a2509667899bdb78651922564aa85472744da4baaf4c",
+    "test": "05c2833d519fe4e98b5b3656f33d5f6e650d197c0e4766f59d6878dcc90c2776"
+  },
+  "fold_manifest_sha256": "cd3339163117615a66c909f95f41ffef47bfe0acd6ca62caf6e113f3f2b61a7f",
+  "source_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "pipeline/linear.py": "33e8749f5163abc8b255f880e097d9593b60cb07c6883995dea1bf7ca91e2e5e",
+    "pipeline/tune_linear.py": "8679b13d1f3c42be9f3cb920ba84ae4c79e966ce65050280baa4e90e825c6d89"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "torch": "2.9.1",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "sklearn": "1.6.1"
+  },
+  "reference_run": "runs/linear_tuning_20261204",
+  "reference_selection_sha256": "003a41cd5b2c49998d2cb393771895453f9c5c7dd7c5a1bc02c0099f5e42de2f",
+  "test_caveat": "This same test set was evaluated in the prior run; it is not a fresh independent test."
+}

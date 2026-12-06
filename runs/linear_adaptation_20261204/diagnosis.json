@@ -1,0 +1,124 @@
+{
+  "format_counts": {
+    "original_train": {
+      "FoxNews": {
+        "video": 0,
+        "live": 81,
+        "slideshow": 0,
+        "other": 1573
+      },
+      "NBC": {
+        "video": 581,
+        "live": 13,
+        "slideshow": 149,
+        "other": 960
+      }
+    },
+    "validation": {
+      "FoxNews": {
+        "video": 0,
+        "live": 24,
+        "slideshow": 0,
+        "other": 336
+      },
+      "NBC": {
+        "video": 118,
+        "live": 4,
+        "slideshow": 28,
+        "other": 206
+      }
+    },
+    "balanced_extra": {
+      "FoxNews": {
+        "video": 0,
+        "live": 0,
+        "slideshow": 0,
+        "other": 42201
+      },
+      "NBC": {
+        "video": 0,
+        "live": 846,
+        "slideshow": 0,
+        "other": 41355
+      }
+    }
+  },
+  "baseline_known_word_buckets": 7783,
+  "augmented_known_word_buckets": 34736,
+  "baseline_nonzero_idf_buckets": 54876,
+  "augmented_nonzero_idf_buckets": 868908,
+  "validation_last_word_known_flag_changed": 105,
+  "validation_n": 716,
+  "diagnostic_probes": [
+    {
+      "probe": "original",
+      "accuracy": 0.8435754189944135,
+      "log_loss": 0.4116976105117756,
+      "fox_recall": 0.8055555555555556,
+      "nbc_recall": 0.8820224719101124,
+      "confusion_matrix": [
+        [
+          290,
+          70
+        ],
+        [
+          42,
+          314
+        ]
+      ]
+    },
+    {
+      "probe": "extra_vocab_only",
+      "accuracy": 0.8449720670391061,
+      "log_loss": 0.4053782559642846,
+      "fox_recall": 0.8138888888888889,
+      "nbc_recall": 0.8764044943820225,
+      "confusion_matrix": [
+        [
+          293,
+          67
+        ],
+        [
+          44,
+          312
+        ]
+      ]
+    },
+    {
+      "probe": "extra_idf_only",
+      "accuracy": 0.835195530726257,
+      "log_loss": 0.3889104532086899,
+      "fox_recall": 0.8,
+      "nbc_recall": 0.8707865168539326,
+      "confusion_matrix": [
+        [
+          288,
+          72
+        ],
+        [
+          46,
+          310
+        ]
+      ]
+    },
+    {
+      "probe": "extra_both_statistics",
+      "accuracy": 0.840782122905028,
+      "log_loss": 0.3819079891862181,
+      "fox_recall": 0.8138888888888889,
+      "nbc_recall": 0.8679775280898876,
+      "confusion_matrix": [
+        [
+          293,
+          67
+        ],
+        [
+          47,
+          309
+        ]
+      ]
+    }
+  ],
+  "probe_caveat": "Unrefitted original coefficients with replaced feature statistics: diagnostic only, not selectable trained models",
+  "test_used": false
+}

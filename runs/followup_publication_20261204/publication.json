@@ -1,0 +1,36 @@
+{
+  "publication_date": "2026-12-04",
+  "repository": "https://github.com/Mira-dmh/News_Source_Classification",
+  "branch": "linear-format-matched-best-20261204",
+  "base_commit": "4cd6a69efbee4f78a8009a88237633ea734ae4fd",
+  "scope": "Publish subsequent experiment results, scripts, prediction records, leaderboard analysis, and course-policy review on the existing branch.",
+  "chosen_model": "matched_1x_c100",
+  "root_files_unchanged": true,
+  "root_sha256": {
+    "model.py": "38d41bdecfa1da632adc9f24626a23dcf53c46efd65283b02f75c93c9be8bd7f",
+    "preprocess.py": "26ebf07300aa86e64d2817bdccf5a0038238a3280fa12be49b7ff7ffcf88ff7d",
+    "model.pt": "5fba890bb8decbcb4debe7518827f325bc39c9e791759c16dc98cb96033c3c5a"
+  },
+  "headline_lookup_enabled": false,
+  "absence_bias_enabled": false,
+  "experimental_character_bundle": "runs/leaderboard_gap_20261204/improvement/submission",
+  "experimental_bundle_is_final_model": false,
+  "candidate_weight_policy": "Retain the selected experimental bundle and prior formal-model backup; omit intermediate candidate checkpoint binaries.",
+  "historical_record_policy": "Existing analysis reports and run JSON are frozen as written, including their not-pushed status at analysis time. This is the later publication event. Metrics and source hashes are preserved.",
+  "reports_sha256": {
+    "EXPERIMENTS_LEADERBOARD_GAP.md": "d02cd55a49a9efbddb3d2620118f368129353a6934a3a87c66a1a7cbdaa0f6a5",
+    "COURSE_LOOKUP_POLICY_REVIEW.md": "7a2a70933b72388de039f1484c0fb437b97190db33a6a009117c3cce40f25786"
+  },
+  "no_new_huggingface_submission": true,
+  "no_ed_message_sent": true,
+  "remote_heads_before": {
+    "chenran-dev": "7b40f4944e4079becdca14a146353f3776e8d12f",
+    "linear-format-matched-best-20261204": "4cd6a69efbee4f78a8009a88237633ea734ae4fd",
+    "linear-model": "9b1b0ad094d865fab67fc77a08f06a0f0452bb24",
+    "linear-tuned-c100-shape025-20261204": "3a287d74640acef048ad3ab8c7b30e2139acdaef",
+    "main": "d5b40e07e78cf9f00fe2d88b50968623f0e8724d",
+    "mira-dev": "1b5d9d25317b8e34d0cc460d53ee013658560622",
+    "training-pipeline": "c8edd15f6eb2b14183fe73c7496905f3e95a78b2"
+  },
+  "push_policy": "Fast-forward push of this branch only; no force push, merge, branch deletion, or other branch update."
+}

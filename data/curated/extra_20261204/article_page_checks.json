@@ -1,0 +1,19 @@
+{
+  "selection": "one random article per NBC section plus one per six largest Fox sections",
+  "seed": 42,
+  "n_checked": 27,
+  "by_source": {
+    "nbc": 21,
+    "fox": 6
+  },
+  "status_counts": {
+    "error_ValueError": 2,
+    "ok": 24,
+    "needs_review": 1
+  },
+  "http_requests": 29,
+  "source_csv_sha256": "e887d23e5ce2f64098be8d6a9c8be6c727484ef00d1efa142bbc509b3b7e4232",
+  "checks_csv_sha256": "f3a64e443944ea8a038d448eb12d5f129a87fe7238f26c16b41e6f09c7d97675",
+  "checker_sha256": "4347772dde1a4443c109eac18e0664109c712ab626104939c54d4449a615f400",
+  "scope": "Sampled page access/headline/canonical metadata; full corpus labels checked separately"
+}

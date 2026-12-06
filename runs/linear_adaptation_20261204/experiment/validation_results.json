@@ -1,0 +1,449 @@
+[
+  {
+    "name": "baseline_reproduced",
+    "mode": "baseline",
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 3357,
+    "fit_seconds": 0.25981112500085146,
+    "loss_weight_sum": 3357,
+    "idf_document_mass": 3357.0,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 54876,
+    "val_accuracy": 0.8435754189944135,
+    "val_log_loss": 0.4116976105117756,
+    "val_fox_recall": 0.8055555555555556,
+    "val_nbc_recall": 0.8820224719101124,
+    "val_confusion_matrix": [
+      [
+        290,
+        70
+      ],
+      [
+        42,
+        314
+      ]
+    ]
+  },
+  {
+    "name": "sample_0p5_c100",
+    "mode": "sample",
+    "ratio": 0.5,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "n_train_rows": 5035,
+    "fit_seconds": 0.43175608400088095,
+    "loss_weight_sum": 5035,
+    "idf_document_mass": 5035.0,
+    "known_word_buckets": 10058,
+    "nonzero_idf_buckets": 80769,
+    "val_accuracy": 0.8337988826815642,
+    "val_log_loss": 0.38720000477269956,
+    "val_fox_recall": 0.775,
+    "val_nbc_recall": 0.8932584269662921,
+    "val_confusion_matrix": [
+      [
+        279,
+        81
+      ],
+      [
+        38,
+        318
+      ]
+    ]
+  },
+  {
+    "name": "sample_0p5_c300",
+    "mode": "sample",
+    "ratio": 0.5,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 5035,
+    "fit_seconds": 0.36332437499913794,
+    "loss_weight_sum": 5035,
+    "idf_document_mass": 5035.0,
+    "known_word_buckets": 10058,
+    "nonzero_idf_buckets": 80769,
+    "val_accuracy": 0.8491620111731844,
+    "val_log_loss": 0.4139960190527063,
+    "val_fox_recall": 0.7916666666666666,
+    "val_nbc_recall": 0.9073033707865169,
+    "val_confusion_matrix": [
+      [
+        285,
+        75
+      ],
+      [
+        33,
+        323
+      ]
+    ]
+  },
+  {
+    "name": "sample_1_c100",
+    "mode": "sample",
+    "ratio": 1.0,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "n_train_rows": 6713,
+    "fit_seconds": 0.7684904170000664,
+    "loss_weight_sum": 6713,
+    "idf_document_mass": 6713.0,
+    "known_word_buckets": 11770,
+    "nonzero_idf_buckets": 105464,
+    "val_accuracy": 0.8491620111731844,
+    "val_log_loss": 0.4138225963263437,
+    "val_fox_recall": 0.7805555555555556,
+    "val_nbc_recall": 0.9185393258426966,
+    "val_confusion_matrix": [
+      [
+        281,
+        79
+      ],
+      [
+        29,
+        327
+      ]
+    ]
+  },
+  {
+    "name": "sample_1_c300",
+    "mode": "sample",
+    "ratio": 1.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 6713,
+    "fit_seconds": 0.4827140830002463,
+    "loss_weight_sum": 6713,
+    "idf_document_mass": 6713.0,
+    "known_word_buckets": 11770,
+    "nonzero_idf_buckets": 105464,
+    "val_accuracy": 0.8491620111731844,
+    "val_log_loss": 0.46653991974794096,
+    "val_fox_recall": 0.7777777777777778,
+    "val_nbc_recall": 0.9213483146067416,
+    "val_confusion_matrix": [
+      [
+        280,
+        80
+      ],
+      [
+        28,
+        328
+      ]
+    ]
+  },
+  {
+    "name": "sample_3_c100",
+    "mode": "sample",
+    "ratio": 3.0,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "n_train_rows": 13427,
+    "fit_seconds": 1.4354221670000697,
+    "loss_weight_sum": 13427,
+    "idf_document_mass": 13427.0,
+    "known_word_buckets": 16456,
+    "nonzero_idf_buckets": 196566,
+    "val_accuracy": 0.8547486033519553,
+    "val_log_loss": 0.48065153502369784,
+    "val_fox_recall": 0.7861111111111111,
+    "val_nbc_recall": 0.9241573033707865,
+    "val_confusion_matrix": [
+      [
+        283,
+        77
+      ],
+      [
+        27,
+        329
+      ]
+    ]
+  },
+  {
+    "name": "sample_3_c300",
+    "mode": "sample",
+    "ratio": 3.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 13427,
+    "fit_seconds": 1.0382243750009366,
+    "loss_weight_sum": 13427,
+    "idf_document_mass": 13427.0,
+    "known_word_buckets": 16456,
+    "nonzero_idf_buckets": 196566,
+    "val_accuracy": 0.8463687150837989,
+    "val_log_loss": 0.5621696239512218,
+    "val_fox_recall": 0.7805555555555556,
+    "val_nbc_recall": 0.9129213483146067,
+    "val_confusion_matrix": [
+      [
+        281,
+        79
+      ],
+      [
+        31,
+        325
+      ]
+    ]
+  },
+  {
+    "name": "weighted_0p25_c100",
+    "mode": "weighted_anchor",
+    "mass_ratio": 0.25,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 7.375333041998601,
+    "loss_weight_sum": 3357.0,
+    "idf_document_mass": 3357.0,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8170391061452514,
+    "val_log_loss": 0.39614486622399314,
+    "val_fox_recall": 0.7333333333333333,
+    "val_nbc_recall": 0.901685393258427,
+    "val_confusion_matrix": [
+      [
+        264,
+        96
+      ],
+      [
+        35,
+        321
+      ]
+    ]
+  },
+  {
+    "name": "weighted_0p25_c300",
+    "mode": "weighted_anchor",
+    "mass_ratio": 0.25,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 5.8834112500007905,
+    "loss_weight_sum": 3357.0,
+    "idf_document_mass": 3357.0,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.840782122905028,
+    "val_log_loss": 0.4045834655123368,
+    "val_fox_recall": 0.7888888888888889,
+    "val_nbc_recall": 0.8932584269662921,
+    "val_confusion_matrix": [
+      [
+        284,
+        76
+      ],
+      [
+        38,
+        318
+      ]
+    ]
+  },
+  {
+    "name": "weighted_1_c100",
+    "mode": "weighted_anchor",
+    "mass_ratio": 1.0,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 10.793109291998917,
+    "loss_weight_sum": 3356.999999999999,
+    "idf_document_mass": 3356.999999999999,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8296089385474861,
+    "val_log_loss": 0.4236774916903872,
+    "val_fox_recall": 0.7777777777777778,
+    "val_nbc_recall": 0.8820224719101124,
+    "val_confusion_matrix": [
+      [
+        280,
+        80
+      ],
+      [
+        42,
+        314
+      ]
+    ]
+  },
+  {
+    "name": "weighted_1_c300",
+    "mode": "weighted_anchor",
+    "mass_ratio": 1.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 7.69236520800041,
+    "loss_weight_sum": 3356.999999999999,
+    "idf_document_mass": 3356.999999999999,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8324022346368715,
+    "val_log_loss": 0.4767355528511192,
+    "val_fox_recall": 0.8055555555555556,
+    "val_nbc_recall": 0.8595505617977528,
+    "val_confusion_matrix": [
+      [
+        290,
+        70
+      ],
+      [
+        50,
+        306
+      ]
+    ]
+  },
+  {
+    "name": "weighted_3_c100",
+    "mode": "weighted_anchor",
+    "mass_ratio": 3.0,
+    "C": 100.0,
+    "shape_scale": 0.25,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 12.870086957998865,
+    "loss_weight_sum": 3357.000000000002,
+    "idf_document_mass": 3357.000000000002,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8184357541899442,
+    "val_log_loss": 0.4605652089349222,
+    "val_fox_recall": 0.7861111111111111,
+    "val_nbc_recall": 0.851123595505618,
+    "val_confusion_matrix": [
+      [
+        283,
+        77
+      ],
+      [
+        53,
+        303
+      ]
+    ]
+  },
+  {
+    "name": "weighted_3_c300",
+    "mode": "weighted_anchor",
+    "mass_ratio": 3.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 6.42569016699963,
+    "loss_weight_sum": 3357.000000000002,
+    "idf_document_mass": 3357.000000000002,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8198324022346368,
+    "val_log_loss": 0.5392512461935512,
+    "val_fox_recall": 0.8111111111111111,
+    "val_nbc_recall": 0.8286516853932584,
+    "val_confusion_matrix": [
+      [
+        292,
+        68
+      ],
+      [
+        61,
+        295
+      ]
+    ]
+  },
+  {
+    "name": "ablation_loss_only",
+    "mode": "loss_only",
+    "mass_ratio": 1.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 7.434632167000018,
+    "loss_weight_sum": 3356.999999999999,
+    "idf_document_mass": 87759.0,
+    "known_word_buckets": 34736,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8254189944134078,
+    "val_log_loss": 0.49861548738205125,
+    "val_fox_recall": 0.8027777777777778,
+    "val_nbc_recall": 0.848314606741573,
+    "val_confusion_matrix": [
+      [
+        289,
+        71
+      ],
+      [
+        54,
+        302
+      ]
+    ]
+  },
+  {
+    "name": "ablation_weighted_all_vocab",
+    "mode": "weighted_all_vocab",
+    "mass_ratio": 1.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 7.487505790999421,
+    "loss_weight_sum": 3356.999999999999,
+    "idf_document_mass": 3356.999999999999,
+    "known_word_buckets": 34736,
+    "nonzero_idf_buckets": 868908,
+    "val_accuracy": 0.8296089385474861,
+    "val_log_loss": 0.4815017990523595,
+    "val_fox_recall": 0.8027777777777778,
+    "val_nbc_recall": 0.8567415730337079,
+    "val_confusion_matrix": [
+      [
+        289,
+        71
+      ],
+      [
+        51,
+        305
+      ]
+    ]
+  },
+  {
+    "name": "ablation_frozen_statistics",
+    "mode": "frozen_statistics",
+    "mass_ratio": 1.0,
+    "C": 300.0,
+    "shape_scale": 0.125,
+    "nb_alpha": 0.0,
+    "n_train_rows": 87759,
+    "fit_seconds": 4.2368750409987115,
+    "loss_weight_sum": 3356.999999999999,
+    "idf_document_mass": 3357.0,
+    "known_word_buckets": 7783,
+    "nonzero_idf_buckets": 54876,
+    "val_accuracy": 0.8156424581005587,
+    "val_log_loss": 0.5451954529217177,
+    "val_fox_recall": 0.8055555555555556,
+    "val_nbc_recall": 0.8258426966292135,
+    "val_confusion_matrix": [
+      [
+        290,
+        70
+      ],
+      [
+        62,
+        294
+      ]
+    ]
+  }
+]

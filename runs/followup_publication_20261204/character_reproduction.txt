@@ -1,0 +1,12 @@
+FIT char_c30_scale0p25
+VAL char_c30_scale0p25: 0.865922, loss=0.334673
+FIT char_c30_scale0p5
+VAL char_c30_scale0p5: 0.856145, loss=0.343426
+FIT char_c100_scale0p25
+VAL char_c100_scale0p25: 0.863128, loss=0.360577
+FIT char_c100_scale0p5
+VAL char_c100_scale0p5: 0.853352, loss=0.391143
+SELECTION LOCKED: char_c30_scale0p25
+TEST incumbent: 0.872077
+TEST char_c30_scale0p25: 0.865199
+DONE: root checkpoint preserved; candidate bundle is local only.

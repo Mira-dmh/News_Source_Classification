@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-04",
+  "base_commit": "33c80b44954dc2716cfa834a13a8bf9ce21b10db",
+  "scope": "Organize and translate Markdown documentation; preserve model, code, data, metrics, report and demo.",
+  "original_documents": "Use git show BASE_COMMIT:ORIGINAL_PATH to recover exact original bytes.",
+  "historical_records": "Frozen JSON/source snapshots retain original paths and hashes. Original publication verifier is intended for commit 45ee274.",
+  "documents": [
+    {
+      "original_path": "COURSE_LOOKUP_POLICY_REVIEW.md",
+      "current_path": "docs/archive/course_lookup_policy.md",
+      "original_sha256": "7a2a70933b72388de039f1484c0fb437b97190db33a6a009117c3cce40f25786",
+      "current_sha256": "f51c3eaf3880523629855d182bdb27a3fc0b0b345b0c2f92fba73dd9600c97a6"
+    },
+    {
+      "original_path": "EXPERIMENTS.md",
+      "current_path": "docs/experiments/linear_tuning_round1.md",
+      "original_sha256": "7755aabf6670cfdefa1403f3a0347dfe64d12e967dc581f909da21b59f34bcce",
+      "current_sha256": "015c804c7f1a0ea4eccc430f0645369b6a0bbb8da975e7bfc97e49c2108f446f"
+    },
+    {
+      "original_path": "EXPERIMENTS_ADAPTATION.md",
+      "current_path": "docs/experiments/data_adaptation.md",
+      "original_sha256": "559dc8d88acd1304332bbdc02831019e811894a66ea8cce986021040c55cec8a",
+      "current_sha256": "449b83ad6324d669f4d6586ff362cd179ddb4cfc57194c79218b0084038fa583"
+    },
+    {
+      "original_path": "EXPERIMENTS_BALANCED_DATA.md",
+      "current_path": "docs/experiments/balanced_data.md",
+      "original_sha256": "b937ccba8f7e4c8b9954013a478aee05b1695146770c277713816b61880971a6",
+      "current_sha256": "565a31fc2d7127184062f2e55bada77b7cd1ca8ea43216141012d590bfda8063"
+    },
+    {
+      "original_path": "EXPERIMENTS_FORMATS.md",
+      "current_path": "docs/experiments/format_matched_data.md",
+      "original_sha256": "6a9d7a77549b97d3ee69b3c26679ee7428b3be0e576f0e6d96f4458a26c679f2",
+      "current_sha256": "e66f39649f1f88de91d6fe30ade75ffb5c22e60469706640de080fbe0ca5051a"
+    },
+    {
+      "original_path": "EXPERIMENTS_LEADERBOARD_GAP.md",
+      "current_path": "docs/experiments/leaderboard_gap.md",
+      "original_sha256": "d02cd55a49a9efbddb3d2620118f368129353a6934a3a87c66a1a7cbdaa0f6a5",
+      "current_sha256": "bc6fd3896f0cb920d25c9fabba296ff102e9af7da4410e5e925a7839cc3f3138"
+    },
+    {
+      "original_path": "EXPERIMENTS_ROUND2.md",
+      "current_path": "docs/experiments/linear_tuning_round2.md",
+      "original_sha256": "3dbead33b9992b784ad5944708c913f53b75047f211f8448a57ef1f0e0775c6d",
+      "current_sha256": "26ba2ab16a486da335cc73a2cf2f730572071f8bf907efb186c3a94a62ab9a44"
+    },
+    {
+      "original_path": "MAIN_INTEGRATION.md",
+      "current_path": "docs/archive/main_integration.md",
+      "original_sha256": "14d4c603cc6450944f2a803010478cd025bc8e15fd906a3438538342fd548d75",
+      "current_sha256": "4193e8c4c4ae9f3b78c33b87192d12c8aacfcb2c01d7a0196c8c68cf42d89c87"
+    },
+    {
+      "original_path": "README.md",
+      "current_path": "README.md",
+      "original_sha256": "68bdf617a400642a5865650846846cf056823caea0f18886a7f854736b576670",
+      "current_sha256": "3d88ea7f5ed30451d2cecb7a0d03883103b97e2897c153c685ccb2605528a5c2"
+    },
+    {
+      "original_path": "analysis/README.md",
+      "current_path": "analysis/README.md",
+      "original_sha256": "696eabdb71bc78763d8ce08c87f9afbea7574203ad40d1c329db13cf89d23760",
+      "current_sha256": "696eabdb71bc78763d8ce08c87f9afbea7574203ad40d1c329db13cf89d23760"
+    },
+    {
+      "original_path": "data/curated/extra_20261204_final/README.md",
+      "current_path": "data/curated/extra_20261204_final/README.md",
+      "original_sha256": "9731257c87f6aec94453687988e288c40deeeed0c17e9af715c7677631ba6f21",
+      "current_sha256": "6c3e225f8d862bf5ba0fbdae857199fd0c5f3449fe58a8d71f5b275423d391a9"
+    },
+    {
+      "original_path": "data/curated/formats_20261204/README.md",
+      "current_path": "data/curated/formats_20261204/README.md",
+      "original_sha256": "8a2fcedceb6fdf740c4e40815095afc5c856585606226dab88dc5e0c4456a4bb",
+      "current_sha256": "3bd1f395f62513d26bd5cc4ea5f841444d31ddd7f31d50dc8bd8dfd5af1272dc"
+    },
+    {
+      "original_path": "experiments/chenran_scraped_memory_20261204/README.md",
+      "current_path": "experiments/chenran_scraped_memory_20261204/README.md",
+      "original_sha256": "1afe4ef23b3752a144e56feb06c0f450ec5b82025496c16d7658e1032be5bfc3",
+      "current_sha256": "1afe4ef23b3752a144e56feb06c0f450ec5b82025496c16d7658e1032be5bfc3"
+    },
+    {
+      "original_path": "experiments/tfidf_ngram_lr/README.md",
+      "current_path": "experiments/tfidf_ngram_lr/README.md",
+      "original_sha256": "1993ad7c9eaba170b2314046d08611393e654ad0fe41c9b8fe799eb81f48be6d",
+      "current_sha256": "1993ad7c9eaba170b2314046d08611393e654ad0fe41c9b8fe799eb81f48be6d"
+    },
+    {
+      "original_path": "report/README.md",
+      "current_path": "report/README.md",
+      "original_sha256": "f726e4dc67a1f7e637ae12ebb533badb9beec5e4ab730a285e92062109be6ac6",
+      "current_sha256": "65a360e7f219a8eb4b776a115cf86e3be9cc7f9f32409122a2e744119170e8a1"
+    },
+    {
+      "original_path": "report/requirements_coverage.md",
+      "current_path": "report/requirements_coverage.md",
+      "original_sha256": "2df69b1913c506e506ca52c65b9e4ed4948d4f47ad55d4dee75198bacfcbe138",
+      "current_sha256": "2df69b1913c506e506ca52c65b9e4ed4948d4f47ad55d4dee75198bacfcbe138"
+    },
+    {
+      "original_path": "runs/leaderboard_gap_20261204/README.md",
+      "current_path": "runs/leaderboard_gap_20261204/README.md",
+      "original_sha256": "1393625948b0578c9d013bc16fada35c37c15bd44613cff91f2a945183daf4dd",
+      "current_sha256": "596e20ac7cbd82b3c5fa5fcd26285bb9e60fcf389f12a6e662bd11f7cb7f701b"
+    },
+    {
+      "original_path": "runs/leaderboard_gap_20261204/improvement/submission/README.md",
+      "current_path": "runs/leaderboard_gap_20261204/improvement/submission/README.md",
+      "original_sha256": "1d864839282a1c80aadc0fefc8c0a2b11610ca098a5844cc96d6a46bd0d1f0c9",
+      "current_sha256": "1d864839282a1c80aadc0fefc8c0a2b11610ca098a5844cc96d6a46bd0d1f0c9"
+    }
+  ],
+  "added_index": "docs/README.md"
+}

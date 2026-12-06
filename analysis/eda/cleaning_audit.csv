@@ -1,0 +1,10 @@
+decision,rows,percent_raw
+retained,102049,92.60596930950933
+duplicate_model_input,1241,1.1261649591186693
+insufficient_headline_tokens,219,0.19873499278564752
+conflicting_labels_same_input,27,0.024501574453025036
+provided_data_overlap_component,4912,4.457471619009592
+nbc_article_id_missing,8,0.00725972576385927
+reviewed_page_exclusion,3,0.0027223971614472263
+non_content_live_path,1223,1.109830576149986
+duplicate_canonical_url,515,0.4673448460484405

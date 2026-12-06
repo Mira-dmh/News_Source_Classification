@@ -1,0 +1,29 @@
+{
+  "unit_tests": "4 data-curation tests passed",
+  "rows_checked": 86621,
+  "exact_official_host_and_label_checks": "passed for every retained row",
+  "canonical_url_article_id_and_model_input_uniqueness": "passed",
+  "actual_prepare_data_and_tokenizer_parity": "passed for every retained row",
+  "existing_training_loader": "passed; both labeled CSVs load unchanged",
+  "balanced_loader": {
+    "added": {
+      "FoxNews": 42201,
+      "NBC": 42201
+    },
+    "available": {
+      "FoxNews": 42201,
+      "NBC": 44420
+    },
+    "skipped_overlap": 0,
+    "balance": "sample"
+  },
+  "balanced_csv_matches_training_loader_selection": true,
+  "prospective_split_counts": {
+    "train": 87759,
+    "val": 716,
+    "test": 727
+  },
+  "original_files_and_split_hashes": "unchanged",
+  "curated_output_hashes": "passed",
+  "note": "Loader verification performed in memory only; no model training and no split files written"
+}
