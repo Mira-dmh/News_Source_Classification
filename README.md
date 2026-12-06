@@ -19,11 +19,10 @@ The team's historical online best is **96.9875%**. It is a separate result assoc
 | Material | Location |
 |---|---|
 | Final report | [Five-page PDF](report/main.pdf), [Overleaf source](report/main.tex), [build instructions](report/README.md) |
-| Video demo | [13-slide interactive deck](demo/video_demo/index.html) |
+| Video demo | [13-slide interactive deck](demo/index.html) |
 | Exploratory data analysis | [Methods, findings and reproduction](analysis/README.md) |
 | Complete dataset | [Hugging Face dataset](https://huggingface.co/datasets/Muwen54/news-source-classification-abc) |
 | Experiments and historical decisions | [Documentation index](docs/README.md) |
-| Course report requirements | [Section 1.5 coverage](report/requirements_coverage.md) |
 
 Open the demo HTML in a browser. Arrow keys navigate and F toggles fullscreen in the 13-slide deck. The live demo embeds the selected model.
 
@@ -60,13 +59,15 @@ latexmk -pdf main.tex
 
 - Root `model.py`, `preprocess.py`, `model.pt`: selected submission.
 - `pipeline/`, `scraping/`: collection, cleaning, sampling, training and evaluation helpers.
+- `diagnose/`: seen versus held-out scraped-link check behind the leaderboard overlap estimate.
 - `data/`: supplied splits, collected snapshots and curated data. Only headline text is a prediction input; source/section/program fields are provenance and sampling metadata.
 - `analysis/`: reproducible training-data EDA, figures and summary tables.
-- `report/`, `demo/`: written report, presentations and speaker notes.
+- `report/`: written report. `demo/`: 13-slide interactive demo deck.
 - `experiments/`: alternative model implementations and preserved teammate submissions.
 - `runs/`: experiment outputs, predictions, manifests and model backups.
 - `docs/experiments/`: six chronological experiment reports.
 - `docs/archive/`: course-policy review, main-integration history and document migration records.
+- Course-provided files: `url_train.csv` (supplied labelled URLs), `eval_project_b.py` (evaluation script), `Template/` (submission templates), `tested baseline/` (reference baseline). `original_submission/` keeps the first memory-enabled submission.
 
 ## Reproducibility and retained versions
 
