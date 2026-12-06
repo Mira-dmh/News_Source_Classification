@@ -1,6 +1,6 @@
 """Why is the leaderboard score higher than our held-out score?
 
-Trains the same no-memory model as submissions/no_memory_heldout (linear, C=30,
+Trains the same no-memory model as runs/clean_linear (linear, C=30,
 train split + class-balanced scraped links), except that 10% of the scraped links
 are set aside first. Then it scores four groups of links:
 
