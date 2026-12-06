@@ -19,14 +19,13 @@ The team's historical online best is **96.9875%**. It is a separate result assoc
 | Material | Location |
 |---|---|
 | Final report | [Five-page PDF](report/main.pdf), [Overleaf source](report/main.tex), [build instructions](report/README.md) |
-| Video demo | [12-slide interactive deck](demo/video_demo/index.html), [three-person script](demo/video_demo/speaker_notes.txt) |
-| Extended presentation | [15-slide broadsheet deck](demo/fox-or-nbc-broadsheet.html) |
+| Video demo | [13-slide interactive deck](demo/video_demo/index.html) |
 | Exploratory data analysis | [Methods, findings and reproduction](analysis/README.md) |
 | Complete dataset | [Hugging Face dataset](https://huggingface.co/datasets/Muwen54/news-source-classification-abc) |
 | Experiments and historical decisions | [Documentation index](docs/README.md) |
 | Course report requirements | [Section 1.5 coverage](report/requirements_coverage.md) |
 
-Open the demo HTML in a browser. Arrow keys navigate; N toggles notes and F toggles fullscreen in the 12-slide deck. The live demo embeds the selected model.
+Open the demo HTML in a browser. Arrow keys navigate and F toggles fullscreen in the 13-slide deck. The live demo embeds the selected model.
 
 ## Run locally
 
