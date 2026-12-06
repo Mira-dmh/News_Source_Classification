@@ -5,4 +5,10 @@ torch==2.9.1
 numpy
 pandas
 scikit-learn
+scipy       # pipeline/linear.py (sparse design matrix)
 matplotlib  # pipeline/plot.py only
+
+# Scraping only (scraping/, pipeline/scrape.py); not needed for training or the leaderboard
+requests
+beautifulsoup4
+lxml
