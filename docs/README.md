@@ -19,8 +19,8 @@ These stages do not all share an evaluation protocol. The first two use 4,073 de
 
 - [EDA](../analysis/README.md): source balance, headline lengths, format proportions and cleaning exclusions.
 - [Article-data curation](../data/curated/extra_20261204_final/README.md) and [media-inclusive curation](../data/curated/formats_20261204/README.md): sources, labels, deduplication, limitations and reproduction.
-- [Final report](../report/README.md) and [course-requirement coverage](../report/requirements_coverage.md).
-- [Interactive demo](../demo/video_demo/index.html).
+- [Final report](../report/README.md).
+- [Interactive demo](../demo/index.html).
 - [Follow-up run index](../runs/leaderboard_gap_20261204/README.md): diagnostic tables, predictions and the experimental character candidate.
 - [Alternative TF-IDF/NB model](../experiments/tfidf_ngram_lr/README.md) and [preserved teammate memory-enabled model](../experiments/chenran_scraped_memory_20261204/README.md).
 
