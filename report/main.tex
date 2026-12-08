@@ -1,44 +1,76 @@
 % Build: latexmk -pdf main.tex. Original November report is preserved in history/.
-\documentclass[11pt,twocolumn,letterpaper]{article}
-\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,newtxtext,newtxmath}
-\usepackage[scaled=0.85]{beramono}
-\usepackage{microtype,booktabs,graphicx,xcolor,float,balance}
-\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
-\usepackage[compact]{titlesec}
-\titleformat{\section}{\normalfont\large\bfseries\raggedright}{\thesection}{0.65em}{}
-\usepackage{enumitem}
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathtools,bbm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{algorithmicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
-\hypersetup{pdftitle={Which Outlet Wrote This Link?},pdfauthor={Muhan Ding, Chenran Xv, Muwen Liu},pdfsubject={CIS 4190/5190 Project B, Team ABC, Group 197403}}
+\usepackage{booktabs,float}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[noabbrev]{cleveref}
+\usepackage{courier}
+\usepackage{enumitem}
+\usepackage[parfill]{parskip}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{xcolor}
+
+\setlist[itemize]{itemsep=.01cm, topsep=.01cm}
+\setlist[enumerate]{itemsep=.01cm, topsep=.01cm}
+
+\oddsidemargin 0in
+\evensidemargin 0in
+\textwidth 6.5in
+\topmargin -0.5in
+\textheight 9.0in
+\setlength{\parskip}{8pt}
+
 \graphicspath{{figures/}}
-\setlist{nosep,leftmargin=1.2em}
-\titlespacing*{\section}{0pt}{8pt}{3pt}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\tabcolsep}{4pt}
-\newcommand{\pct}[1]{#1\%}
-\title{\vspace{-1.2em}\textbf{Which Outlet Wrote This Link?\\Classifying Fox News and NBC News from URL Headline Slugs}\vspace{-0.6em}}
-\author{Muhan Ding \quad Chenran Xv \quad Muwen Liu\\[2pt]
-\small CIS 4190/5190 Applied Machine Learning, Fall 2026 --- Project B\\
-\small University of Pennsylvania \quad Team ABC \quad Group ID: 197403}
-\date{\vspace{-1.8em}}
+\hypersetup{pdftitle={Which Outlet Wrote This Link?},pdfauthor={Muhan Ding, Chenran Xu, Muwen Liu},pdfsubject={CIS 4190/5190 Project B, Team ABC, Group 197403}}
+
+\newcommand{\head}[4]{
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{ \vbox{ \hbox to 6.28in
+{CIS 4190/5190: Applied Machine Learning \hfill #1}
+\vspace{4mm}
+\hbox to 6.28in
+{\hfil\large\bf\mbox{#2}\hfil}
+\vspace{4mm}
+\hbox to 6.28in
+{{\it #3 \hfill #4}}
+}}
+\end{center}
+}
 
 \begin{document}
-\raggedbottom
-\maketitle
-\begin{abstract}
-We classify Fox News versus NBC News using headline words retained from URLs. The final model combines word n-gram TF-IDF and slug-shape features in logistic regression. Cleaning both outlets' collected links and matching additional training data to the original content formats yields 86.45\% validation, 87.21\% local test and \textbf{86.56\% official online accuracy}. Exact-title lookup and lookup-miss bias are disabled. We distinguish this from the team's historical \textbf{96.99\%} online result: a contemporary backup contains title retrieval and a coverage-dependent bias. Local ablations support that explanation, but include public-crawl overlap and cannot establish the exact historical upload's identity. We report both online outcomes and the limitations of repeatedly reused local holdouts.
-\end{abstract}
+\head{Fall 2026}{Which Outlet Wrote This Link? Fox vs.\ NBC from URL Slugs}{Team ABC (Group 197403): Muhan Ding (Mira), Chenran Xu, Muwen Liu}{Project: News Source}
 
-\section{Task and Exploratory Questions}
-This is source classification, not a judgment of a story's truth or political orientation. The evaluator removes the host, section path and digit-containing tokens from the final URL segment; our model receives only the remaining headline words. Full URLs provide labels and sampling metadata, never prediction features.
+%==========================================================
+\section{Introduction}
+%==========================================================
+We identify Fox News versus NBC News using only headline words retained from a URL. The evaluator removes the host, section path, and every digit-containing token from the final URL segment; for example, a link ending in \path{/senate-passes-bill-2025} becomes \path{/senate-passes-bill}. Our model receives this reduced input only. URL metadata are used only for labels and sampling strata, never as features.
 
-Our exploratory work focuses on \textbf{Analysis, Technique and Datasets}: (1) what source and format differences motivate the feature design, (2) why more class-balanced data can reduce accuracy, and (3) why disabling retrieval can lower an online score while improving the underlying classifier. We combine descriptive training-data EDA, controlled feature/data comparisons and lookup ablations. FastText-style short-text models \citep{joulin2017bag} and feature hashing \citep{weinberger2009hashing} motivate inexpensive lexical baselines. We make no state-of-the-art superiority claim.
+\textbf{Highlights.}
+\begin{itemize}
+\item \textbf{Model design.} Our final classifier combines hashed word 1--3-gram TF-IDF with length and truncation (``shape'') features in $L_2$-regularized logistic regression.
+\item \textbf{Performance.} After collecting both outlets, cleaning duplicates and label conflicts, and matching additional data to the original training formats, it achieves 86.45\% validation accuracy, 87.21\% local test accuracy, and \textbf{86.56\% on the official leaderboard}, with exact-title lookup and its lookup-miss bias disabled.
+\item \textbf{Data finding.} \emph{Matching the kinds of collected links matters more than maximizing their number}: appending 84k class-balanced article extras lowered accuracy, while a 3,357-row format-matched sample gave our best result.
+\item \textbf{Evaluation finding.} Two online scores are far above our final result: a historical model with exact-title lookup scored \textbf{96.99\%}, and a lookup-free model trained on a much larger crawl scored 95.08\% online but only 88.31\% on local test. Controlled ablations and a seen/unseen check suggest both gaps come from public-crawl overlap with the online test set, not better classification of unfamiliar headlines. We therefore report online and held-out results separately and choose the model whose predictions do not depend on a collected title list.
+\end{itemize}
 
-\section{Data Collection and Curation}\label{sec:data}
+%==========================================================
+\section{Core Components}
+%==========================================================
+\subsection{Data Collection and Dataset}\label{sec:data}
 \textbf{Provided data and splits.} The supplied file contains 4,800 links: 2,372 Fox and 2,428 NBC. A seeded, outlet-stratified split groups identical reduced headlines, producing 3,357 training, 716 validation and 727 test rows. All subsequent fixed-split comparisons retain these files byte for byte. Table~\ref{tab:splits} reports their composition. Duplicate reduced inputs can remain within one split; we do not count the 4,800 rows as 4,800 distinct headlines.
 
 \begin{table}[H]\centering\small
@@ -53,50 +85,43 @@ Final training set & 3,308 & 3,406 & 6,714\\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Additional sources.} Collection began with 44,459 Fox article-sitemap links and was expanded with 46,287 NBC article links, 15,471 NBC video links and 844 NBC slideshow links. Fox live coverage added 110 directly discovered links and 3,026 public CDX archive records. These are \emph{raw rows}, not unique usable examples. The collectors cache responses and use request throttling/backoff. Targeted page checks complement sitemap and archive discovery; we do not claim that every archived URL was revalidated as a currently live page.
+\textbf{Format-matched sampling.} From the 102,049-row clean candidate pool (Section~\ref{sec:expdata}), we derive ten quotas from the original training set only (Table~\ref{tab:quotas}). Seed 42 selects additional rows without replacement at 1x or 3x those counts. The 1x sample (3,357 rows) is nested within the 3x sample. Per-stratum quotas are in Appendix~\ref{app:quotas}. This retains the source and content mix without exposing section paths to the model. The final training set is the original training split plus the 1x sample (6,714 rows).
 
-\textbf{Cleaning.} We audit 110,197 candidate rows and retain 102,049: 42,778 Fox and 59,271 NBC. We remove 4,912 rows in components overlapping the entire supplied pool, 1,241 duplicate model inputs, 515 duplicate canonical URLs, 27 rows across 11 conflicting-label components, and 1,453 other rejected records. The last group includes non-content live paths, insufficient headline tokens, missing identifiers and manually reviewed exclusions. Matching uses canonical URLs, NBC article identifiers and the actual normalized model input, so alternate URLs do not silently create additional examples. The final clean pool has zero remaining duplicate model inputs and zero overlap with the supplied pool. It is a candidate pool; the final model does not train on all of it.
+\subsection{Model Design}\label{sec:method}
+We study two sources of signal: vocabulary and publishing format. Outlet-specific wording can help, while length distributions and incomplete final words expose URL-construction patterns. Simple short-text methods such as fastText \citep{joulin2017bag} motivate our n-gram baseline; feature hashing \citep{weinberger2009hashing} provides a fixed-size representation.
 
-\textbf{Format-matched sampling.} Ten quotas are derived from original training only. Seed 42 samples unique extras without replacement at 1x or 3x those counts. The 1x sample has 3,357 rows: Fox article/live 1,573/81; NBC ordinary article/Select 663/297; live/slideshow 13/149; Dateline/Meet the Press/Nightly News/NOW 15/114/207/245. Nightly News pools full episodes because removing dates leaves few unique netcast inputs. Formats absent from original training receive no quota. The final 6,714-row set contains 6,626 distinct model inputs: 88 repeated rows are inherited from original training; the additions are unique.
+\textbf{Neural baselines.} A course-style hashed-embedding MLP and a fastText-style n-gram network (Appendix~\ref{app:baselines}) showed that inexpensive lexical and format cues are competitive, motivating a simpler linear model with explicit format features.
 
+\textbf{Final linear classifier.} Word 1--3-grams are hashed with MD5 into $2^{21}$ buckets. For an observed count $c_j>0$, we use sublinear term frequency $t_j=1+\log c_j$ and
+\begin{equation}
+\mathrm{idf}_j=\begin{cases}
+1+\log\dfrac{1+N}{1+\mathrm{df}_j},&\mathrm{df}_j>0,\\
+0,&\mathrm{df}_j=0.
+\end{cases}
+\end{equation}
+Here $N$ and document frequencies come only from that run's training data. The lexical vector is $x=(t\odot\mathrm{idf})/\|t\odot\mathrm{idf}\|_2$, with a safe denominator for an empty vector. Setting unseen buckets' IDF to zero prevents unknown n-grams from inflating the normalization denominator.
 
+Binary shape features $\phi(s)$ encode word count, character length in two-character bins, length thresholds from 20 to 130, whether the last word is known, and an unknown-last-word indicator crossed with three-character length bins. ``Known'' words appear in non-final positions of training slugs and are stored in a $2^{20}$-entry bitmap. These features were motivated by a concentration near 70 characters and truncated final words in the provided NBC article slugs. This is an empirical pattern in our data, not a guarantee about all NBC publishing formats.
 
-\textbf{EDA: design and findings.} We measure unclipped character lengths after the actual reduction, preprocessing and model tokenization, joining tokens with hyphens. Only original training is used for source-length comparisons. Fox/NBC median lengths are 75/51 characters and mean word counts are 10.71/7.56; their distributions overlap substantially (Figure~\ref{fig:eda}a). These observations motivate soft lexical/shape features, not a deterministic length rule. Original training is 49.27\% Fox, and the final set preserves that proportion. The cleaned candidate pool is only 41.92\% Fox, illustrating why raw collection size and final sampling composition differ.
-
-Figure~\ref{fig:eda}b compares \emph{training} format shares within each outlet across original, article-heavy (87,759 rows) and final (6,714 rows) datasets. Class balance alone leaves NBC video share at only 1.32\%, versus 34.12\% originally; final sampling restores it exactly. The ten original stratum proportions all match after sampling. A fresh input audit verifies zero cross-split overlap and zero candidate-pool overlap with any supplied split. This does not erase earlier holdout reuse. The script \texttt{analysis/build\_eda.py} exports counts, distribution statistics, cleaning decisions, figures and source hashes without fitting a model or changing any split.
-
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{eda_overview.pdf}
-\caption{Training-data EDA. (a) Normalized headline lengths, in five-character bins; each outlet is normalized separately. (b) Content-format shares within each outlet. ``Article-heavy'' adds 84,402 balanced article extras; ``final'' adds 3,357 format-matched extras. Validation/test are excluded from these distributions. Format labels come from URL metadata used for curation, not model inputs.}\label{fig:eda}
-\end{figure*}
-
-\section{Models and Training}\label{sec:method}
-\textbf{Neural baselines.} A hashed-word MLP averages 128-dimensional word embeddings and applies a 128-unit ReLU layer. Our fastText-style variant averages hashed word unigrams/bigrams and character 3--5-grams using 32-dimensional embeddings, plus a word-count embedding. Removing characters or length and increasing dropout provide feature ablations.
-
-\textbf{Final linear classifier.} Word 1--3-grams are MD5-hashed into $2^{21}$ buckets. Within each training run, observed buckets use sublinear TF $1+\log c$ and smoothed IDF $1+\log[(1+N)/(1+\mathrm{df})]$, followed by $L_2$ normalization. Unseen buckets have IDF zero so they cannot inflate the normalization denominator. Binary shape features $\phi(s)$ encode word count, length bins/thresholds, known versus unknown final words, and their interaction with length. Known words occur before the last position of training slugs and are stored in a $2^{20}$ bitmap.
+With shape scale $a$, the model is
 \begin{equation}
 P(\mathrm{NBC}\mid s)=\sigma\bigl(w^\top x+a\,v^\top\phi(s)+b\bigr).
 \end{equation}
-We fit $L_2$-regularized logistic regression in scikit-learn; $C$ is inverse regularization strength and $a$ scales the shape block. Coefficients absorb $a$ for PyTorch inference, checked against fitted decision scores. The selected $C=100$, $a=0.25$ model has a 17.0 MiB checkpoint and uses only PyTorch and the standard library at inference. Neither source-length patterns nor incomplete final words are universal publisher rules.
+We fit $L_2$-regularized logistic regression in scikit-learn, using $C$ as inverse regularization strength. Scaling the shape block changes its effective regularization relative to the lexical block. The exported coefficients absorb $a$, and PyTorch reproduces the fitted decision scores. The final settings are $C=100$, $a=0.25$, and no Naive Bayes (NB) reweighting. Two further mechanisms, NB reweighting and a character n-gram block, were explored and disabled (Section~\ref{sec:technique}); exact-title lookup, a third and distinct mechanism, is analyzed in Section~\ref{sec:gap}.
 
-\textbf{NB and character candidates.} NB experiments multiply normalized lexical features by smoothed class log-count ratios estimated within the training fold. NB modifies the feature weights; it is not title retrieval. A later candidate adds a separate character 3--5-gram TF-IDF block to the final word/shape model. Both mechanisms are disabled in the selected submission. Exact-title lookup is a third, distinct mechanism, analyzed in Section~\ref{sec:gap}.
+\subsection{Evaluation and Model Performance}\label{sec:protocol}
+\textbf{Protocol.} The metric is classification accuracy (with log loss as a tie-breaker and calibration check). The input pipeline applies the official URL reduction and then the submitted preprocessing. The final export's predictions are checked with the official evaluator, and the three uploaded files match the recorded SHA-256 hashes. The selected model is fitted on 6,714 training rows; it is \emph{not} refitted on validation or test before submission.
 
-\section{Evaluation Protocol}\label{sec:protocol}
-The input pipeline applies the official URL reduction and then the submitted preprocessing. The final export's predictions are checked with the official evaluator, and the three uploaded files match the recorded SHA-256 hashes. The selected model is fitted on 6,714 training rows; it is \emph{not} refitted on validation or test before submission.
+Candidates in each selection round were chosen by validation accuracy (log loss for ties) before that round's finalist test comparison; this is how we chose models to submit. Earlier tuning regimes are listed in Appendix~\ref{app:baselines}.
 
-The project used several evaluation regimes, which must not be pooled into one accuracy estimate. Early exploratory five-fold cross-validation covered all 4,800 provided rows. Subsequent $C$/shape/NB tuning used grouped folds on the 4,073-row training-plus-validation development set. Later augmentation experiments returned to the fixed 3,357-row training subset plus extra data and the same 716/727 local holdouts. In each later candidate-selection round, validation accuracy (then log loss for ties) selected the candidate before that round's finalist test comparison.
+\textbf{Important limitation:} validation and test were inspected repeatedly over the whole project, and earlier cross-validation included these public rows. We therefore report them as \emph{reused local holdouts}, not unbiased proof of generalization.
 
-\textbf{Important limitation:} validation and test were inspected repeatedly over the whole project, and earlier cross-validation included these public rows. Keeping their files unchanged makes comparisons consistent; it does not turn them into a fresh, untouched final evaluation. We therefore report them as \emph{reused local holdouts}, not unbiased proof of generalization. The official online results are recorded separately. Historical final weights trained on all 4,800 supplied rows are not valid weights for evaluating these local subsets.
-
-\section{Experiments and Results}\label{sec:results}
-\textbf{Baseline progression.} The saved MLP scores 73.32\% validation/73.18\% test. The n-gram network reaches 79.75\%/81.16\%; removing characters improves it to 82.40\%/82.67\%, whereas removing length lowers it to 75.00\%/77.17\%. Dropout 0.3 gives 80.17\%/81.57\%. These historical fixed-split ablations motivate explicit lexical/format features. Figure~\ref{fig:progress} includes the subsequent unsuccessful and successful data experiments.
+\textbf{Results.} Figure~\ref{fig:progress} and Table~\ref{tab:augmentation} put all fixed-split iterations on the same scale, from the 73.32\%/73.18\% baseline to the final model, including the unsuccessful larger-data experiment.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\columnwidth]{model_progress.pdf}
-\caption{Accuracy across saved model iterations on the same local splits. Lines indicate experiment order, not a continuous variable. B: baseline; N: n-gram without characters; L: tuned original-only linear; A: all balanced article extras; S: sampled article extras; F: format-matched final; C: character follow-up. Holdouts were reused (Section~\ref{sec:protocol}).}\label{fig:progress}
+\includegraphics[width=0.6\linewidth]{model_progress.pdf}
+\caption{Accuracy across saved model iterations on the same local splits. B: baseline; N: n-gram without characters; L: tuned original-only linear; A: all balanced article extras; S: sampled article extras; F: format-matched final; C: character follow-up. Holdouts were reused (Section~\ref{sec:protocol}).}\label{fig:progress}
 \end{figure}
-
-\textbf{Regularization and NB.} On 4,073 development rows, grouped out-of-fold (OOF) accuracy increases from 3,422/4,073 (84.02\%) at $C=30,a=1$ to 3,436 (84.36\%) at $C=100,a=0.25$. A second round's $C=300,a=0.125$ reaches 3,438 (84.41\%), only two more correct predictions; the two development-fitted finalists both score 612/727 on test. The strongest evaluated NB setting reaches 3,409/4,073 (83.70\%), so NB is not retained. These OOF figures are not the fixed-training results in Table~\ref{tab:augmentation}.
 
 \begin{table}[H]\centering\small
 \caption{Fixed-split augmentation results (accuracy \%). All rows disable title lookup and its miss bias.}\label{tab:augmentation}
@@ -110,33 +135,39 @@ Final data + character block & 6,714 & 86.59 & 86.52\\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Hypothesis: class-balanced additions can shift formats.} With 84,402 article extras, original rows form only 3.8\% of training. EDA shows NBC video share falling from 34.12\% to 1.32\% and Fox live from 4.90\% to 0.18\%. In four validation groups (Fox live, NBC Nightly News, NOW and Meet the Press), correct predictions fall from 116 to 65 out of 134. Gains elsewhere recover 32 examples, leaving a net loss of 19. Reweighting/frozen-statistics ablations do not fully repair the loss. This supports format shift as an important cause, but does not isolate it causally from sample size, vocabulary or fitted feature statistics.
+\textbf{Recovery by sampling and collection.} Sampling 10,070 article extras first improves validation to 85.47\%. We then collect missing media/live formats and compare two sample ratios and two $(C,a)$ pairs. The 1x/$C=100$ model wins validation at 619/716 (86.45\%); the other candidates score 616, 611 and 615 correct. The selected model scores 634/727 (87.21\%), versus 619/727 (85.14\%) for the sampled-article incumbent. Increasing matched extras to 3x does not improve validation accuracy.
 
-\textbf{Recovery by sampling and collection.} Sampling 10,070 article extras first raises validation to 85.47\%. After collecting missing media/live formats, we compare two sample ratios and two $(C,a)$ pairs. The 1x/$C=100$ model wins validation at 619/716; the alternatives get 616, 611 and 615 correct. The incumbent and selected candidate are then tested: the latter improves from 619 to 634 correct (87.21\%). Validation/test log losses are 0.35617/0.35832. Increasing matched extras to 3x does not improve validation.
+\textbf{Leaderboard.} The final no-lookup model scores \textbf{86.5625\%} online (Dec 4), close to its local 86.45\%/87.21\%, and its three uploaded files match the recorded hashes. The historical best, 96.9875\% (Nov 15), used the same evaluator dataset but a different prediction mechanism, so the 10.425-point difference is not a before/after gain; Section~\ref{sec:gap} explains it.
 
-\textbf{Character follow-up.} Four settings cross $C\in\{30,100\}$ with character scale $\{0.25,0.5\}$. The validation-selected $C=30$, scale 0.25 candidate gets 620/716 correct, just one more than the incumbent, but 629/727 on test, five fewer. Its test log loss improves to 0.32676. We retain the simpler, already submitted model and keep this candidate separately; we claim neither the highest validation score across all trials nor statistically proven superiority.
 
-\section{Explaining the Leaderboard Gap}\label{sec:gap}
-\textbf{What was observed online.} ABC, Group 197403 has two successful records with evaluator label \texttt{url\_val16k} (Table~\ref{tab:online}), separated by \textbf{10.425 percentage points}. That label does not establish the hidden sample count or overlap. These are different prediction mechanisms, not a controlled improvement for one unchanged pipeline.
 
-\begin{table}[H]\centering\small
-\caption{Official online observations, distinct from local ablations. Times are UTC.}\label{tab:online}
-\begin{tabular}{@{}lrr@{}}\toprule
-Record & Time (UTC, 2026) & Accuracy\\\midrule
-Historical best & Nov 15, 21:58:45 & 96.9875\%\\
-Final no-lookup & Dec 4, 19:40:28 & 86.5625\%\\\bottomrule
-\end{tabular}
-\end{table}
+\textbf{Remaining errors.} On test, 293/358 Fox and 341/369 NBC links are correct, giving Fox recall 81.84\% and NBC recall 92.41\%. Fox live links remain difficult (4/17 correct). Compared with the sampled-article incumbent, the final model improves the combined NBC Meet the Press, Nightly News and NOW groups from 99/121 to 109/121, but ordinary NBC articles fall from 131/135 to 119/135. Thus format matching changes the tradeoff rather than helping every category.
 
-The current upload's three file hashes match the saved bundle; online inference is 0.07282 ms/example. Its 86.45\%/87.21\% local scores are close to 86.56\% online. We found no evidence that wrong files, changed preprocessing or reversed labels explain the gap.
+%==========================================================
+\section{Exploratory Components}
+%==========================================================
+\subsection{Datasets: Collecting and Curating Both Outlets}\label{sec:expdata}
+\textbf{Motivation and sourcing.} The supplied 4,800 links are small, and our earliest public release covered Fox only. We therefore collected both outlets. Collection began with 44,459 Fox article-sitemap links and was expanded with 46,287 NBC article links, 15,471 NBC video links and 844 NBC slideshow links. Fox live coverage added 110 directly discovered links and 3,026 public CDX archive records. These are \emph{raw rows}, not unique usable examples. Collectors cache responses and throttle requests; we do not claim every archived URL was revalidated as a live page.
 
-\textbf{What differs in the saved historical model.} The contemporaneous backup exactly matches Git commit \texttt{c56e1f6}, dated about ten minutes before the historical submission. It contains a 262,144-slot exact-title memory with 46,924 populated keys: 44,609 Fox, 2,314 NBC and one ambiguous key. An unambiguous match overrides the classifier with the stored outlet. On a miss, the model adds approximately $+2.428743$ to the NBC log-odds before predicting.
+\textbf{Cleaning and integrity.} We audit 110,197 candidate rows and retain 102,049: 42,778 Fox and 59,271 NBC. We remove 4,912 rows in components overlapping the entire supplied pool, 1,241 duplicate model inputs, 515 duplicate canonical URLs, 27 rows across 11 conflicting-label components, and 1,453 other rejected records (non-content live paths, insufficient headline tokens, missing identifiers and manually reviewed exclusions). Matching uses canonical URLs, NBC article identifiers and the actual normalized model input, so alternate URLs do not silently create additional examples. The final clean pool has zero remaining duplicate model inputs and zero overlap with the supplied pool. The final model trains only on its format-matched sample (Section~\ref{sec:data}); the data are released on Hugging Face (Appendix~\ref{app:repro}).
 
-The bias uses coverage estimates $c_F,c_N$ through $\beta=\log[(1-c_N)/(1-c_F)]\approx2.43$. The old public crawl covered about 91\% of supplied Fox titles and essentially no NBC titles, making a lookup miss favor NBC. This assumption can fail as crawl coverage changes: applying the bias alone to the current classifier lowers local test accuracy to 80.88\%.
+\subsection{Analysis: Why More Data Initially Hurt}
+\textbf{Question.} Why did training on 87,759 rows lower accuracy to 81.70\%/83.08\% (Table~\ref{tab:augmentation})?
 
-\textbf{Identity uncertainty.} We do not have the hashes of the files actually uploaded for the November 15 run. Thus the saved artifact, timing, original report and controlled ablations strongly support the lookup-based explanation, but they do not prove that the backup is byte-identical to the 96.99\% upload. Aggregate online scores cannot identify the contribution of every mechanism to the full 10.425-point gap.
+\textbf{Method and findings.} Appending 84,402 class-balanced article extras leaves original data at only 3.8\% of training. Balancing outlets does not balance formats: NBC video links fall from 34.12\% of original NBC training rows to 1.32\% after augmentation; Fox live links fall from 4.90\% to 0.18\%. In four validation groups (Fox live, NBC Nightly News, NOW and Meet the Press), correct predictions fall from 116 to 65 among 134 rows. Gains elsewhere recover 32 examples, leaving a net loss of 19.
 
-\textbf{Controlled local comparison.} The old final checkpoint trained on all 4,800 supplied rows, and its memory hits every local holdout, so it cannot validly evaluate those subsets. We instead refit its $C=30,a=1$ classifier on the fixed 3,357 training rows and compare it with the current 6,714-row checkpoint. Table~\ref{tab:lookup} switches lookup and miss bias on/off. The lookup pool contains original raw Fox collection and original training titles; validation/test file labels are not inserted.
+\textbf{Insights and limitations.} This supports format shift as an important cause and motivated the format-matched sampling of Section~\ref{sec:data}. It is not a clean causal isolation: sample size and lexical coverage also change, and reweighting did not fully repair the loss.
+
+\subsection{Analysis: Explaining the Leaderboard Gap}\label{sec:gap}
+\textbf{Question.} Why does our stronger standalone classifier score 86.56\% online while the historical submission scored 96.99\%? 
+
+\textbf{What differs in the saved historical model.} A backup matching commit \texttt{c56e1f6}, about ten minutes before that submission, contains a 262,144-slot exact-title memory with 46,924 populated keys: 44,609 Fox, 2,314 NBC and one ambiguous key. An unambiguous match overrides the classifier with the stored outlet. On a miss, the model adds approximately $+2.428743$ to the NBC log-odds before predicting. That bias reflects strongly asymmetric crawl coverage. With coverage estimates $c_F$ and $c_N$, the rule uses
+\begin{equation}
+\beta=\log\frac{1-c_N}{1-c_F}\approx2.43.
+\end{equation}
+The old public Fox pool covered about 91\% of supplied Fox titles and essentially no NBC titles. Under that collection pattern, ``not found'' is evidence favoring NBC. If coverage changes, the assumption behind this adjustment can fail. We lack the hashes of the November 15 upload, so this explanation is strongly supported but not proven (Appendix~\ref{app:gap}).
+
+\textbf{Controlled local comparison.} The old checkpoint was fitted on all 4,800 supplied rows (including our holdouts), so we refit the old $C=30,a=1$ classifier on the fixed 3,357 training rows. The current classifier uses the actual submitted 6,714-row weights. Table~\ref{tab:lookup} then switches the lookup and miss bias on/off. The public lookup pool is the original raw Fox collection plus original training titles, without inserting validation/test file labels.
 
 \begin{table}[H]\centering\small
 \caption{Local mechanism audit (accuracy \%). Lookup rows contain public-crawl overlap and do not measure solely unseen-title classification.}\label{tab:lookup}
@@ -152,36 +183,80 @@ Current + miss bias only & 77.93 & 80.88\\\bottomrule
 \end{tabular}
 \end{table}
 
-The public crawl matches 325 validation and 331 test titles. Collection provenance already reveals source information for these matches; they are not unfamiliar inputs. One NBC validation title matching a Fox title is misclassified, exposing cross-outlet ambiguity. Hidden evaluation files were not accessed. This separates learned classification from overlap-assisted retrieval \citep{kapoor2022leakage}.
+\textbf{Findings.} The raw public crawl matches 325 validation titles and 331 test titles. Those matches already reveal source information through collection provenance; they are not unfamiliar inputs even though hidden evaluation files were never accessed. Without lookup, the current classifier gains 29 correct test predictions over the refitted old classifier (634 versus 605, or 3.99 points). With lookup and bias, the old classifier reaches 701/727 (96.42\%), close to the historical online score; the current combination reaches 702/727 (96.56\%). Applying the old bias without lookup lowers local test accuracy to 80.88\%. The 96.56\% combination is \emph{only a local diagnostic}, not a new online result or evidence that it would exceed 96.99\% online.
 
-Without lookup, the current classifier gains 29 correct test predictions over the refitted old classifier (634 versus 605). Lookup plus bias lifts the old model to 701/727 (96.42\%) and the current model to 702/727 (96.56\%). Thus a stronger standalone classifier can have a lower online score after retrieval is removed. The 96.56\% combination is only a local diagnostic, not a new online result or a predicted improvement over 96.99\%.
+\textbf{Implications: why we disable title lookup.} The audit separates learned classification from retrieval aided by overlap, a distinction central to leakage-aware evaluation \citep{kapoor2022leakage}. We retain the format-matched $C=100,a=0.25$ classifier with memory size zero and no miss-bias buffer. Every prediction then depends on learned features rather than a crawl's coverage. 96.99\% remains the team's historical best. Appendix~\ref{app:gap} discusses the course rules.
 
-\section{Final Choice, Limitations and Reproducibility}
-\textbf{Why we disable title lookup.} We retain the format-matched $C=100,a=0.25$ model with memory size zero and no miss-bias buffer. Every input follows the same learned-feature decision rule, without dependence on membership in a particular crawl. The team's highest observed online score remains 96.99\%; the selected no-lookup submission scores 86.56\%. This is a design choice within the limits of reused holdouts, not a claim that retrieval is forbidden or always inferior.
+\textbf{Overlap without lookup.} A second high online score shows that overlap can inflate results even without lookup. We trained the same linear family, with no title lookup, on the 3,357 training rows plus 84,508 class-balanced scraped links, de-duplicated against all supplied splits. With $C$ selected on validation from $\{3, 10, 30, 100\}$ (85.6 to 86.0\%), the selected $C=100$ model scores 86.03\% validation and 88.31\% test, but 95.08\% online (Dec 5). By the validation rule our final model is still preferred (86.45 vs.\ 86.03), and the 1.1-point test difference is within one standard error (about 1.2 points on 727 links).
+A seen/unseen check is consistent with this gap. We held out 10\% of the scraped links before training a $C=30$ variant: it is 100\% accurate on scraped links it trained on, 88.13\% on the held-out links, and 85.47\%/87.35\% on validation/test. If a fraction $f$ of online links also appears in training and unseen links match held-out test accuracy, expected accuracy is $f \cdot 100\% + (1-f) \cdot 87.35\%$, so 95.08\% corresponds to $f \approx 0.61$. Since 84\% of the 4,800 supplied links appear in our crawl, substantial hidden overlap is plausible. No hidden evaluation data were accessed: this is train/test overlap from shared public sources \citep{lewis2021overlap}, not leakage of evaluation data into training. We therefore treat 95.08\% as overlap-assisted and report held-out accuracy as generalization.
 
-\balance
-The project and course discussion do not explicitly resolve title lookup. A \href{https://edstem.org/us/courses/102727/discussion/8552182?comment=19838825}{staff clarification} allows natural overlap between independently collected team datasets, but does not explicitly approve lookup or establish that hidden-input overlap measures generalization. We do not claim a ban or infer misconduct from a retrieval-assisted score.
+\subsection{Technique: NB Reweighting and a Character Block}\label{sec:technique}
+\textbf{NB reweighting} (OOF 83.70\% vs.\ 84.36\%) is not retained. A \textbf{character 3--5-gram block} wins validation by one example but loses five on test (629 vs.\ 634/727), so we keep the simpler model. Details, future work and code are in Appendices~\ref{app:tech}--\ref{app:repro}.
 
-\textbf{Remaining errors and next experiments.} The final test confusion matrix is
-\[
-\begin{array}{c|rr}
-&\widehat{\mathrm{Fox}}&\widehat{\mathrm{NBC}}\\\hline
-\mathrm{Fox}&293&65\\
-\mathrm{NBC}&28&341
-\end{array}
-\]
-giving Fox recall 81.84\% and NBC recall 92.41\%. Fox live links remain difficult (4/17 correct). Compared with the sampled-article incumbent, the final model improves the combined NBC Meet the Press, Nightly News and NOW groups from 99/121 to 109/121, but ordinary NBC articles fall from 131/135 to 119/135. Thus format matching changes the tradeoff rather than helping every category.
-
-Future work should select short-title features or moderate stratum weights using grouped folds within training, then evaluate newly collected time windows. Special rules should not be tuned on the 17 known Fox-live test examples. Fresh temporal evaluation would separate source style from topic/template effects; no experiment establishes that this no-lookup model reaches 96.99\% on unfamiliar titles.
-
-\textbf{Artifacts and reproducibility.} The \href{https://github.com/Mira-dmh/News_Source_Classification/tree/main}{main GitHub branch} contains collection/training code, both model families, the final no-lookup model, experiment records, reproducible EDA, the report and interactive demo. Reproduction instructions and version records are provided in the repository. The \href{https://huggingface.co/datasets/Muwen54/news-source-classification-abc}{complete Hugging Face dataset} contains final splits and the collected-data archive. In configuration \texttt{final\_model}, only \texttt{model\_text} is a prediction input; other fields are provenance.
-
-The model retrieves no external data at inference. The JavaScript demo reproduces PyTorch labels on all 1,443 local validation/test inputs. The official \href{https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier}{leaderboard} receipt separates online outcomes from offline diagnostics. Historical models and alternative experiments remain separately identified.
-
-\textbf{Individual contributions (equal overall, one third each).} All three members participated in model training, hyperparameter tuning, result analysis, report writing and presentation. Their main focuses were: \emph{Muhan Ding}, data collection/cleaning, split checks, EDA and format-matched training experiments; \emph{Chenran Xv}, feature implementation, regularization tuning and NB/character training ablations; \emph{Muwen Liu}, evaluation, error/lookup ablations, reproducibility and demo integration. All three shared code review and final model selection, with comparable overall workload and responsibility.
-
-\textbf{AI assistance.} OpenAI Codex assisted with code changes, experiment execution, artifact checks, analysis and report drafting. Numerical claims are grounded in saved experiment outputs and submission records; assistance does not eliminate the evaluation limitations described above.
+%==========================================================
+\section{Team Contributions}
+%==========================================================
+Muhan Ding led data collection, cleaning, EDA and the format-matched training experiments. Chenran Xu implemented the features, tuned regularization, ran the NB/character ablations and led the overlap analysis. Muwen Liu led evaluation, the lookup ablations, reproducibility and the demo. All three contributed equally overall.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+%==========================================================
+\section{(Optional, not included within 5 page limit) Acknowledgments of help received from outside of the project team}
+%==========================================================
+OpenAI Codex assisted with code changes, experiment execution, artifact checks, analysis and report drafting. Numerical claims are grounded in saved experiment outputs and submission records; assistance does not eliminate the evaluation limitations described above.
+
+%==========================================================
+\section{(Optional, not included within 5 page limit) Suggestions for future iterations of this project}
+%==========================================================
+We found no explicit rule on whether exact-title lookup against a collected crawl is allowed. A clear statement in the project document on retrieval-based methods, and on overlap between collected data and hidden evaluation inputs, would make leaderboard scores easier to compare across teams.
+
+
+\clearpage
+\appendix
+\sloppy
+\section*{Appendix}
+\renewcommand{\thesubsection}{A.\arabic{subsection}}
+\subsection{Sampling quotas}\label{app:quotas}
+\begin{table}[H]\centering\small
+\caption{Training-derived quotas; each 1x extra quota equals its original training count.}\label{tab:quotas}
+\begin{tabular}{@{}lr@{}}\toprule
+Stratum & Original / 1x extra\\\midrule
+Fox articles / live & 1,573 / 81\\
+NBC ordinary articles / Select & 663 / 297\\
+NBC live / slideshow & 13 / 149\\
+NBC Dateline / Meet the Press & 15 / 114\\
+NBC Nightly News / NOW & 207 / 245\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines, evaluation regimes and regularization}\label{app:baselines}
+\textbf{Neural baselines.} The course-style baseline hashes words into 50,000 buckets, averages 128-dimensional embeddings, and uses a 128-unit ReLU layer followed by a two-class output. Our fastText-style variant averages hashed word unigrams/bigrams and character 3--5-grams, with 32-dimensional embeddings and a word-count embedding. Historical ablations remove the character block or the length embedding, or increase dropout to 0.3. These runs establish that inexpensive lexical and format cues are competitive on this task, and motivated testing a simpler linear model with explicit format features.
+
+The project used several evaluation regimes, which must not be pooled into one accuracy estimate. Early exploratory five-fold cross-validation covered all 4,800 provided rows. Subsequent $C$/shape/NB tuning used grouped folds on the 4,073-row training-plus-validation development set. Later augmentation experiments returned to the fixed 3,357-row training subset plus extra data and the same 716/727 local holdouts. In each later candidate-selection round, validation accuracy (then log loss for ties) selected the candidate before that round's finalist test comparison; this is how we chose models to submit to the leaderboard.
+
+
+\textbf{Baseline progression.} On the fixed splits, the saved baseline reaches 73.32\% validation and 73.18\% test accuracy. The n-gram network reaches 79.75\%/81.16\%; removing its character block raises this to 82.40\%/82.67\%, while removing length lowers it to 75.00\%/77.17\%. Dropout 0.3 yields 80.17\%/81.57\%. Figure~\ref{fig:progress} puts subsequent fixed-split results on the same scale, including the unsuccessful larger-data experiment.
+
+\textbf{Regularization.} On 4,073 development rows, grouped out-of-fold (OOF) accuracy increases from 3,422/4,073 (84.02\%) at $C=30,a=1$ to 3,436 (84.36\%) at $C=100,a=0.25$. A second round's $C=300,a=0.125$ reaches 3,438 (84.41\%), only two more correct predictions; the two development-fitted finalists both score 612/727 on test. These OOF figures are not the fixed-training results in Table~\ref{tab:augmentation}.
+
+\subsection{Leaderboard-gap details}\label{app:gap}
+\textbf{Identity uncertainty.} We do not have the hashes of the files actually uploaded for the November 15 run. Thus the saved artifact, timing, original report and controlled ablations strongly support the lookup-based explanation, but they do not prove that the backup is byte-identical to the 96.99\% upload. Aggregate online scores cannot identify the contribution of every mechanism to the full 10.425-point gap.
+
+
+Our review of the project document and course discussion found no explicit rule resolving exact-title lookup. A \href{https://edstem.org/us/courses/102727/discussion/8552182?comment=19838825}{staff clarification} permits natural overlap between independently collected team datasets; it does not explicitly approve title lookup or establish that overlap with hidden evaluation inputs is acceptable for measuring generalization. We therefore choose the conservative no-lookup design without claiming that the course banned the earlier method or that a high retrieval-assisted score proves misconduct.
+
+\subsection{NB and character-block details}\label{app:tech}
+\textbf{NB reweighting.} Following NB-weighted linear models for short text, these experiments multiply normalized lexical features by smoothed class log-count ratios estimated within the training fold. NB modifies the feature weights; it is not title retrieval. The strongest evaluated NB setting reaches 3,409/4,073 (83.70\%) grouped OOF accuracy, below the 84.36\% of the plain model, so NB is not retained.
+
+\textbf{Character block.} A later candidate adds a separate character 3--5-gram TF-IDF block to the final word/shape model. Four settings cross $C\in\{30,100\}$ with character scale $\{0.25,0.5\}$. The validation-selected $C=30$, scale 0.25 candidate gets 620/716 correct, just one more than the incumbent; its test result is 629/727, five fewer. Its test log loss improves to 0.32676, so calibration-related performance and accuracy do not move together. We retain the simpler incumbent and keep the character model as an experimental candidate; we do not claim that the incumbent has the highest validation score among every model tried, or statistically established superiority.
+
+\textbf{Future work.} Select short-title features or stratum weights with grouped folds inside training, then evaluate on independently collected, time-separated windows, without tuning rules on the 17 known Fox-live test examples. No experiment here establishes that the no-lookup model can reach 96.99\% on unfamiliar titles. Code and artifacts are on the \href{https://github.com/Mira-dmh/News_Source_Classification/tree/linear-format-matched-best-20261204}{project GitHub branch} (Appendix~\ref{app:repro}).
+
+\subsection{Reproducibility}\label{app:repro}
+\textbf{Release.} The \href{https://huggingface.co/datasets/Muwen54/news-source-classification-abc}{Hugging Face dataset} provides the final training/validation/test data and the collected-data archive. In the \texttt{final\_model} configuration, \texttt{model\_text} is the prediction input; URL, source and split metadata are for provenance. The original Fox-only release is retained. Fixed split hashes, training manifests and exact preprocessing make it possible to reproduce the reported predictions without silently changing the evaluation data.
+
+
+\textbf{Code and reproducibility.} The code, collection audits, protocols, per-example predictions and experiments are in the \href{https://github.com/Mira-dmh/News_Source_Classification/tree/linear-format-matched-best-20261204}{project GitHub branch}, with experiment snapshot \texttt{45ee274}. The final model was published at \texttt{4cd6a69}; its checkpoint SHA-256 begins \texttt{5fba890bb8decbcb}. The accompanying evidence manifest records full hashes and source paths for the tables and figure. The model does not retrieve external data during inference. Title lookup remains disabled in the root submission, and the character candidate is stored separately. The official \href{https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier}{leaderboard} receipt distinguishes observed online outcomes from offline diagnostics.
+
 \end{document}

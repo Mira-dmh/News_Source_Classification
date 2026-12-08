@@ -6,7 +6,7 @@ The original November report from `origin/linear-model` is preserved byte for by
 
 ## What changed
 
-- Filled the authors as Muhan Ding, Chenran Xv, and Muwen Liu, with all three participating in model training and tuning and equal one-third overall effort and responsibility, as supplied by the team. Filled ABC / Group 197403.
+- Filled the authors as Muhan Ding, Chenran Xu, and Muwen Liu, with all three participating in model training and tuning and equal one-third overall effort and responsibility, as supplied by the team. Filled ABC / Group 197403.
 - Replaced obsolete NBC-collection placeholders with completed collection, cleaning, sampling and training results.
 - Kept the final model as the format-matched linear classifier, `C=100`, shape scale `0.25`, NB disabled, exact-title lookup disabled, and lookup-miss bias absent.
 - Separated the current observed online 86.5625%, the historical observed online 96.9875%, and local overlap-containing lookup diagnostics. The historical artifact's exact identity remains unproven because that upload's hashes are unavailable.
